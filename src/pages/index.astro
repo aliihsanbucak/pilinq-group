@@ -1,0 +1,24 @@
+---
+import { yol, KOK } from "../lib/yol";
+// Kök adres: tarayıcı diline göre yönlendirir, JavaScript yoksa Türkçe'ye düşer.
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pilinq Group</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={yol("/tr/")} />
+    <meta http-equiv="refresh" content={`1; url=${yol("/tr/")}`} />
+    <script is:inline define:vars={{ KOK }}>
+      (function () {
+        var d = (navigator.languages || [navigator.language || "tr"]).map(function (x) { return x.slice(0, 2).toLowerCase(); });
+        var l = ["tr", "en", "ar", "ru"].find(function (x) { return d.indexOf(x) > -1; }) || "en";
+        location.replace(KOK + "/" + l + "/");
+      })();
+    </script>
+  </head>
+  <body style="background:#f2f3f0;font-family:system-ui;padding:2rem">
+    <a href={yol("/tr/")}>Türkçe</a> · <a href={yol("/en/")}>English</a> · <a href={yol("/ar/")}>العربية</a> · <a href={yol("/ru/")}>Русский</a>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+import { t, path, type Lang } from "../i18n";
+import { img, typeName, catName, productModels, type Product } from "../lib/products";
+
+interface Props { p: Product; lang: Lang; eager?: boolean }
+const { p, lang, eager = false } = Astro.props;
+const d = t(lang);
+const ikinci = p.images[1];
+const href = path(lang, `urun/${p.slug}/`);
+---
+<article class="group relative" data-urun data-tur={p.type} data-koleksiyon={p.category} data-kod={p.code.toLocaleLowerCase("tr")}>
+  <a href={href} class="block relative aspect-[4/5] overflow-hidden bg-paper-2 img-skel" aria-label={`${typeName(lang, p)} ${p.code}`}>
+    <img src={img(p)} alt={`${typeName(lang, p)} ${p.code}`} width="560" height="700" loading={eager ? "eager" : "lazy"} decoding="async"
+         class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500" />
+    {ikinci && (
+      <img src={img(p, ikinci)} alt="" width="560" height="700" loading="lazy" decoding="async"
+           class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    )}
+    {productModels[p.slug] && (
+      <span class="absolute top-3 start-3 inline-flex items-center gap-1 rounded-full bg-paper/90 px-2.5 h-7 text-xs font-medium"><Icon name="cube" size={14} />3D</span>
+    )}
+  </a>
+  <div class="mt-3 flex items-start justify-between gap-3">
+    <a href={href} class="min-w-0">
+      <h3 class="font-medium leading-snug truncate">{typeName(lang, p)}</h3>
+      <p class="text-sm text-muted tabular-nums" dir="ltr" translate="no">{p.code}<span class="sr-only"> · {catName(lang, p)}</span></p>
+    </a>
+    <button type="button" class="group/b chip h-9 w-9 shrink-0 justify-center px-0 aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink"
+            data-ekle={p.slug} data-kod={p.code} data-ekle-metin={d.product.add} data-eklendi={d.product.added} aria-pressed="false" title={d.product.add}>
+      <span class="sr-only" data-etiket>{d.product.add}</span>
+      <Icon name="plus" size={18} class="group-aria-pressed/b:hidden" />
+      <Icon name="check" size={18} class="hidden group-aria-pressed/b:block" />
+    </button>
+  </div>
+</article>

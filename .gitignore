@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-gh/
+html-cikti/
+.astro/
+araclar/
+# ham kaynaklar (orijinal görseller, logo, Tripo girdileri) depoya girmez
+raw/
+# büyük doku kaynakları ve deneme render'ları
+blender/tex/
+blender/render/

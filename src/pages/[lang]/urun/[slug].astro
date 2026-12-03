@@ -1,0 +1,127 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import UrunKart from "../../../components/UrunKart.astro";
+import { LANGS, t, path, type Lang } from "../../../i18n";
+import { products, img, typeName, catName, related, productModels, type Product } from "../../../lib/products";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => products.map((p) => ({ params: { lang, slug: p.slug }, props: { p } })));
+}
+const lang = Astro.params.lang as Lang;
+const { p } = Astro.props as { p: Product };
+const d = t(lang);
+const baslik = `${typeName(lang, p)} ${p.code}`;
+const model = productModels[p.slug] ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}${productModels[p.slug]}` : undefined;
+const benzer = related(p, 4);
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: baslik,
+  sku: p.code,
+  category: catName(lang, p),
+  image: p.images.map((n) => `${site}${img(p, n, "l")}`),
+  brand: { "@type": "Brand", name: "Pilinq Group" },
+  manufacturer: { "@type": "Organization", name: "Pilinq Group", address: "Mersin, Türkiye" },
+};
+---
+<Base lang={lang} route={`urun/${p.slug}/`} title={baslik} desc={`${baslik}. ${catName(lang, p)}. ${d.meta.desc}`} image={img(p, p.images[0], "l")}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="container-x pt-[calc(var(--nav-h)+1.5rem)]">
+    <a href={path(lang, "katalog/")} class="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+      <Icon name={lang === "ar" ? "arrow-right" : "arrow-left"} size={16} />{d.product.back}
+    </a>
+
+    <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+      <!-- Galeri -->
+      <div class="grid gap-3 md:grid-cols-[5rem_minmax(0,1fr)]">
+        <div class="order-2 md:order-1 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible [scrollbar-width:none]" role="tablist" aria-label={d.product.viewPhoto}>
+          {p.images.map((n, i) => (
+            <button type="button" class="relative aspect-[4/5] w-16 md:w-full shrink-0 overflow-hidden bg-paper-2 outline-offset-2 aria-selected:outline aria-selected:outline-2 aria-selected:outline-ink"
+                    role="tab" aria-selected={i === 0 ? "true" : "false"} data-kucuk={img(p, n, "l")}>
+              <img src={img(p, n)} alt="" loading="lazy" class="h-full w-full object-cover" width="560" height="700" />
+            </button>
+          ))}
+          {model && (
+            <button type="button" class="grid aspect-[4/5] w-16 md:w-full shrink-0 place-items-center bg-paper-2 text-ink aria-selected:outline aria-selected:outline-2 aria-selected:outline-ink"
+                    role="tab" aria-selected="false" data-3d-sec>
+              <span class="flex flex-col items-center gap-1 text-xs font-medium"><Icon name="cube" size={22} />3D</span>
+            </button>
+          )}
+        </div>
+        <div class="order-1 md:order-2 relative aspect-[4/5] overflow-hidden bg-paper-2">
+          <img src={img(p, p.images[0], "l")} alt={baslik} class="absolute inset-0 h-full w-full object-cover" width="1200" height="1500" fetchpriority="high" data-ana />
+          {model && (
+            <div class="absolute inset-0 hidden" data-3d-kap>
+              <canvas class="h-full w-full cursor-grab active:cursor-grabbing touch-none" data-3d={model} aria-label={d.product.drag}></canvas>
+              <p class="pointer-events-none absolute bottom-4 inset-x-0 text-center text-sm text-muted">{d.product.drag}</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Bilgi -->
+      <div class="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:self-start">
+        <p class="text-sm text-muted">{catName(lang, p)}</p>
+        <h1 class="mt-2 font-display text-3xl md:text-4xl font-semibold tracking-[-0.015em]">{typeName(lang, p)}</h1>
+        <dl class="mt-8 grid grid-cols-2 gap-6 border-y border-line py-6">
+          <div><dt class="text-sm text-muted">{d.product.code}</dt><dd class="mt-1 text-lg font-medium tabular-nums" dir="ltr" translate="no">{p.code}</dd></div>
+          <div><dt class="text-sm text-muted">{d.product.category}</dt><dd class="mt-1 text-lg font-medium">{catName(lang, p)}</dd></div>
+        </dl>
+
+        <div class="mt-8 flex flex-wrap items-end gap-3">
+          <label class="grid gap-2">
+            <span class="text-sm text-muted">{d.product.qty}</span>
+            <input id="adet" type="number" min="0" step="50" inputmode="numeric" placeholder="500"
+                   class="h-12 w-32 rounded-full border border-line bg-paper px-5 text-[15px] tabular-nums placeholder:text-muted focus:border-ink focus:outline-none" />
+          </label>
+          <button type="button" class="btn btn-primary flex-1 min-w-56 aria-pressed:bg-ink"
+                  data-ekle={p.slug} data-kod={p.code} data-ekle-metin={d.product.add} data-eklendi={d.product.added} data-adet-giris="#adet" aria-pressed="false">
+            <Icon name="clipboard-text" size={18} /><span data-etiket>{d.product.add}</span>
+          </button>
+        </div>
+        <p class="mt-4 text-sm text-muted max-w-[44ch]">{d.product.note}</p>
+        <a href={path(lang, "teklif/")} class="mt-6 inline-flex items-center gap-1 text-accent hover:underline">{d.nav.list}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  {benzer.length > 0 && (
+    <section class="container-x mt-24">
+      <h2 class="font-display text-2xl md:text-3xl font-semibold">{d.product.related}</h2>
+      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
+        {benzer.map((x) => <UrunKart p={x} lang={lang} />)}
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  const ana = document.querySelector<HTMLImageElement>("[data-ana]")!;
+  const kap = document.querySelector<HTMLElement>("[data-3d-kap]");
+  const sekmeler = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const sec = (b: HTMLButtonElement) => sekmeler.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+
+  document.querySelectorAll<HTMLButtonElement>("[data-kucuk]").forEach((b) =>
+    b.addEventListener("click", () => {
+      ana.src = b.dataset.kucuk!;
+      ana.hidden = false;
+      kap?.classList.add("hidden");
+      sec(b);
+    }));
+
+  let yuklendi = false;
+  document.querySelector<HTMLButtonElement>("[data-3d-sec]")?.addEventListener("click", async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    sec(b);
+    ana.hidden = true;
+    kap!.classList.remove("hidden");
+    if (yuklendi) return;
+    yuklendi = true;
+    const tuval = kap!.querySelector<HTMLCanvasElement>("canvas")!;
+    const { urunGoruntuleyici } = await import("../../../scripts/urun3d");
+    urunGoruntuleyici(tuval, tuval.dataset["3d"]!, matchMedia("(prefers-reduced-motion: reduce)").matches);
+  });
+</script>

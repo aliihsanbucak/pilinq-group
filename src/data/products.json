@@ -1,0 +1,3820 @@
+[
+ {
+  "slug": "kt-304",
+  "code": "KT-304",
+  "id": 184,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": "5 RENK",
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "kt-305",
+  "code": "KT-305",
+  "id": 185,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": "5 RENK",
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kt-314",
+  "code": "KT-314",
+  "id": 186,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": "4 RENK",
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "kt-319",
+  "code": "KT-319",
+  "id": 187,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": "5 RENK",
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kt-346",
+  "code": "KT-346",
+  "id": 188,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": "5 RENK",
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-1",
+  "code": "G-1",
+  "id": 190,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-2",
+  "code": "G-2",
+  "id": 196,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "g-3",
+  "code": "G-3",
+  "id": 198,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "slug": "g-4",
+  "code": "G-4",
+  "id": 199,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "g-6",
+  "code": "G-6",
+  "id": 200,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-7",
+  "code": "G-7",
+  "id": 201,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-8",
+  "code": "G-8",
+  "id": 203,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-9",
+  "code": "G-9",
+  "id": 204,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-10",
+  "code": "G-10",
+  "id": 205,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-11",
+  "code": "G-11",
+  "id": 206,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-12",
+  "code": "G-12",
+  "id": 207,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "g-13",
+  "code": "G-13",
+  "id": 208,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-14",
+  "code": "G-14",
+  "id": 209,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-15",
+  "code": "G-15",
+  "id": 210,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-16",
+  "code": "G-16",
+  "id": 211,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-17",
+  "code": "G-17",
+  "id": 212,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "g-18",
+  "code": "G-18",
+  "id": 213,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-19",
+  "code": "G-19",
+  "id": 214,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "g-20",
+  "code": "G-20",
+  "id": 215,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-21",
+  "code": "G-21",
+  "id": 216,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-22",
+  "code": "G-22",
+  "id": 217,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-23",
+  "code": "G-23",
+  "id": 218,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-24",
+  "code": "G-24",
+  "id": 219,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-25",
+  "code": "G-25",
+  "id": 220,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "g-26",
+  "code": "G-26",
+  "id": 221,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "g-27",
+  "code": "G-27",
+  "id": 222,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "slug": "g-28",
+  "code": "G-28",
+  "id": 223,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-29",
+  "code": "G-29",
+  "id": 224,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-30",
+  "code": "G-30",
+  "id": 225,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-31",
+  "code": "G-31",
+  "id": 226,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-32",
+  "code": "G-32",
+  "id": 227,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-33",
+  "code": "G-33",
+  "id": 228,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-34",
+  "code": "G-34",
+  "id": 229,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "g-36",
+  "code": "G-36",
+  "id": 230,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-37",
+  "code": "G-37",
+  "id": 231,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-38",
+  "code": "G-38",
+  "id": 232,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-39",
+  "code": "G-39",
+  "id": 233,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-40",
+  "code": "G-40",
+  "id": 234,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "g-41",
+  "code": "G-41",
+  "id": 235,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-42",
+  "code": "G-42",
+  "id": 236,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-43",
+  "code": "G-43",
+  "id": 237,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-44",
+  "code": "G-44",
+  "id": 238,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-45",
+  "code": "G-45",
+  "id": 239,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-46",
+  "code": "G-46",
+  "id": 240,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "g-48",
+  "code": "G-48",
+  "id": 241,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-49",
+  "code": "G-49",
+  "id": 242,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-50",
+  "code": "G-50",
+  "id": 243,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-51",
+  "code": "G-51",
+  "id": 244,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-52",
+  "code": "G-52",
+  "id": 245,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "g-53",
+  "code": "G-53",
+  "id": 246,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "g-54",
+  "code": "G-54",
+  "id": 247,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-55",
+  "code": "G-55",
+  "id": 248,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-56",
+  "code": "G-56",
+  "id": 249,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-57",
+  "code": "G-57",
+  "id": 250,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-58",
+  "code": "G-58",
+  "id": 251,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-59",
+  "code": "G-59",
+  "id": 252,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-60",
+  "code": "G-60",
+  "id": 253,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-61",
+  "code": "G-61",
+  "id": 254,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "g-62",
+  "code": "G-62",
+  "id": 255,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-63",
+  "code": "G-63",
+  "id": 256,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-64",
+  "code": "G-64",
+  "id": 257,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "g-65",
+  "code": "G-65",
+  "id": 258,
+  "type": "tshirt",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "kyt-767",
+  "code": "KYT-767",
+  "id": 261,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "mkt-967",
+  "code": "MKT-967",
+  "id": 262,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "jyt-965",
+  "code": "JYT-965",
+  "id": 263,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "jyt-966",
+  "code": "JYT-966",
+  "id": 264,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "gt-719",
+  "code": "GT-719",
+  "id": 265,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ggt-766",
+  "code": "GGT-766",
+  "id": 266,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "gt-721",
+  "code": "GT-721",
+  "id": 267,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "gt-706",
+  "code": "GT-706",
+  "id": 268,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "gt-720",
+  "code": "GT-720",
+  "id": 269,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "sgt-765",
+  "code": "SGT-765",
+  "id": 270,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "wyt-764",
+  "code": "WYT-764",
+  "id": 271,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "gt-711",
+  "code": "GT-711",
+  "id": 272,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kyt-763",
+  "code": "KYT-763",
+  "id": 273,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "kot-762",
+  "code": "KOT-762",
+  "id": 274,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "otk-711",
+  "code": "OTK-711",
+  "id": 275,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kt-759",
+  "code": "KT-759",
+  "id": 276,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ut-714",
+  "code": "UT-714",
+  "id": 277,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "st-758",
+  "code": "ST-758",
+  "id": 278,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "kst-759",
+  "code": "KŞT-759",
+  "id": 279,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "kst-751",
+  "code": "KŞT-751",
+  "id": 280,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "wt-759",
+  "code": "WT-759",
+  "id": 281,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ukt-718",
+  "code": "UKT-718",
+  "id": 282,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "utk-711",
+  "code": "UTK-711",
+  "id": 283,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "ktk-458",
+  "code": "KTK-458",
+  "id": 284,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ktk-451",
+  "code": "KTK-451",
+  "id": 285,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ktk-453",
+  "code": "KTK-453",
+  "id": 287,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ktk-460",
+  "code": "KTK-460",
+  "id": 288,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ktk-470",
+  "code": "KTK-470",
+  "id": 289,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "slug": "ktk-450",
+  "code": "KTK-450",
+  "id": 290,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ktk-471",
+  "code": "KTK-471",
+  "id": 291,
+  "type": "set",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ka-414",
+  "code": "KA-414",
+  "id": 293,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ka-416",
+  "code": "KA-416",
+  "id": 294,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ka-410",
+  "code": "KA-410",
+  "id": 295,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ka-417",
+  "code": "KA-417",
+  "id": 296,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ka-502",
+  "code": "KA-502",
+  "id": 297,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ka-415",
+  "code": "KA-415",
+  "id": 298,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ka-501",
+  "code": "KA-501",
+  "id": 299,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ka-503",
+  "code": "KA-503",
+  "id": 300,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ka-504",
+  "code": "KA-504",
+  "id": 301,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ka-505",
+  "code": "KA-505",
+  "id": 302,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ka-450",
+  "code": "KA-450",
+  "id": 303,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ka-510",
+  "code": "KA-510",
+  "id": 304,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "sa-507",
+  "code": "SA-507",
+  "id": 305,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ka-511",
+  "code": "KA-511",
+  "id": 306,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "ka-509",
+  "code": "KA-509",
+  "id": 307,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "ka-451",
+  "code": "KA-451",
+  "id": 308,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "sa-512",
+  "code": "SA-512",
+  "id": 309,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "sa-513",
+  "code": "SA-513",
+  "id": 310,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "da-869",
+  "code": "DA-869",
+  "id": 311,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ka-870",
+  "code": "KA-870",
+  "id": 312,
+  "type": "sweatpants",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "dp-844",
+  "code": "DP-844",
+  "id": 313,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-520",
+  "code": "JA-520",
+  "id": 314,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-521",
+  "code": "JA-521",
+  "id": 315,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-847",
+  "code": "JA-847",
+  "id": 316,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ja-524",
+  "code": "JA-524",
+  "id": 317,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-523",
+  "code": "JA-523",
+  "id": 318,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-500",
+  "code": "JA-500",
+  "id": 319,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-525",
+  "code": "JA-525",
+  "id": 321,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-502",
+  "code": "JA-502",
+  "id": 322,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ja-503",
+  "code": "JA-503",
+  "id": 323,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "sj-854",
+  "code": "SJ-854",
+  "id": 324,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "jm-567",
+  "code": "JM-567",
+  "id": 325,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "mj-858",
+  "code": "MJ-858",
+  "id": 326,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ssj-860",
+  "code": "SSJ-860",
+  "id": 327,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ssj-861",
+  "code": "SSJ-861",
+  "id": 328,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "jm-551",
+  "code": "JM-551",
+  "id": 329,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "jm-555",
+  "code": "JM-555",
+  "id": 330,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "bj-852",
+  "code": "BJ-852",
+  "id": 331,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "ja-530",
+  "code": "JA-530",
+  "id": 332,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "ja-526",
+  "code": "JA-526",
+  "id": 333,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "op-848",
+  "code": "ÖP-848",
+  "id": 334,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ja-522",
+  "code": "JA-522",
+  "id": 335,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ja-528",
+  "code": "JA-528",
+  "id": 336,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "ja-501",
+  "code": "JA-501",
+  "id": 337,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ja-529",
+  "code": "JA-529",
+  "id": 338,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "ka-867",
+  "code": "KA-867",
+  "id": 339,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "slug": "dj-850",
+  "code": "DJ-850",
+  "id": 340,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "jm-566",
+  "code": "JM-566",
+  "id": 341,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "mj-856",
+  "code": "MJ-856",
+  "id": 342,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "mj-855",
+  "code": "MJ-855",
+  "id": 343,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "jm-554",
+  "code": "JM-554",
+  "id": 344,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "dj-851",
+  "code": "DJ-851",
+  "id": 345,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "bj-853",
+  "code": "BJ-853",
+  "id": 346,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "mj-857",
+  "code": "MJ-857",
+  "id": 347,
+  "type": "jogger",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "kca-913",
+  "code": "KCA-913",
+  "id": 348,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "kca-911",
+  "code": "KCA-911",
+  "id": 349,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "cj-910",
+  "code": "CJ-910",
+  "id": 350,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "cj-907",
+  "code": "CJ-907",
+  "id": 351,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "dcj-905",
+  "code": "DCJ-905",
+  "id": 353,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "dcj-906",
+  "code": "DCJ-906",
+  "id": 354,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "dcj-903",
+  "code": "DCJ-903",
+  "id": 355,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "dcj-902",
+  "code": "DCJ-902",
+  "id": 356,
+  "type": "sweatpants",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "cgt-900",
+  "code": "CGT-900",
+  "id": 357,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cgt-901",
+  "code": "CGT-901",
+  "id": 358,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cgt-899",
+  "code": "CGT-899",
+  "id": 359,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "cgt-898",
+  "code": "CGT-898",
+  "id": 360,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cgt-897",
+  "code": "CGT-897",
+  "id": 361,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cgt-894",
+  "code": "CGT-894",
+  "id": 362,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2
+  ]
+ },
+ {
+  "slug": "cgt-893",
+  "code": "CGT-893",
+  "id": 363,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "wtc-892",
+  "code": "WTC-892",
+  "id": 364,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "wtc-891",
+  "code": "WTC-891",
+  "id": 365,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "otc-891",
+  "code": "OTC-891",
+  "id": 366,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "otc-890",
+  "code": "OTC-890",
+  "id": 367,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ict-889",
+  "code": "İÇT-889",
+  "id": 368,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "wct-889",
+  "code": "WÇT-889",
+  "id": 369,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "otcul-888",
+  "code": "OTÇUL-888",
+  "id": 370,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "otc-886",
+  "code": "OTÇ-886",
+  "id": 371,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "otc-885",
+  "code": "OTÇ-885",
+  "id": 372,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2
+  ]
+ },
+ {
+  "slug": "otc-884",
+  "code": "OTÇ-884",
+  "id": 373,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "otc-882",
+  "code": "OTÇ-882",
+  "id": 374,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kct-876",
+  "code": "KÇT-876",
+  "id": 375,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kct-881",
+  "code": "KÇT-881",
+  "id": 376,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "slug": "kct-882",
+  "code": "KÇT-882",
+  "id": 377,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-penguen",
+  "code": "ÇKT-penguen",
+  "id": 378,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-10",
+  "code": "ÇKT-10",
+  "id": 379,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ckt-15",
+  "code": "ÇKT-15",
+  "id": 380,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-25",
+  "code": "ÇKT-25",
+  "id": 381,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-020",
+  "code": "ÇKT-020",
+  "id": 382,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-14",
+  "code": "ÇKT-14",
+  "id": 383,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-012",
+  "code": "ÇKT-012",
+  "id": 384,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ckt-18",
+  "code": "ÇKT-18",
+  "id": 385,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-872",
+  "code": "ÇKT-872",
+  "id": 386,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-12",
+  "code": "ÇKT-12",
+  "id": 387,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-20",
+  "code": "ÇKT-20",
+  "id": 388,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-13",
+  "code": "ÇKT-13",
+  "id": 389,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ckt-01",
+  "code": "ÇKT-01",
+  "id": 390,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cgt-895",
+  "code": "ÇGT-895",
+  "id": 391,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kct-873",
+  "code": "KÇT-873",
+  "id": 392,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kct-875",
+  "code": "KÇT-875",
+  "id": 393,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "kct-878",
+  "code": "KÇT-878",
+  "id": 394,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "kct-877",
+  "code": "KÇT-877",
+  "id": 395,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kct-874",
+  "code": "KÇT-874",
+  "id": 396,
+  "type": "set",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "cot-17",
+  "code": "ÇOT-17",
+  "id": 397,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cot-26",
+  "code": "ÇOT-26",
+  "id": 398,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cot-21",
+  "code": "ÇOT-21",
+  "id": 399,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cot-22",
+  "code": "ÇOT-22",
+  "id": 400,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cot-23",
+  "code": "ÇOT-23",
+  "id": 401,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "cot-11",
+  "code": "ÇOT-11",
+  "id": 402,
+  "type": "tshirt",
+  "category": "kids",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kk-841",
+  "code": "KK-841",
+  "id": 403,
+  "type": "capri",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "kk-840",
+  "code": "KK-840",
+  "id": 404,
+  "type": "capri",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "kk-839",
+  "code": "KK-839",
+  "id": 405,
+  "type": "capri",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "as-800",
+  "code": "AŞ-800",
+  "id": 406,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "as-802",
+  "code": "AŞ-802",
+  "id": 407,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "as-801",
+  "code": "AŞ-801",
+  "id": 408,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "as-803",
+  "code": "AŞ-803",
+  "id": 409,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "as-804",
+  "code": "AŞ-804",
+  "id": 410,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "as-807",
+  "code": "AŞ-807",
+  "id": 411,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "as-805",
+  "code": "AŞ-805",
+  "id": 412,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "as-806",
+  "code": "AŞ-806",
+  "id": 413,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "as-814",
+  "code": "AŞ-814",
+  "id": 414,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ks-815",
+  "code": "KŞ-815",
+  "id": 415,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ks-817",
+  "code": "KŞ-817",
+  "id": 416,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ks-816",
+  "code": "KŞ-816",
+  "id": 417,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ids-823",
+  "code": "İDŞ-823",
+  "id": 418,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "pms-821",
+  "code": "PMŞ-821",
+  "id": 419,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "pms-822",
+  "code": "PMŞ-822",
+  "id": 420,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "js-818",
+  "code": "JŞ-818",
+  "id": 421,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "slug": "bs-824",
+  "code": "BŞ-824",
+  "id": 422,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ps-826",
+  "code": "PŞ-826",
+  "id": 423,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ss-825",
+  "code": "SŞ-825",
+  "id": 424,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ks-832",
+  "code": "KŞ-832",
+  "id": 425,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "as-808",
+  "code": "AŞ-808",
+  "id": 426,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "as-811",
+  "code": "AŞ-811",
+  "id": 427,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "as-812",
+  "code": "AŞ-812",
+  "id": 428,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "as-813",
+  "code": "AŞ-813",
+  "id": 429,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "kps-820",
+  "code": "KPŞ-820",
+  "id": 430,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "slug": "sa-809",
+  "code": "SA-809",
+  "id": 431,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "sa-810",
+  "code": "SA-810",
+  "id": 432,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ks-830",
+  "code": "KŞ-830",
+  "id": 433,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ks-829",
+  "code": "KŞ-829",
+  "id": 434,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "slug": "ds-818",
+  "code": "DŞ-818",
+  "id": 435,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "slug": "ks-835",
+  "code": "KŞ-835",
+  "id": 436,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "slug": "ks-834",
+  "code": "KŞ-834",
+  "id": 437,
+  "type": "shorts",
+  "category": "kompak",
+  "color": null,
+  "images": [
+   1,
+   2
+  ]
+ },
+ {
+  "slug": "ds-1",
+  "code": "DŞ-1",
+  "id": 438,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-2",
+  "code": "DŞ-2",
+  "id": 439,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-3",
+  "code": "DŞ-3",
+  "id": 440,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-4",
+  "code": "DŞ-4",
+  "id": 441,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-5",
+  "code": "DŞ-5",
+  "id": 442,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-6",
+  "code": "DŞ-6",
+  "id": 443,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-7",
+  "code": "DŞ-7",
+  "id": 444,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-8",
+  "code": "DŞ-8",
+  "id": 445,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-9",
+  "code": "DŞ-9",
+  "id": 446,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-10",
+  "code": "DŞ-10",
+  "id": 447,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-11",
+  "code": "DŞ-11",
+  "id": 448,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-12",
+  "code": "DŞ-12",
+  "id": 449,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-13",
+  "code": "DŞ-13",
+  "id": 450,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-14",
+  "code": "DŞ-14",
+  "id": 451,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-15",
+  "code": "DŞ-15",
+  "id": 452,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-16",
+  "code": "DŞ-16",
+  "id": 453,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-17",
+  "code": "DŞ-17",
+  "id": 454,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-18",
+  "code": "DŞ-18",
+  "id": 455,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ },
+ {
+  "slug": "ds-19",
+  "code": "DŞ-19",
+  "id": 456,
+  "type": "swim",
+  "category": "swim",
+  "color": null,
+  "images": [
+   1
+  ]
+ }
+]

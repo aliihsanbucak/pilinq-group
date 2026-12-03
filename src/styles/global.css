@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/unbounded";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+
+/*
+  Pilinq Group tasarım sistemi
+  - Tema: açık (varsayılan) + koyu. Koyu tema aynı değişkenleri ezer; fotoğraf üstü yazılar
+    temadan bağımsız "sabit" renkleri kullanır.
+  - Renk: soğuk kırık beyaz + mürekkep siyahı + tek vurgu (Akdeniz kobaltı).
+  - Şekil kuralı: görseller ve paneller köşesiz (0), etkileşimli öğeler (buton, giriş, filtre) tam hap.
+  - Yazı: başlık Unbounded, metin Onest; Arapça her ikisinde IBM Plex Sans Arabic.
+*/
+@theme {
+  --color-paper: #f2f3f0;
+  --color-paper-2: #e8eae6;
+  --color-ink: #121417;
+  --color-ink-2: #2a2e33;
+  --color-muted: #5a6067;
+  --color-line: #d3d7d2;
+  --color-accent: #1f45c9;
+  --color-accent-ink: #f2f3f0;
+  --color-sabit-acik: #f2f3f0;
+  --color-sabit-koyu: #121417;
+
+  --font-display: "Unbounded Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "Onest Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --nav-h: 68px;
+  --skel-parla: #f6f7f4;
+}
+
+/* Koyu tema: mürekkep zemini, kırık beyaz yazı, kontrast için açılmış kobalt */
+html[data-tema="koyu"] {
+  color-scheme: dark;
+  --color-paper: #0f1113;
+  --color-paper-2: #191c20;
+  --color-ink: #eceee9;
+  --color-ink-2: #c8ccd0;
+  --color-muted: #9aa1a8;
+  --color-line: #2b3036;
+  --color-accent: #7b93ff;
+  --color-accent-ink: #0b0d10;
+  --skel-parla: #23272c;
+}
+html[data-tema="koyu"] .tema-ters { filter: invert(1); }
+html[data-tema="koyu"] .grain::after { opacity: .05; }
+/* tema geçişi yumuşak olsun (yalnız renkler) */
+html.tema-gecis, html.tema-gecis * { transition: background-color .35s ease, border-color .35s ease, color .35s ease !important; }
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[dir="rtl"] {
+  --font-display: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+html[dir="rtl"] .font-display { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 h-12 text-[15px] font-medium whitespace-nowrap transition-[transform,background-color,color] duration-200 select-none;
+    transition-timing-function: var(--ease-out-soft);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { @apply bg-accent text-accent-ink hover:bg-ink; }
+  .btn-ghost { @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper; }
+  .btn-light { @apply bg-paper text-ink hover:bg-accent hover:text-accent-ink; }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-4 h-10 text-sm text-ink-2 transition-colors duration-150 hover:border-ink;
+  }
+  .chip[aria-pressed="true"] { @apply bg-ink text-paper border-ink; }
+
+  .container-x { @apply mx-auto w-full max-w-[1400px] px-5 md:px-10; }
+}
+
+/* Görsel yüklenirken iskelet */
+.img-skel { background: linear-gradient(100deg, var(--color-paper-2) 40%, var(--skel-parla) 50%, var(--color-paper-2) 60%); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .img-skel { animation: skel 1.4s linear infinite; }
+}
+@keyframes skel { to { background-position: -200% 0; } }
+
+/* Hareket azaltma: tüm geçişler anlık */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Kumaş dokusu: sabit, tıklanamaz katman (kaydırılan kapsayıcıda değil) */
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Açılış 3D sahnesi: sütundan ekran kenarına taşar, iç kenarı yumuşakça erir */
+@media (min-width: 1024px) {
+  .sahne-tasma { margin-inline-end: calc((min(100vw, 1400px) - 100vw) / 2 - 2.5rem); }
+  .sahne-maske {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  [dir="rtl"] .sahne-maske {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22%, #000 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to left, transparent 0, #000 22%, #000 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+}
+
+/* Tema düğmesi simgesi */
+html[data-tema="koyu"] .tema-ay, html:not([data-tema="koyu"]) .tema-gunes { display: none; }

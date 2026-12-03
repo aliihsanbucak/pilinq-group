@@ -1,0 +1,268 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { yol } from "../../lib/yol";
+import { LANGS, FABRICS, CONTACT, t, path, type Lang } from "../../i18n";
+import { products, img, countBy, type Product } from "../../lib/products";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+// Koleksiyon ızgarası: her grup için en çok görseli olan ürünün kapak görseli
+const byType = countBy("type");
+const byCat = countBy("category");
+const kapak = (f: (p: Product) => boolean) =>
+  [...products].filter(f).sort((a, b) => b.images.length - a.images.length)[0];
+const gruplar = [
+  { key: "tshirt", label: d.types.tshirt, n: byType.tshirt, p: kapak((p) => p.type === "tshirt" && p.category === "kompak"), q: "tur=tshirt", cls: "md:col-span-2 md:row-span-2" },
+  { key: "set", label: d.types.set, n: byType.set, p: kapak((p) => p.type === "set" && p.category === "kompak"), q: "tur=set", cls: "" },
+  { key: "jogger", label: d.types.jogger, n: byType.jogger, p: kapak((p) => p.type === "jogger"), q: "tur=jogger", cls: "" },
+  { key: "shorts", label: d.types.shorts, n: byType.shorts, p: kapak((p) => p.type === "shorts"), q: "tur=shorts", cls: "" },
+  { key: "sweatpants", label: d.types.sweatpants, n: byType.sweatpants, p: kapak((p) => p.type === "sweatpants" && p.category === "kompak"), q: "tur=sweatpants", cls: "" },
+  { key: "kids", label: d.cats.kids, n: byCat.kids, p: kapak((p) => p.category === "kids"), q: "koleksiyon=kids", cls: "md:col-span-2", pos: "object-[50%_30%]" },
+  { key: "swim", label: d.types.swim, n: byType.swim, p: kapak((p) => p.type === "swim"), q: "tur=swim", cls: "md:col-span-2", pos: "object-[50%_78%]" },
+];
+const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
+
+// 3D kumaşta denenebilecek renkler (ilk düğme: kumaşın kendi tonu)
+const RENKLER: { hex: string | null; ad: Record<Lang, string> }[] = [
+  { hex: null, ad: { tr: "Kumaşın kendi rengi", en: "Original colour", ar: "اللون الأصلي", ru: "Исходный цвет" } },
+  { hex: "#2e3d70", ad: { tr: "Lacivert", en: "Navy", ar: "كحلي", ru: "Тёмно-синий" } },
+  { hex: "#3a3d42", ad: { tr: "Siyah", en: "Black", ar: "أسود", ru: "Чёрный" } },
+  { hex: "#e6e6e1", ad: { tr: "Beyaz", en: "White", ar: "أبيض", ru: "Белый" } },
+  { hex: "#c4b293", ad: { tr: "Bej", en: "Beige", ar: "بيج", ru: "Бежевый" } },
+  { hex: "#757d5c", ad: { tr: "Haki", en: "Khaki", ar: "كاكي", ru: "Хаки" } },
+  { hex: "#a03d4c", ad: { tr: "Bordo", en: "Burgundy", ar: "عنابي", ru: "Бордовый" } },
+  { hex: "#d9663b", ad: { tr: "Turuncu", en: "Orange", ar: "برتقالي", ru: "Оранжевый" } },
+];
+const renkBaslik = { tr: "Renk dene", en: "Try a colour", ar: "جرّب لوناً", ru: "Примерить цвет" }[lang];
+---
+<Base lang={lang} route="">
+  <link slot="head" rel="preload" as="image" href={yol("/kumas/waffle_pique_cotton.webp")} fetchpriority="high" />
+
+  <!-- Açılış + kumaşlar: 3D sahne sağda sabit, metin solda akar -->
+  <section class="relative overflow-x-clip" id="kumaslar-sahne">
+    <div class="container-x grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-x-10">
+      <div class="relative z-10">
+        <!-- Açılış -->
+        <div class="flex min-h-[100dvh] flex-col justify-center pt-[calc(var(--nav-h)+2rem)] pb-12 lg:pb-24">
+          <h1 class="font-display text-[2.6rem] leading-[1.05] md:text-6xl md:leading-[1.02] font-semibold tracking-[-0.02em] max-w-[14ch]" data-gir>
+            {d.hero.title}
+          </h1>
+          <p class="mt-6 max-w-[42ch] text-lg text-muted leading-relaxed" data-gir>{d.hero.sub}</p>
+          <div class="mt-9 flex flex-wrap gap-3" data-gir>
+            <a href={path(lang, "katalog/")} class="btn btn-primary">{d.hero.cta}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={18} /></a>
+            <a href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="whatsapp-logo" size={18} />{d.hero.wa}</a>
+          </div>
+          <!-- Mobilde 3D sahne burada görünür -->
+          <div class="lg:hidden relative mt-10 aspect-[4/3] w-full" data-mobil-sahne>
+            <img src={yol("/kumas/waffle_pique_cotton.webp")} alt="" class="absolute inset-0 h-full w-full object-contain" width="1200" height="860" fetchpriority="high" />
+          </div>
+        </div>
+
+        <!-- Kumaşlar -->
+        <div id="kumaslar" class="scroll-mt-24 pb-16">
+          <h2 class="font-display text-3xl md:text-[2.6rem] leading-[1.1] font-semibold tracking-[-0.015em] max-w-[18ch]">{d.fabrics.title}</h2>
+          <p class="mt-4 max-w-[46ch] text-muted">{d.fabrics.sub}</p>
+          <ol class="mt-12">
+            {FABRICS.map((f, i) => {
+              const it = d.fabrics.items[f];
+              return (
+                <li class="flex min-h-[64dvh] flex-col justify-center border-t border-line py-12" data-kumas={f}>
+                  <span class="font-display text-sm text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 class="mt-3 font-display text-3xl md:text-4xl font-semibold tracking-[-0.01em]">{it.name}</h3>
+                  <p class="mt-4 max-w-[40ch] text-lg leading-relaxed text-ink-2">{it.text}</p>
+                  <p class="mt-5 text-[15px] text-muted">{it.use}</p>
+                  <img src={yol(`/kumas/${f}.webp`)} alt={it.name} loading="lazy" class="lg:hidden mt-8 w-full max-h-[60vh] object-contain" />
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+
+      <!-- Sabit 3D sahne (masaüstü) -->
+      <div class="hidden lg:block sahne-tasma">
+        <div class="sticky top-0 h-[100dvh] pt-[var(--nav-h)]">
+          <div class="relative h-full w-full sahne-maske" data-sahne>
+            <img src={yol("/kumas/waffle_pique_cotton.webp")} alt="" class="absolute inset-0 m-auto h-[88%] w-full object-contain transition-opacity duration-700" data-afis width="1200" height="860" fetchpriority="high" />
+            <canvas class="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing opacity-0 transition-opacity duration-700 touch-pan-y" data-tuval aria-label={d.hero.hint}></canvas>
+          </div>
+          <div class="absolute bottom-6 inset-x-0 flex flex-col items-center gap-3 opacity-0 transition-opacity duration-700" data-ipucu>
+              <div class="flex items-center gap-2 rounded-full border border-line bg-paper/80 backdrop-blur-md px-3 py-2" role="radiogroup" aria-label={renkBaslik}>
+                <span class="pe-1 text-[13px] text-muted">{renkBaslik}</span>
+                {RENKLER.map((r, i) => (
+                  <button type="button" role="radio" aria-checked={i === 0 ? "true" : "false"} aria-label={r.ad[lang]} title={r.ad[lang]} data-renk={r.hex ?? ""}
+                          class="relative h-7 w-7 rounded-full border border-ink/15 transition-transform duration-200 hover:scale-110 aria-checked:ring-2 aria-checked:ring-accent aria-checked:ring-offset-2 aria-checked:ring-offset-paper"
+                          style={r.hex ? `background:${r.hex}` : "background:conic-gradient(#5a76d8,#4a505a,#c9cccf,#3d8f9c,#5a76d8)"}></button>
+                ))}
+              </div>
+              <p class="text-sm text-muted">{d.hero.hint}</p>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Koleksiyon: asimetrik ızgara, gerçek ürün görselleri -->
+  <section id="koleksiyon" class="scroll-mt-20 py-20 md:py-28">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl md:text-[2.6rem] font-semibold tracking-[-0.015em]">{d.collection.title}</h2>
+          <p class="mt-3 text-muted">{d.collection.sub}</p>
+        </div>
+        <a href={path(lang, "katalog/")} class="btn btn-ghost">{d.collection.all} <span class="text-muted tabular-nums">{products.length}</span></a>
+      </div>
+
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 md:grid-rows-[repeat(3,minmax(0,22rem))] gap-3 md:gap-4">
+        {gruplar.map((g) => (
+          <a href={`${path(lang, "katalog/")}?${g.q}`} class:list={["group relative overflow-hidden bg-paper-2 min-h-64", g.cls]} data-kart>
+            {g.p && (
+              <img src={img(g.p, g.p.images[0], "l")} alt="" loading="lazy" class:list={["absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]", (g as any).pos ?? "object-top"]} />
+            )}
+            <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-sabit-koyu/65 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-sabit-acik">
+              <div>
+                <h3 class="font-display text-lg md:text-xl font-semibold">{g.label}</h3>
+                <p class="text-sm text-sabit-acik/80">{d.collection.count(g.n ?? 0)}</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sabit-acik text-sabit-koyu transition-transform duration-300 group-hover:-translate-y-0.5">
+                <Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={18} />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Showroom: tam genişlik görsel + adımlar -->
+  <section id="showroom" class="scroll-mt-20">
+    <div class="relative h-[78dvh] min-h-[28rem] overflow-hidden" data-paralaks-kap>
+      <img src={yol("/brand/showroom.webp")} alt="Pilinq Group showroom, Mersin" loading="lazy" class="absolute inset-0 h-[115%] w-full object-cover" data-paralaks />
+      <div class="absolute inset-0 bg-gradient-to-t from-sabit-koyu/80 via-sabit-koyu/20 to-transparent"></div>
+      <div class="container-x absolute inset-x-0 bottom-0 pb-12 md:pb-16 text-sabit-acik">
+        <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-[-0.015em] max-w-[20ch]">{d.production.title}</h2>
+        <p class="mt-4 max-w-[52ch] text-sabit-acik/85 text-lg">{d.production.text}</p>
+      </div>
+    </div>
+    <div class="container-x grid gap-10 py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:py-24">
+      <ol class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        {d.production.steps.map((s, i) => (
+          <li data-gir-kaydir>
+            <span class="font-display text-accent text-sm tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="mt-2 font-display text-xl font-semibold">{s.t}</h3>
+            <p class="mt-2 text-muted leading-relaxed max-w-[34ch]">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <img src={yol("/brand/depo.webp")} alt="" loading="lazy" class="w-full aspect-[16/10] object-cover" width="2150" height="1200" />
+    </div>
+  </section>
+
+  <!-- Teklif adımları -->
+  <section class="bg-paper-2">
+    <div class="container-x py-20 md:py-24">
+      <h2 class="font-display text-3xl md:text-[2.6rem] font-semibold tracking-[-0.015em]">{d.howto.title}</h2>
+      <ol class="mt-12 grid gap-8 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
+        {d.howto.steps.map((s, i) => (
+          <li class="border-t-2 border-ink pt-5" data-gir-kaydir>
+            <h3 class="font-display text-lg font-semibold"><span class="text-accent tabular-nums me-2">{i + 1}</span>{s.t}</h3>
+            <p class="mt-2 text-muted leading-relaxed">{s.d}</p>
+          </li>
+        ))}
+        <li class="list-none"><a href={path(lang, "teklif/")} class="btn btn-primary">{d.howto.cta}</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim" class="scroll-mt-20">
+    <div class="container-x grid gap-12 pt-20 md:pt-28 md:grid-cols-[1fr_1.2fr]">
+      <div>
+        <h2 class="font-display text-3xl md:text-[2.6rem] font-semibold tracking-[-0.015em]">{d.contact.title}</h2>
+        <p class="mt-4 max-w-[40ch] text-muted text-lg">{d.contact.text}</p>
+        <a href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener" class="btn btn-primary mt-8"><Icon name="whatsapp-logo" size={18} />{d.hero.wa}</a>
+      </div>
+      <dl class="grid gap-8 sm:grid-cols-2">
+        <div>
+          <dt class="flex items-center gap-2 text-sm text-muted"><Icon name="phone" size={18} />{d.contact.phone}</dt>
+          <dd class="mt-2 text-xl font-medium"><a href={CONTACT.phoneHref} dir="ltr" class="hover:text-accent">{CONTACT.phone}</a></dd>
+        </div>
+        <div>
+          <dt class="flex items-center gap-2 text-sm text-muted"><Icon name="envelope-simple" size={18} />{d.contact.email}</dt>
+          <dd class="mt-2 text-xl font-medium break-all"><a href={`mailto:${CONTACT.email}`} class="hover:text-accent">{CONTACT.email}</a></dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="flex items-center gap-2 text-sm text-muted"><Icon name="map-pin" size={18} />{d.contact.address}</dt>
+          <dd class="mt-2 text-xl font-medium max-w-[32ch]">{CONTACT.address}</dd>
+          <a href={CONTACT.maps} target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-accent hover:underline">{d.contact.route}<Icon name="arrow-up-right" size={16} /></a>
+        </div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  const azalt = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Giriş: başlık, alt metin ve düğmeler sırayla belirir
+  if (!azalt) {
+    gsap.from("[data-gir]", { y: 18, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.06 });
+    gsap.utils.toArray<HTMLElement>("[data-gir-kaydir]").forEach((el, i) => {
+      gsap.from(el, { y: 20, opacity: 0, duration: 0.7, ease: "expo.out", delay: (i % 4) * 0.06, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    });
+    gsap.utils.toArray<HTMLElement>("[data-kart]").forEach((el, i) => {
+      gsap.from(el, { y: 32, opacity: 0, duration: 0.8, ease: "expo.out", delay: (i % 3) * 0.07, scrollTrigger: { trigger: el, start: "top 92%", once: true } });
+    });
+    // Showroom görseli kaydırmaya bağlı hafif paralaks
+    const p = document.querySelector("[data-paralaks]");
+    if (p) gsap.fromTo(p, { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: "[data-paralaks-kap]", start: "top bottom", end: "bottom top", scrub: true } });
+  }
+
+  // 3D kumaş: yalnız masaüstünde ve WebGL varsa
+  const tuval = document.querySelector<HTMLCanvasElement>("[data-tuval]");
+  const masaustu = matchMedia("(min-width: 1024px)").matches;
+  if (tuval && masaustu) {
+    const yukle = async () => {
+      try {
+        const { kumasSahnesi } = await import("../../scripts/kumas3d");
+        const sahne = await kumasSahnesi(tuval, {
+          azalt,
+          hazir: () => {
+            tuval.classList.remove("opacity-0");
+            document.querySelector("[data-afis]")?.classList.add("opacity-0");
+            document.querySelector("[data-ipucu]")?.classList.remove("opacity-0");
+          },
+        });
+        // Renk deneme düğmeleri
+        const renkDugmeleri = [...document.querySelectorAll<HTMLButtonElement>("[data-renk]")];
+        renkDugmeleri.forEach((b) => b.addEventListener("click", () => {
+          renkDugmeleri.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+          sahne.renk(b.dataset.renk || null);
+        }));
+        // Kumaş bölümü kaydıkça sahnedeki kumaş değişir
+        document.querySelectorAll<HTMLElement>("[data-kumas]").forEach((el, i) => {
+          ScrollTrigger.create({
+            trigger: el, start: "top 55%", end: "bottom 55%",
+            onEnter: () => sahne.sec(el.dataset.kumas as any),
+            onEnterBack: () => sahne.sec(el.dataset.kumas as any),
+            onLeaveBack: () => { if (i === 0) sahne.sec("waffle_pique_cotton"); },
+          });
+        });
+      } catch (e) {
+        console.warn("3D sahne açılamadı, görsel gösteriliyor", e);
+      }
+    };
+    // giriş animasyonu bitince yükle: ana iş parçacığı çakışmasın
+    setTimeout(() => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(yukle, { timeout: 800 }) : yukle()), 700);
+  }
+</script>

@@ -1,0 +1,104 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import UrunKart from "../../components/UrunKart.astro";
+import { LANGS, TYPES, CATS, t, type Lang } from "../../i18n";
+import { products, countBy } from "../../lib/products";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const byType = countBy("type");
+const byCat = countBy("category");
+const SAYFA = 24;
+---
+<Base lang={lang} route="katalog/" title={d.catalog.title} desc={`${d.catalog.title} (${d.catalog.results(products.length)}). ${d.meta.desc}`}>
+  <section class="container-x pt-[calc(var(--nav-h)+3rem)]">
+    <h1 class="font-display text-4xl md:text-5xl font-semibold tracking-[-0.02em]">{d.catalog.title}</h1>
+    <p class="mt-3 text-muted">{d.catalog.sub}</p>
+
+    <div class="sticky top-[var(--nav-h)] z-30 -mx-5 md:-mx-10 mt-8 bg-paper/95 backdrop-blur-md px-5 md:px-10 py-4 border-b border-line" data-filtre>
+      <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <label class="relative block xl:w-72">
+          <span class="sr-only">{d.catalog.search}</span>
+          <Icon name="magnifying-glass" size={18} class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
+          <input type="search" inputmode="search" autocomplete="off" placeholder={d.catalog.search} data-ara
+                 class="h-11 w-full rounded-full border border-line bg-paper ps-11 pe-4 text-[15px] placeholder:text-muted focus:border-ink focus:outline-none" />
+        </label>
+        <div class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label={d.catalog.category}>
+          <button type="button" class="chip shrink-0" data-k="" aria-pressed="true">{d.catalog.all}</button>
+          {CATS.map((c) => <button type="button" class="chip shrink-0" data-k={c} aria-pressed="false">{d.cats[c]} <span class="ms-1.5 text-current/60 tabular-nums">{byCat[c] ?? 0}</span></button>)}
+        </div>
+      </div>
+      <div class="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label={d.catalog.type}>
+        <button type="button" class="chip shrink-0 h-9 text-[13px]" data-t="" aria-pressed="true">{d.catalog.all}</button>
+        {TYPES.filter((x) => byType[x]).map((x) => <button type="button" class="chip shrink-0 h-9 text-[13px]" data-t={x} aria-pressed="false">{d.types[x]}</button>)}
+      </div>
+    </div>
+
+    <p class="mt-6 text-sm text-muted" aria-live="polite" data-sonuc>{d.catalog.results(products.length)}</p>
+
+    <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4" data-izgara>
+      {products.map((p, i) => <UrunKart p={p} lang={lang} eager={i < 4} />)}
+    </div>
+
+    <div class="mt-14 hidden text-center" data-bos>
+      <p class="text-lg">{d.catalog.empty}</p>
+      <button type="button" class="btn btn-ghost mt-5" data-sifirla>{d.catalog.reset}</button>
+    </div>
+
+    <div class="mt-14 flex justify-center" data-daha-kap>
+      <button type="button" class="btn btn-ghost" data-daha>{d.catalog.more}</button>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ SAYFA, sonucMetni: d.catalog.results(0) }}>
+  // define:vars betiği satır içi çalışır; mantığı window'a bırakıyoruz
+  window.__katalog = { SAYFA, sonucMetni };
+</script>
+
+<script>
+  const { SAYFA, sonucMetni } = (window as any).__katalog as { SAYFA: number; sonucMetni: string };
+  const kartlar = [...document.querySelectorAll<HTMLElement>("[data-urun]")];
+  const ara = document.querySelector<HTMLInputElement>("[data-ara]")!;
+  const sonuc = document.querySelector<HTMLElement>("[data-sonuc]")!;
+  const bos = document.querySelector<HTMLElement>("[data-bos]")!;
+  const dahaKap = document.querySelector<HTMLElement>("[data-daha-kap]")!;
+  const url = new URL(location.href);
+  let k = url.searchParams.get("koleksiyon") ?? "";
+  let tur = url.searchParams.get("tur") ?? "";
+  let q = url.searchParams.get("q") ?? "";
+  let limit = SAYFA;
+  ara.value = q;
+
+  const normal = (s: string) => s.toLocaleLowerCase("tr").replace(/\s+/g, "");
+
+  function uygula(sayfaSifirla = true) {
+    if (sayfaSifirla) limit = SAYFA;
+    const nq = normal(q);
+    const eslesen = kartlar.filter((el) =>
+      (!k || el.dataset.koleksiyon === k) && (!tur || el.dataset.tur === tur) && (!nq || normal(el.dataset.kod!).includes(nq)));
+    const set = new Set(eslesen.slice(0, limit));
+    kartlar.forEach((el) => { el.hidden = !set.has(el); });
+    sonuc.textContent = sonucMetni.replace("0", String(eslesen.length));
+    bos.classList.toggle("hidden", eslesen.length > 0);
+    dahaKap.classList.toggle("hidden", eslesen.length <= limit);
+    document.querySelectorAll<HTMLButtonElement>("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+    document.querySelectorAll<HTMLButtonElement>("[data-t]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tur)));
+    const u = new URL(location.href);
+    k ? u.searchParams.set("koleksiyon", k) : u.searchParams.delete("koleksiyon");
+    tur ? u.searchParams.set("tur", tur) : u.searchParams.delete("tur");
+    q ? u.searchParams.set("q", q) : u.searchParams.delete("q");
+    history.replaceState(null, "", u);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-k]").forEach((b) => b.addEventListener("click", () => { k = b.dataset.k!; uygula(); }));
+  document.querySelectorAll<HTMLButtonElement>("[data-t]").forEach((b) => b.addEventListener("click", () => { tur = b.dataset.t!; uygula(); }));
+  ara.addEventListener("input", () => { q = ara.value.trim(); uygula(); });
+  document.querySelector("[data-sifirla]")!.addEventListener("click", () => { k = tur = q = ""; ara.value = ""; uygula(); });
+  document.querySelector("[data-daha]")!.addEventListener("click", () => { limit += SAYFA; uygula(false); });
+  uygula();
+</script>

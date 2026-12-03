@@ -1,0 +1,196 @@
+---
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { yol } from "../lib/yol";
+import { LANGS, DIR, LANG_NAME, LANG_SHORT, CONTACT, t, path, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  desc?: string;
+  // Bu sayfanın dil bağımsız yolu (ör. "katalog/"), dil değiştirici ve hreflang için
+  route: string;
+  image?: string;
+}
+const { lang, title, desc, route, image = yol("/brand/showroom.webp") } = Astro.props;
+const d = t(lang);
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const pageTitle = title ? `${title} | Pilinq Group` : d.meta.title;
+const pageDesc = desc ?? d.meta.desc;
+const canonical = `${site}${path(lang, route)}`;
+const nav = [
+  { href: `${path(lang)}#koleksiyon`, label: d.nav.collection },
+  { href: `${path(lang)}#kumaslar`, label: d.nav.fabrics },
+  { href: `${path(lang)}#showroom`, label: d.nav.production },
+  { href: `${path(lang)}#iletisim`, label: d.nav.contact },
+];
+const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
+---
+<!doctype html>
+<html lang={lang} dir={DIR[lang]} class="grain">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${site}${path(l, route)}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${site}${path("tr", route)}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={`${site}${image}`} />
+    <meta property="og:locale" content={{ tr: "tr_TR", en: "en_US", ar: "ar_AR", ru: "ru_RU" }[lang]} />
+    <meta name="theme-color" content="#f2f3f0" data-tema-renk />
+    <script is:inline>
+      (function () {
+        var k = null; try { k = localStorage.getItem("pilinq-tema"); } catch (e) {}
+        var t = k || (matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik");
+        document.documentElement.dataset.tema = t;
+        var m = document.querySelector("[data-tema-renk]"); if (m) m.content = t === "koyu" ? "#0f1113" : "#f2f3f0";
+      })();
+    </script>
+    <link rel="icon" type="image/png" href={yol("/favicon.png")} />
+    <slot name="head" />
+  </head>
+  <body class="min-h-[100dvh] bg-paper text-ink antialiased">
+    <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[80] btn btn-primary">{{ tr: "İçeriğe geç", en: "Skip to content", ar: "انتقل إلى المحتوى", ru: "К содержимому" }[lang]}</a>
+
+    <header class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300" data-ust>
+      <div class="container-x flex h-[var(--nav-h)] items-center justify-between gap-3 sm:gap-6">
+        <a href={path(lang)} class="flex items-center gap-3 shrink-0" aria-label="Pilinq Group">
+          <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-10 w-auto" />
+          <span translate="no" class="notranslate hidden sm:inline font-display text-[15px] font-semibold tracking-[0.02em] leading-none">PILINQ<span class="text-muted font-normal"> GROUP</span></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-[15px] text-ink-2" aria-label="Ana menü">
+          {nav.map((n) => <a href={n.href} class="hover:text-accent transition-colors">{n.label}</a>)}
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <details class="relative" data-dil>
+            <summary class="chip cursor-pointer list-none gap-1.5" aria-label={d.nav.lang}>
+              <Icon name="globe" size={18} />{LANG_SHORT[lang]}
+            </summary>
+            <ul class="absolute end-0 mt-2 min-w-40 bg-paper border border-line py-2 shadow-[0_12px_40px_-12px_rgb(18_20_23/0.25)]">
+              {LANGS.map((l) => (
+                <li>
+                  <a href={path(l, route)} hreflang={l} lang={l} class:list={["block px-4 py-2 text-[15px] hover:bg-paper-2", l === lang && "text-accent font-medium"]} aria-current={l === lang ? "true" : undefined}>{LANG_NAME[l]}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          <button type="button" class="chip h-10 w-10 justify-center px-0" data-tema-dugme aria-label={{ tr: "Açık / koyu tema", en: "Light / dark theme", ar: "المظهر الفاتح / الداكن", ru: "Светлая / тёмная тема" }[lang]}>
+            <Icon name="moon" size={18} class="tema-ay" />
+            <Icon name="sun" size={18} class="tema-gunes" />
+          </button>
+
+          <a href={path(lang, "teklif/")} class="btn btn-ghost h-10 w-10 px-0 sm:w-auto sm:px-4 relative" aria-label={d.nav.list}>
+            <Icon name="clipboard-text" size={18} />
+            <span class="hidden sm:inline">{d.nav.list}</span>
+            <span data-liste-sayi hidden class="absolute -top-1.5 -end-1.5 grid place-items-center min-w-5 h-5 px-1 rounded-full bg-accent text-accent-ink text-[11px] font-semibold">0</span>
+          </a>
+
+          <button type="button" class="lg:hidden chip h-10 w-10 justify-center px-0" aria-expanded="false" aria-controls="mobil-menu" data-menu-ac aria-label={d.nav.menu}>
+            <Icon name="list" size={20} />
+          </button>
+        </div>
+      </div>
+
+      <div id="mobil-menu" class="lg:hidden hidden border-t border-line bg-paper" data-menu>
+        <nav class="container-x flex flex-col py-4 text-lg" aria-label="Mobil menü">
+          {nav.map((n) => <a href={n.href} class="py-3 border-b border-line/70 last:border-0">{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <slot />
+    </main>
+
+    <footer class="mt-24 bg-sabit-koyu text-sabit-acik border-t border-line">
+      <div class="container-x grid gap-10 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <div class="flex items-center gap-3">
+            <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-12 w-auto" />
+            <span translate="no" class="notranslate font-display text-[15px] font-semibold">PILINQ GROUP</span>
+          </div>
+          <p class="mt-4 max-w-[38ch] text-sabit-acik/70">{d.meta.desc.split(".")[0]}.</p>
+        </div>
+        <div class="space-y-2 text-sabit-acik/80">
+          <a class="block hover:text-sabit-acik" href={CONTACT.phoneHref} dir="ltr">{CONTACT.phone}</a>
+          <a class="block hover:text-sabit-acik" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a class="block hover:text-sabit-acik" href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener">{d.contact.whatsapp}</a>
+        </div>
+        <div class="text-sabit-acik/80">
+          <p>{CONTACT.address}</p>
+          <a class="mt-2 inline-flex items-center gap-1 hover:text-sabit-acik" href={CONTACT.maps} target="_blank" rel="noopener">{d.contact.route}<Icon name="arrow-up-right" size={16} /></a>
+        </div>
+      </div>
+      <div class="container-x flex flex-wrap justify-between gap-3 border-t border-sabit-acik/15 py-6 text-sm text-sabit-acik/55">
+        <span>© {new Date().getFullYear()} <span translate="no">Pilinq Group</span>. {d.footer.rights}</span>
+        <span>{d.footer.madeIn}</span>
+      </div>
+    </footer>
+
+    <a href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener" aria-label={d.contact.whatsapp}
+       class="fixed bottom-5 end-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-[0_10px_30px_-8px_rgb(18_20_23/0.45)] transition-transform hover:-translate-y-0.5 active:scale-95">
+      <Icon name="whatsapp-logo" size={28} />
+    </a>
+
+    <script>
+      import Lenis from "lenis";
+      import { baslat } from "../scripts/liste";
+
+      baslat();
+
+      const azalt = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!azalt) {
+        const lenis = new Lenis({ lerp: 0.11, anchors: { offset: -72 } });
+        (window as any).__lenis = lenis;
+        const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+
+      // Üst çubuk: sayfa kaydırılınca zemin kazanır (IntersectionObserver ile, scroll dinleyicisi yok)
+      const ust = document.querySelector<HTMLElement>("[data-ust]")!;
+      const isaret = document.createElement("div");
+      isaret.style.cssText = "position:absolute;top:0;height:8px;width:1px;pointer-events:none";
+      document.body.prepend(isaret);
+      new IntersectionObserver(([e]) => {
+        ust.classList.toggle("bg-paper/90", !e.isIntersecting);
+        ust.classList.toggle("backdrop-blur-md", !e.isIntersecting);
+        ust.classList.toggle("shadow-[0_1px_0_rgb(18_20_23/0.08)]", !e.isIntersecting);
+      }).observe(isaret);
+
+      // Mobil menü
+      const ac = document.querySelector<HTMLButtonElement>("[data-menu-ac]");
+      const menu = document.querySelector<HTMLElement>("[data-menu]");
+      ac?.addEventListener("click", () => {
+        const acik = ac.getAttribute("aria-expanded") === "true";
+        ac.setAttribute("aria-expanded", String(!acik));
+        menu!.classList.toggle("hidden", acik);
+      });
+      menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.classList.add("hidden"); ac?.setAttribute("aria-expanded", "false"); }));
+
+      // Tema düğmesi: seçim kalıcı; yalnız geçiş anında renk animasyonu
+      document.querySelector("[data-tema-dugme]")?.addEventListener("click", () => {
+        const kok = document.documentElement;
+        const yeni = kok.dataset.tema === "koyu" ? "acik" : "koyu";
+        kok.classList.add("tema-gecis");
+        kok.dataset.tema = yeni;
+        try { localStorage.setItem("pilinq-tema", yeni); } catch {}
+        document.querySelector<HTMLMetaElement>("[data-tema-renk]")!.content = yeni === "koyu" ? "#0f1113" : "#f2f3f0";
+        window.dispatchEvent(new CustomEvent("tema:degisti", { detail: yeni }));
+        setTimeout(() => kok.classList.remove("tema-gecis"), 400);
+      });
+
+      // Dil menüsü dışarı tıklanınca kapanır
+      document.addEventListener("click", (e) => {
+        const d = document.querySelector<HTMLDetailsElement>("[data-dil]");
+        if (d?.open && !d.contains(e.target as Node)) d.open = false;
+      });
+    </script>
+  </body>
+</html>

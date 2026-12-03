@@ -1,0 +1,12 @@
+---
+// Phosphor ikonları (regular), derleme anında satır içi SVG olarak gömülür.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+interface Props { name: string; size?: number; class?: string; label?: string }
+const { name, size = 20, class: cls = "", label } = Astro.props;
+const file = join(process.cwd(), "node_modules/@phosphor-icons/core/assets/regular", `${name}.svg`);
+const svg = readFileSync(file, "utf8")
+  .replace("<svg ", `<svg width="${size}" height="${size}" class="${cls}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} `);
+---
+<Fragment set:html={svg} />
