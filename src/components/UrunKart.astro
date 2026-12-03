@@ -2,12 +2,15 @@
 import Icon from "./Icon.astro";
 import { t, path, type Lang } from "../i18n";
 import { img, typeName, catName, productModels, type Product } from "../lib/products";
+import { urunRenkleri, renkAdi, renkStil } from "../lib/renkler";
 
 interface Props { p: Product; lang: Lang; eager?: boolean }
 const { p, lang, eager = false } = Astro.props;
 const d = t(lang);
 const ikinci = p.images[1];
 const href = path(lang, `urun/${p.slug}/`);
+const renkler = urunRenkleri(p.slug, p.images);
+const GOSTER = 6;
 ---
 <article class="group relative" data-urun data-tur={p.type} data-koleksiyon={p.category} data-kod={p.code.toLocaleLowerCase("tr")}>
   <a href={href} class="block relative aspect-[4/5] overflow-hidden bg-paper-2 img-skel" aria-label={`${typeName(lang, p)} ${p.code}`}>
@@ -25,6 +28,15 @@ const href = path(lang, `urun/${p.slug}/`);
     <a href={href} class="min-w-0">
       <h3 class="font-medium leading-snug truncate">{typeName(lang, p)}</h3>
       <p class="text-sm text-muted tabular-nums" dir="ltr" translate="no">{p.code}<span class="sr-only"> · {catName(lang, p)}</span></p>
+      {renkler.length > 1 && (
+        <p class="mt-2 flex items-center gap-1" title={renkler.map((r) => renkAdi(lang, r.id)).join(", ")}>
+          <span class="sr-only">{d.variant.colors(renkler.length)}: {renkler.map((r) => renkAdi(lang, r.id)).join(", ")}</span>
+          {renkler.slice(0, GOSTER).map((r) => (
+            <span aria-hidden="true" class="kart-renk h-3 w-3 rounded-full" style={`background:${renkStil(r.id)}`}></span>
+          ))}
+          {renkler.length > GOSTER && <span aria-hidden="true" class="ms-0.5 text-xs text-muted tabular-nums">+{renkler.length - GOSTER}</span>}
+        </p>
+      )}
     </a>
     <button type="button" class="group/b chip h-9 w-9 shrink-0 justify-center px-0 aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink"
             data-ekle={p.slug} data-kod={p.code} data-ekle-metin={d.product.add} data-eklendi={d.product.added} aria-pressed="false" title={d.product.add}>

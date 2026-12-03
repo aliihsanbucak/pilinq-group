@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import { LANGS, CONTACT, t, path, type Lang } from "../../i18n";
 import { products, img, typeName } from "../../lib/products";
+import { urunRenkleri, renkAdi, renkStil, bedenler } from "../../lib/renkler";
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -10,11 +11,17 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 // İstemcinin liste kalemlerini çizebilmesi için hafif ürün sözlüğü
-const sozluk = Object.fromEntries(products.map((p) => [p.slug, { c: p.code, n: typeName(lang, p), i: img(p), h: path(lang, `urun/${p.slug}/`) }]));
+// r: [renk anahtarı, adı, yuvarlak arka planı, görsel]; b: beden listesi
+const sozluk = Object.fromEntries(products.map((p) => [p.slug, {
+  c: p.code, n: typeName(lang, p), i: img(p), h: path(lang, `urun/${p.slug}/`),
+  r: urunRenkleri(p.slug, p.images).map((r) => [r.id, renkAdi(lang, r.id), renkStil(r.id), img(p, r.gorseller[0])]),
+  b: bedenler(p.category),
+}]));
 const metin = {
   remove: d.quote.remove, pcs: d.product.pcs, qty: d.product.qty, greeting: d.quote.greeting, lineQty: d.quote.lineQty,
   name: d.quote.name, company: d.quote.company, country: d.quote.country, required: d.quote.required,
   wa: CONTACT.wa, email: CONTACT.email, subject: d.quote.title,
+  color: d.variant.color, size: d.variant.size, assort: d.variant.assort, chooseColor: d.variant.chooseColor,
 };
 ---
 <Base lang={lang} route="teklif/" title={d.quote.title}>
@@ -65,8 +72,8 @@ const metin = {
 </script>
 
 <script>
-  import { oku, cikar, adet, temizle } from "../../scripts/liste";
-  type Bilgi = { c: string; n: string; i: string; h: string };
+  import { oku, cikar, guncelle, temizle, anahtar, type Kalem } from "../../scripts/liste";
+  type Bilgi = { c: string; n: string; i: string; h: string; r: [string, string, string, string][]; b: string[] };
   const { sozluk, metin } = (window as any).__teklif as { sozluk: Record<string, Bilgi>; metin: Record<string, string> };
   const ul = document.querySelector<HTMLUListElement>("[data-kalemler]")!;
   const bos = document.querySelector<HTMLElement>("[data-bos]")!;
@@ -74,6 +81,39 @@ const metin = {
   const form = document.querySelector<HTMLFormElement>("[data-form]")!;
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const renkBul = (k: Kalem) => sozluk[k.slug].r.find((r) => r[0] === k.renk);
+
+  function satir(k: Kalem) {
+    const b = sozluk[k.slug];
+    const a = esc(anahtar(k));
+    const r = renkBul(k);
+    const secili = new Set(k.beden ?? []);
+    const renkler = b.r.length ? `<div class="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="${esc(metin.color)}">
+        ${b.r.map(([id, ad, st]) => `<button type="button" role="radio" aria-checked="${id === k.renk}" class="renk-yuvarlak h-8 w-8" data-renk-sec="${a}" data-id="${esc(id)}" title="${esc(ad)}" aria-label="${esc(ad)}"><span style="background:${esc(st)}"></span></button>`).join("")}
+        ${r ? "" : `<span class="ms-1 text-xs font-medium text-accent">${esc(metin.chooseColor)}</span>`}
+      </div>` : "";
+    const bedenler = `<div class="flex flex-wrap gap-1.5" aria-label="${esc(metin.size)}">
+        <button type="button" class="chip h-8 px-3 text-xs" aria-pressed="${secili.size === 0}" data-beden-sec="${a}" data-b="">${esc(metin.assort)}</button>
+        ${b.b.map((x) => `<button type="button" class="chip h-8 min-w-10 justify-center px-2.5 text-xs tabular-nums" dir="ltr" aria-pressed="${secili.has(x)}" data-beden-sec="${a}" data-b="${esc(x)}">${esc(x)}</button>`).join("")}
+      </div>`;
+    return `<li class="grid grid-cols-[4rem_minmax(0,1fr)_auto] gap-x-4 gap-y-3 py-5">
+        <a href="${b.h}" class="row-span-2 block aspect-[4/5] self-start overflow-hidden bg-paper-2"><img src="${r ? r[3] : b.i}" alt="" class="h-full w-full object-cover" loading="lazy"></a>
+        <div class="min-w-0">
+          <a href="${b.h}" class="font-medium hover:text-accent">${esc(b.n)}</a>
+          <p class="text-sm text-muted"><span class="tabular-nums whitespace-nowrap" dir="ltr" translate="no">${esc(b.c)}</span>${r ? ` · ${esc(r[1])}` : ""}</p>
+        </div>
+        <button type="button" class="chip h-10 w-10 justify-center px-0" data-sil="${a}" aria-label="${esc(metin.remove)} ${esc(b.c)}">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+        </button>
+        <div class="col-span-2 grid gap-3">
+          ${renkler}
+          ${bedenler}
+          <label class="flex items-center gap-2 text-sm text-muted"><span>${esc(metin.qty)}</span>
+            <input type="number" min="0" step="50" inputmode="numeric" value="${k.qty || ""}" placeholder="0" data-adet="${a}"
+              class="h-10 w-24 rounded-full border border-line bg-paper px-4 text-ink tabular-nums focus:border-ink focus:outline-none">${esc(metin.pcs)}</label>
+        </div>
+      </li>`;
+  }
 
   function ciz() {
     const list = oku().filter((k) => sozluk[k.slug]);
@@ -81,27 +121,31 @@ const metin = {
     ul.classList.toggle("hidden", list.length === 0);
     temizleBtn.classList.toggle("hidden", list.length === 0);
     form.classList.toggle("opacity-50", list.length === 0);
-    ul.innerHTML = list.map((k) => {
-      const b = sozluk[k.slug];
-      return `<li class="flex items-center gap-4 py-4">
-        <a href="${b.h}" class="block w-16 shrink-0 aspect-[4/5] overflow-hidden bg-paper-2"><img src="${b.i}" alt="" class="h-full w-full object-cover" loading="lazy"></a>
-        <div class="min-w-0 flex-1"><a href="${b.h}" class="font-medium hover:text-accent">${esc(b.n)}</a><p class="text-sm text-muted tabular-nums whitespace-nowrap" dir="ltr" translate="no">${esc(b.c)}</p></div>
-        <label class="flex items-center gap-2 text-sm text-muted"><span class="sr-only">${esc(metin.qty)}</span>
-          <input type="number" min="0" step="50" inputmode="numeric" value="${k.qty || ""}" placeholder="0" data-adet="${k.slug}"
-            class="h-10 w-20 sm:w-24 rounded-full border border-line bg-paper px-4 text-ink tabular-nums focus:border-ink focus:outline-none">${esc(metin.pcs)}</label>
-        <button type="button" class="chip h-10 w-10 justify-center px-0" data-sil="${k.slug}" aria-label="${esc(metin.remove)} ${esc(b.c)}">
-          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
-        </button></li>`;
-    }).join("");
+    ul.innerHTML = list.map(satir).join("");
   }
 
   ul.addEventListener("input", (e) => {
     const i = (e.target as HTMLElement).closest<HTMLInputElement>("[data-adet]");
-    if (i) adet(i.dataset.adet!, Number(i.value));
+    if (i) guncelle(i.dataset.adet!, { qty: Number(i.value) });
   });
   ul.addEventListener("click", (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-sil]");
-    if (b) { cikar(b.dataset.sil!); ciz(); }
+    const t = e.target as HTMLElement;
+    const sil = t.closest<HTMLButtonElement>("[data-sil]");
+    if (sil) { cikar(sil.dataset.sil!); return ciz(); }
+    const rk = t.closest<HTMLButtonElement>("[data-renk-sec]");
+    if (rk) { guncelle(rk.dataset.renkSec!, { renk: rk.dataset.id }); return ciz(); }
+    const bd = t.closest<HTMLButtonElement>("[data-beden-sec]");
+    if (bd) {
+      const a = bd.dataset.bedenSec!;
+      const k = oku().find((x) => anahtar(x) === a);
+      if (!k) return;
+      const s = new Set(k.beden ?? []);
+      if (!bd.dataset.b) s.clear();
+      else s.has(bd.dataset.b) ? s.delete(bd.dataset.b) : s.add(bd.dataset.b);
+      guncelle(a, { beden: [...s] });
+      ciz();
+      ul.querySelector<HTMLButtonElement>(`[data-beden-sec="${CSS.escape(a)}"][data-b="${CSS.escape(bd.dataset.b ?? "")}"]`)?.focus();
+    }
   });
   temizleBtn.addEventListener("click", () => { temizle(); ciz(); });
   window.addEventListener("storage", ciz);
@@ -117,7 +161,11 @@ const metin = {
     const hata = form.querySelector<HTMLElement>("[data-hata]")!;
     hata.classList.toggle("hidden", !!ad);
     if (!ad) { form.querySelector<HTMLInputElement>('[name="ad"]')!.focus(); return; }
-    const satirlar = list.map((k) => `- ${sozluk[k.slug].c} (${sozluk[k.slug].n})${k.qty ? `: ${k.qty} ${metin.lineQty}` : ""}`);
+    const satirlar = list.map((k) => {
+      const b = sozluk[k.slug], r = renkBul(k);
+      const parca = [`${b.c} ${b.n}`.trim(), r ? r[1] : "", `${metin.size}: ${k.beden?.length ? k.beden.join(", ") : metin.assort}`].filter(Boolean);
+      return `- ${parca.join(" · ")}${k.qty ? `: ${k.qty} ${metin.lineQty}` : ""}`;
+    });
     const kunye = [
       `${metin.name}: ${ad}`,
       f.get("firma") ? `${metin.company}: ${f.get("firma")}` : "",

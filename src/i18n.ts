@@ -34,6 +34,7 @@ type Dict = {
   cats: Record<(typeof CATS)[number], string>;
   catalog: { title: string; sub: string; search: string; category: string; type: string; all: string; empty: string; reset: string; results: (n: number) => string; more: string };
   product: { code: string; category: string; type: string; add: string; added: string; qty: string; pcs: string; note: string; back: string; related: string; view3d: string; viewPhoto: string; drag: string; info: string };
+  variant: { color: string; size: string; sizeHint: string; assort: string; age: string; colors: (n: number) => string; inList: string; addedToast: string; chooseColor: string };
   quote: { title: string; sub: string; empty: string; browse: string; remove: string; name: string; company: string; country: string; message: string; sendWa: string; sendMail: string; clear: string; greeting: string; lineQty: string; required: string };
   footer: { rights: string; madeIn: string };
 };
@@ -98,9 +99,10 @@ const tr: Dict = {
   },
   product: {
     code: "Ürün kodu", category: "Koleksiyon", type: "Tür", add: "Teklif listesine ekle", added: "Listede", qty: "Adet", pcs: "adet",
-    note: "Renk ve beden seçenekleri için teklif listenize not ekleyebilirsiniz.", back: "Kataloğa dön", related: "Benzer ürünler",
+    note: "Her renk listeye ayrı satır olarak eklenir. Beden ve adetleri listede de değiştirebilirsiniz.", back: "Kataloğa dön", related: "Benzer ürünler",
     view3d: "3D görünüm", viewPhoto: "Fotoğraf", drag: "Çevirmek için sürükleyin", info: "Ürün bilgisi",
   },
+  variant: { color: "Renk", size: "Beden", sizeHint: "Birden fazla beden seçebilirsiniz", assort: "Asorti seri", age: "yaş", colors: (n) => `${n} renk`, inList: "Listede", addedToast: "Listeye eklendi", chooseColor: "Renk seçin" },
   quote: {
     title: "Teklif listesi",
     sub: "Seçtiğiniz ürünler bu cihazda saklanır. Adetleri girip listeyi bize gönderin.",
@@ -181,9 +183,10 @@ const en: Dict = {
   },
   product: {
     code: "Product code", category: "Collection", type: "Type", add: "Add to quote list", added: "In your list", qty: "Quantity", pcs: "pcs",
-    note: "Add a note to your quote list for colour and size options.", back: "Back to catalogue", related: "Similar products",
+    note: "Each colour is added as a separate line. You can change sizes and quantities in your list too.", back: "Back to catalogue", related: "Similar products",
     view3d: "3D view", viewPhoto: "Photo", drag: "Drag to rotate", info: "Product details",
   },
+  variant: { color: "Colour", size: "Size", sizeHint: "You can select more than one size", assort: "Assorted run", age: "yrs", colors: (n) => `${n} colours`, inList: "In your list", addedToast: "Added to your list", chooseColor: "Choose a colour" },
   quote: {
     title: "Quote list",
     sub: "Your selection is saved on this device. Enter quantities and send the list to us.",
@@ -264,9 +267,10 @@ const ar: Dict = {
   },
   product: {
     code: "رمز المنتج", category: "المجموعة", type: "النوع", add: "أضف إلى قائمة طلب السعر", added: "في قائمتك", qty: "الكمية", pcs: "قطعة",
-    note: "يمكنك إضافة ملاحظة في قائمتك بخصوص الألوان والمقاسات.", back: "العودة إلى الكتالوج", related: "منتجات مشابهة",
+    note: "يُضاف كل لون كسطر مستقل. يمكنك تعديل المقاسات والكميات في القائمة أيضاً.", back: "العودة إلى الكتالوج", related: "منتجات مشابهة",
     view3d: "عرض ثلاثي الأبعاد", viewPhoto: "صورة", drag: "اسحب للتدوير", info: "تفاصيل المنتج",
   },
+  variant: { color: "اللون", size: "المقاس", sizeHint: "يمكنك اختيار أكثر من مقاس", assort: "سلسلة مشكّلة", age: "سنة", colors: (n) => `${n} ألوان`, inList: "في قائمتك", addedToast: "أضيف إلى قائمتك", chooseColor: "اختر لوناً" },
   quote: {
     title: "قائمة طلب السعر",
     sub: "تُحفظ اختياراتك على هذا الجهاز. أدخل الكميات وأرسل القائمة إلينا.",
@@ -347,9 +351,10 @@ const ru: Dict = {
   },
   product: {
     code: "Артикул", category: "Коллекция", type: "Тип", add: "Добавить в список", added: "В списке", qty: "Количество", pcs: "шт.",
-    note: "Цвета и размеры можно указать в примечании к списку.", back: "Назад в каталог", related: "Похожие товары",
+    note: "Каждый цвет добавляется отдельной строкой. Размеры и количество можно изменить и в списке.", back: "Назад в каталог", related: "Похожие товары",
     view3d: "3D-вид", viewPhoto: "Фото", drag: "Потяните, чтобы повернуть", info: "О товаре",
   },
+  variant: { color: "Цвет", size: "Размер", sizeHint: "Можно выбрать несколько размеров", assort: "Размерный ряд", age: "лет", colors: (n) => `${n} цв.`, inList: "В списке", addedToast: "Добавлено в список", chooseColor: "Выберите цвет" },
   quote: {
     title: "Список для расчёта",
     sub: "Ваш выбор сохраняется на этом устройстве. Укажите количество и отправьте список нам.",

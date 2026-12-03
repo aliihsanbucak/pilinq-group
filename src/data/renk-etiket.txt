@@ -1,0 +1,262 @@
+# Ürün fotoğraflarının renkleri: "slug: <1. görselin rengi> <2. görselin rengi> ..."
+# Renk anahtarları src/lib/renkler.ts içindeki RENK listesinden. Elle düzeltilebilir;
+# sonra `npm run build` yeterli. Aynı renkteki görseller (ön/arka) tek renk olarak gösterilir.
+kt-304: beyaz acik-gri siyah tas acik-gri antrasit siyah tas beyaz
+kt-305: lacivert siyah yesil beyaz gri
+kt-314: koyu-yesil kahve siyah beyaz
+kt-319: siyah koyu-yesil ekru kahve beyaz
+kt-346: beyaz tas lacivert siyah koyu-yesil
+g-1: antrasit beyaz bej petrol siyah
+g-2: kahve siyah kahve beyaz beyaz bebek-mavisi lacivert lacivert siyah
+g-3: siyah lacivert lacivert mavi mavi kahve siyah beyaz
+g-4: beyaz lacivert siyah kahve kahve siyah siyah lacivert beyaz
+g-6: gri siyah kahve lacivert beyaz
+g-7: beyaz lacivert kahve siyah
+g-8: beyaz siyah beyaz kahve siyah lacivert
+g-9: lacivert siyah bordo acik-gri tas
+g-10: tas bordo beyaz siyah acik-gri
+g-11: lacivert siyah beyaz bej
+g-12: cizgili-gri cizgili-haki cizgili-bej
+g-13: cizgili-kahve cizgili-gri cizgili-siyah cizgili-kahve
+g-14: siyah beyaz tas koyu-yesil
+g-15: koyu-yesil beyaz siyah lacivert tas
+g-16: lacivert koyu-yesil bej siyah beyaz
+g-17: beyaz+mavi beyaz+siyah bej+kahve
+g-18: beyaz beyaz lacivert siyah petrol
+g-19: kahve lacivert lacivert acik-gri beyaz beyaz siyah acik-gri vizon
+g-20: koyu-yesil siyah acik-gri mavi beyaz lacivert
+g-21: siyah lacivert beyaz acik-gri kahve
+g-22: beyaz lacivert bej acik-gri antrasit siyah
+g-23: cizgili-siyah cizgili-siyah cizgili-gri cizgili-siyah
+g-24: beyaz koyu-yesil vizon siyah petrol
+g-25: antrasit acik-gri acik-gri antrasit siyah beyaz tas beyaz siyah
+g-26: gri bej vizon beyaz lacivert siyah koyu-yesil
+g-27: bebek-mavisi lacivert lacivert siyah camel bebek-mavisi siyah camel
+g-28: koyu-yesil lacivert acik-gri siyah tas kahve
+g-29: siyah beyaz bordo petrol acik-gri
+g-30: lacivert koyu-yesil tas acik-gri kahve siyah
+g-31: kahve haki acik-gri siyah lacivert
+g-32: siyah bordo lacivert bej
+g-33: antrasit gri-mavi bebek-mavisi beyaz
+g-34: kahve bej acik-gri lacivert beyaz beyaz siyah
+g-36: antrasit acik-gri beyaz gri-mavi
+g-37: lacivert kahve siyah kiremit mavi
+g-38: lacivert kahve siyah koyu-yesil beyaz
+g-39: koyu-yesil lacivert ekru siyah kiremit gri-mavi
+g-40: beyaz bordo siyah lacivert
+g-41: beyaz siyah bej kahve lacivert koyu-yesil
+g-42: kahve siyah koyu-yesil bej lacivert beyaz
+g-43: ekru beyaz koyu-yesil siyah kahve lacivert
+g-44: lacivert beyaz siyah bej kahve koyu-yesil
+g-45: bej koyu-yesil lacivert beyaz siyah kahve
+g-46: beyaz beyaz koyu-yesil bej siyah siyah bej koyu-yesil lacivert
+g-48: kahve acik-gri siyah gri-mavi beyaz
+g-49: koyu-yesil vizon koyu-yesil siyah beyaz
+g-50: lacivert beyaz bej kahve siyah
+g-51: beyaz siyah bej lacivert kahve
+g-52: kahve koyu-yesil beyaz lacivert siyah bej lacivert
+g-53: gri gri ekru
+g-54: beyaz bej koyu-yesil kahve siyah
+g-55: lacivert bej beyaz kahve siyah koyu-yesil
+g-56: koyu-yesil bej lacivert siyah beyaz kahve
+g-57: lacivert kahve beyaz koyu-yesil siyah bej
+g-58: siyah acik-gri koyu-yesil beyaz lacivert
+g-59: koyu-yesil gri-mavi beyaz siyah tas
+g-60: kahve koyu-yesil beyaz siyah lacivert
+g-61: vizon koyu-yesil siyah koyu-yesil beyaz
+g-62: lacivert acik-gri siyah gri-mavi koyu-yesil beyaz
+g-63: bej lacivert siyah acik-gri antrasit beyaz
+g-64: kahve lacivert bebek-mavisi kahve siyah beyaz
+g-65: ekru kahve siyah acik-gri
+kyt-767: gri beyaz turuncu haki siyah
+mkt-967: haki mavi siyah gri bej mint beyaz
+jyt-965: bej gri beyaz siyah lacivert
+jyt-966: siyah bej bebek-mavisi gri
+gt-719: siyah beyaz lacivert antrasit bej
+ggt-766: gri lacivert bej siyah
+gt-721: tas tas acik-gri vizon haki siyah lacivert
+gt-706: beyaz antrasit bej lacivert siyah
+gt-720: acik-gri bej lacivert siyah antrasit
+sgt-765: tas acik-gri bej
+wyt-764: siyah beyaz haki acik-gri yesil
+gt-711: gul-kurusu beyaz siyah acik-gri somon
+kyt-763: turkuaz gri haki turuncu siyah beyaz
+kot-762: turuncu turkuaz beyaz acik-gri beyaz siyah acik-gri siyah turuncu
+otk-711: kahve siyah antrasit bej acik-gri
+kt-759: kahve lacivert siyah bej koyu-yesil
+ut-714: siyah lacivert bej antrasit
+st-758: gri acik-gri acik-gri
+kst-759: siyah kiremit acik-gri lacivert
+kst-751: koyu-yesil kiremit gri-mavi siyah ekru acik-gri
+wt-759: ekru camel turkuaz gul-kurusu siyah lacivert
+ukt-718: beyaz+siyah bej+kahve beyaz+mavi
+utk-711: siyah kiremit acik-gri kiremit lacivert acik-gri bej
+ktk-458: lacivert acik-gri bej siyah
+ktk-451: beyaz beyaz koyu-yesil siyah acik-gri acik-gri
+ktk-453: bej siyah acik-gri lacivert
+ktk-460: lacivert siyah kahve acik-gri koyu-yesil
+ktk-470: siyah koyu-yesil koyu-yesil kiremit kiremit beyaz beyaz siyah
+ktk-450: acik-gri lacivert siyah kahve
+ktk-471: siyah lacivert acik-gri bej
+ka-414: kahve siyah lacivert acik-gri
+ka-416: bej acik-gri lacivert kahve beyaz siyah
+ka-410: camel acik-gri petrol koyu-yesil siyah
+ka-417: acik-gri lacivert kahve beyaz siyah
+ka-502: siyah ekru antrasit beyaz lacivert acik-gri
+ka-415: acik-gri lacivert koyu-yesil siyah
+ka-501: adacayi antrasit acik-gri camel beyaz lacivert
+ka-503: beyaz antrasit lacivert siyah
+ka-504: ekru antrasit acik-gri siyah lacivert acik-gri
+ka-505: koyu-yesil siyah acik-gri kahve lacivert
+ka-450: siyah antrasit lacivert acik-gri bej
+ka-510: lacivert tas gri-mavi lacivert siyah gri-mavi siyah tas koyu-yesil
+sa-507: lacivert gri siyah bej
+ka-511: siyah antrasit acik-gri
+ka-509: koyu-yesil gri lacivert petrol camel beyaz tas siyah kahve
+ka-451: kahve beyaz mavi siyah bej lacivert haki
+sa-512: lacivert siyah acik-gri haki acik-gri lacivert
+sa-513: siyah lacivert acik-gri acik-gri koyu-yesil gri
+da-869: gri acik-gri lacivert siyah
+ka-870: kahve lacivert siyah antrasit
+dp-844: siyah acik-gri antrasit bej lacivert
+ja-520: adacayi bej gri siyah lacivert
+ja-521: bej gri-mavi siyah vizon lacivert
+ja-847: siyah acik-gri lacivert bej
+ja-524: antrasit ekru siyah lacivert acik-gri
+ja-523: acik-gri antrasit lacivert siyah bej
+ja-500: vizon siyah acik-gri antrasit haki
+ja-525: acik-gri tas lacivert siyah antrasit
+ja-502: vizon ekru gri siyah lacivert acik-gri
+ja-503: siyah ekru lacivert
+sj-854: acik-gri siyah haki bej lacivert
+jm-567: lacivert antrasit siyah acik-gri
+mj-858: vizon acik-gri gri siyah gri
+ssj-860: lacivert antrasit bej acik-gri siyah
+ssj-861: siyah gri lacivert antrasit
+jm-551: lacivert gri bej siyah
+jm-555: antrasit siyah lacivert gri tas
+bj-852: lacivert siyah gri
+ja-530: siyah gri lacivert
+ja-526: siyah antrasit tas lacivert
+op-848: bej gri haki siyah antrasit
+ja-522: lacivert siyah bej acik-gri
+ja-528: siyah gri lacivert
+ja-501: gri vizon ekru siyah lacivert acik-gri
+ja-529: lacivert bej siyah
+ka-867: lacivert siyah antrasit antrasit siyah acik-gri lacivert acik-gri
+dj-850: tas antrasit siyah gri
+jm-566: siyah antrasit acik-gri lacivert
+mj-856: tas siyah lacivert acik-gri antrasit
+mj-855: siyah antrasit bej gri lacivert
+jm-554: siyah lacivert antrasit bej acik-gri
+dj-851: antrasit bej lacivert antrasit acik-gri
+bj-853: siyah lacivert gri antrasit
+mj-857: antrasit siyah lacivert acik-gri
+kca-913: lacivert koyu-yesil mavi beyaz siyah kahve
+kca-911: lacivert bej siyah petrol
+cj-910: lacivert gri siyah bej
+cj-907: antrasit bej acik-gri acik-gri lacivert
+dcj-905: lacivert gri bej siyah
+dcj-906: lacivert beyaz camel siyah acik-gri
+dcj-903: lacivert siyah gri ekru
+dcj-902: antrasit koyu-yesil haki siyah acik-gri bej
+cgt-900: gri acik-gri siyah lacivert vizon
+cgt-901: siyah lacivert antrasit acik-gri tas
+cgt-899: lacivert antrasit siyah acik-gri antrasit bej
+cgt-898: lacivert gri siyah acik-gri vizon
+cgt-897: antrasit bej gri-mavi siyah haki
+cgt-894: siyah antrasit
+cgt-893: antrasit lacivert bej siyah beyaz
+wtc-892: gul-kurusu beyaz siyah kirmizi somon
+wtc-891: beyaz adacayi bej gul-kurusu siyah acik-gri
+otc-891: lacivert siyah acik-gri bej beyaz
+otc-890: siyah bej kahve beyaz lacivert
+ict-889: lacivert haki siyah bej acik-gri
+wct-889: siyah lacivert beyaz gri vizon
+otcul-888: siyah mavi koyu-yesil lacivert beyaz bej
+otc-886: kahve siyah bej beyaz acik-gri
+otc-885: acik-gri bordo
+otc-884: lacivert beyaz kahve bej lacivert kahve beyaz lacivert bej
+otc-882: siyah kahve acik-gri beyaz gul-kurusu
+kct-876: gri-mavi petrol siyah ekru koyu-yesil
+kct-881: bej siyah beyaz kahve siyah beyaz lacivert bej lacivert
+kct-882: siyah bej beyaz kahve lacivert
+ckt-penguen: siyah camel lacivert beyaz petrol
+ckt-10: siyah beyaz bej lacivert
+ckt-15: lacivert beyaz petrol siyah kahve
+ckt-25: siyah bej beyaz kahve lacivert
+ckt-020: lacivert kahve ekru beyaz siyah
+ckt-14: siyah beyaz petrol lacivert kahve
+ckt-012: siyah bej kiremit beyaz
+ckt-18: kahve beyaz gri siyah lacivert
+ckt-872: siyah kahve tas lacivert beyaz
+ckt-12: petrol beyaz kahve siyah lacivert
+ckt-20: lacivert bej beyaz petrol siyah
+ckt-13: siyah lacivert beyaz haki acik-gri
+ckt-01: haki lacivert camel beyaz siyah
+cgt-895: antrasit gri siyah camel lacivert
+kct-873: gri-mavi beyaz yesil petrol siyah
+kct-875: beyaz siyah kahve petrol
+kct-878: kahve acik-gri koyu-yesil siyah lacivert ekru
+kct-877: siyah beyaz lacivert kahve koyu-yesil
+kct-874: bordo beyaz siyah gri-mavi
+cot-17: petrol kahve beyaz siyah bebek-mavisi
+cot-26: koyu-yesil bej siyah lacivert beyaz
+cot-21: beyaz lacivert kahve koyu-yesil siyah
+cot-22: siyah kahve koyu-yesil gri-mavi beyaz
+cot-23: gri-mavi beyaz siyah beyaz kahve
+cot-11: gri-mavi kahve koyu-yesil siyah beyaz
+kk-841: siyah acik-gri beyaz haki
+kk-840: siyah lacivert petrol antrasit koyu-yesil
+kk-839: bej petrol acik-gri siyah acik-gri antrasit
+as-800: vizon siyah acik-gri lacivert
+as-802: lacivert siyah gri haki bej
+as-801: siyah tas antrasit gri lacivert
+as-803: acik-gri siyah bej lacivert
+as-804: tas antrasit siyah lacivert acik-gri
+as-807: tas antrasit siyah acik-gri lacivert
+as-805: lacivert siyah tas
+as-806: siyah gri bej lacivert
+as-814: lacivert tas antrasit siyah gri
+ks-815: siyah kiremit lacivert acik-gri ekru
+ks-817: antrasit tas siyah gri lacivert
+ks-816: tas antrasit siyah lacivert
+ids-823: siyah beyaz camel lacivert
+pms-821: bej siyah lacivert gri
+pms-822: tas siyah lacivert acik-gri
+js-818: lacivert siyah bej gri ekru ekru haki
+bs-824: lacivert bej siyah acik-gri
+ps-826: siyah vizon acik-gri lacivert
+ss-825: siyah
+ks-832: lacivert acik-gri siyah bej
+as-808: ekru lacivert antrasit siyah
+as-811: bej tas lacivert antrasit siyah
+as-812: acik-gri lacivert siyah antrasit tas
+as-813: bej siyah lacivert gri
+kps-820: lacivert siyah tas
+sa-809: siyah acik-gri tas lacivert
+sa-810: bej siyah gri lacivert
+ks-830: siyah bej beyaz ekru lacivert
+ks-829: siyah bej lacivert beyaz acik-gri lacivert
+ds-818: lacivert gri siyah bej
+ks-835: acik-gri lacivert bej siyah antrasit
+ks-834: beyaz siyah
+ds-1: desen-siyah
+ds-2: desen-sari
+ds-3: desen-bebek-mavisi
+ds-4: desen-bebek-mavisi
+ds-5: desen-siyah
+ds-6: desen-beyaz
+ds-7: desen-kirmizi
+ds-8: cizgili-mavi
+ds-9: desen-lacivert
+ds-10: desen-turuncu
+ds-11: desen-mavi
+ds-12: desen-beyaz
+ds-13: desen-mint
+ds-14: desen-gri
+ds-15: desen-koyu-yesil
+ds-16: desen-kirmizi
+ds-17: desen-kirmizi
+ds-18: desen-mavi
+ds-19: desen-turkuaz
