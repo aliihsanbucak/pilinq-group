@@ -36,7 +36,7 @@ const ld = {
 
     <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
       <!-- Galeri -->
-      <div class="grid gap-3 md:grid-cols-[5rem_minmax(0,1fr)]">
+      <div class="grid gap-3 md:grid-cols-[5rem_minmax(0,1fr)]" data-gir>
         <div class="order-2 md:order-1 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible [scrollbar-width:none]" role="tablist" aria-label={d.product.viewPhoto}>
           {p.images.map((n, i) => (
             <button type="button" class="relative aspect-[4/5] w-16 md:w-full shrink-0 overflow-hidden bg-paper-2 outline-offset-2 aria-selected:outline aria-selected:outline-2 aria-selected:outline-ink"
@@ -63,7 +63,7 @@ const ld = {
       </div>
 
       <!-- Bilgi -->
-      <div class="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:self-start">
+      <div class="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:self-start" data-gir>
         <p class="text-sm text-muted">{catName(lang, p)}</p>
         <h1 class="mt-2 font-display text-3xl md:text-4xl font-semibold tracking-[-0.015em]">{typeName(lang, p)}</h1>
         <dl class="mt-8 grid grid-cols-2 gap-6 border-y border-line py-6">
@@ -90,8 +90,8 @@ const ld = {
 
   {benzer.length > 0 && (
     <section class="container-x mt-24">
-      <h2 class="font-display text-2xl md:text-3xl font-semibold">{d.product.related}</h2>
-      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
+      <h2 class="font-display text-2xl md:text-3xl font-semibold" data-gir-kaydir>{d.product.related}</h2>
+      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4" data-kart-izgara>
         {benzer.map((x) => <UrunKart p={x} lang={lang} />)}
       </div>
     </section>

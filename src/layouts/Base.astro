@@ -140,18 +140,12 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
     </a>
 
     <script>
-      import Lenis from "lenis";
       import { baslat } from "../scripts/liste";
+      import { hareketleriBaslat } from "../scripts/hareket";
 
       baslat();
-
-      const azalt = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!azalt) {
-        const lenis = new Lenis({ lerp: 0.11, anchors: { offset: -72 } });
-        (window as any).__lenis = lenis;
-        const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
-        requestAnimationFrame(raf);
-      }
+      // Lenis + GSAP tek saat; data-gir / data-gir-kaydir / data-kart / data-kart-izgara öğelerine hareket
+      hareketleriBaslat();
 
       // Üst çubuk: sayfa kaydırılınca zemin kazanır (IntersectionObserver ile, scroll dinleyicisi yok)
       const ust = document.querySelector<HTMLElement>("[data-ust]")!;

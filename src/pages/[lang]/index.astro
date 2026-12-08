@@ -208,21 +208,10 @@ const renkBaslik = { tr: "Renk dene", en: "Try a colour", ar: "جرّب لونا
 </Base>
 
 <script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  gsap.registerPlugin(ScrollTrigger);
+  // Lenis + GSAP tek saat ve giriş/kart hareketleri Base.astro'da (scripts/hareket.ts)
+  import { gsap, ScrollTrigger, azalt } from "../../scripts/hareket";
 
-  const azalt = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Giriş: başlık, alt metin ve düğmeler sırayla belirir
   if (!azalt) {
-    gsap.from("[data-gir]", { y: 18, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.06 });
-    gsap.utils.toArray<HTMLElement>("[data-gir-kaydir]").forEach((el, i) => {
-      gsap.from(el, { y: 20, opacity: 0, duration: 0.7, ease: "expo.out", delay: (i % 4) * 0.06, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-    });
-    gsap.utils.toArray<HTMLElement>("[data-kart]").forEach((el, i) => {
-      gsap.from(el, { y: 32, opacity: 0, duration: 0.8, ease: "expo.out", delay: (i % 3) * 0.07, scrollTrigger: { trigger: el, start: "top 92%", once: true } });
-    });
     // Showroom görseli kaydırmaya bağlı hafif paralaks
     const p = document.querySelector("[data-paralaks]");
     if (p) gsap.fromTo(p, { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: "[data-paralaks-kap]", start: "top bottom", end: "bottom top", scrub: true } });
