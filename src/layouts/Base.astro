@@ -113,8 +113,8 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
     </main>
 
     <footer class="mt-24 bg-sabit-koyu text-sabit-acik border-t border-line">
-      <div class="container-x grid gap-10 py-16 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_1.2fr]">
-        <div>
+      <div class="footer-grid container-x grid gap-10 py-16 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_1.2fr]">
+        <div class="footer-brand">
           <div class="flex items-center gap-3">
             <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-12 w-auto" />
             <span translate="no" class="notranslate font-display text-[15px] font-semibold">PILINQ GROUP</span>
@@ -129,7 +129,7 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
           <h2 class="font-semibold mb-4">{d.menu.popular}</h2>
           <ul class="space-y-2 text-sm text-sabit-acik/80">{menus.popular.map((link) => <li><a href={link.href} class="hover:text-sabit-acik">{link.label}</a></li>)}</ul>
         </div>
-        <div class="space-y-2 text-sm text-sabit-acik/80">
+        <div class="footer-contact space-y-2 text-sm text-sabit-acik/80">
           <h2 class="font-semibold mb-4 text-sabit-acik">{d.nav.contact}</h2>
           <a class="block hover:text-sabit-acik" href={CONTACT.phoneHref} dir="ltr">{CONTACT.phone}</a>
           <a class="block hover:text-sabit-acik break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
@@ -190,3 +190,15 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
     </script>
   </body>
 </html>
+
+<style>
+  @media (width < 768px) {
+    .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; row-gap: 32px; padding-block: 40px; }
+    .footer-brand, .footer-contact { grid-column: 1 / -1; }
+    .footer-grid > div { min-width: 0; }
+    .footer-grid h2 { margin-bottom: 8px; font-size: 14px; }
+    .footer-grid ul { margin: 0; }
+    .footer-grid li { margin-block: 0; }
+    .footer-grid a { display: flex; align-items: center; min-height: 40px; padding-block: 8px; }
+  }
+</style>

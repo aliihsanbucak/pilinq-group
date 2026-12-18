@@ -43,7 +43,7 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
   <link slot="head" rel="preload" as="image" href={yol("/hero/jyt-965.webp")} imagesrcset={`${yol("/hero/jyt-965-1280.webp")} 1280w, ${yol("/hero/jyt-965.webp")} 2560w`} imagesizes="100vw" media="(width >= 768px)" fetchpriority="high" />
 
   <section class="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden" data-hero-sahne aria-labelledby="hero-title">
-    <div class="absolute inset-0 -z-20" aria-hidden="true">
+    <div class="hero-photos absolute inset-0 -z-20" aria-hidden="true">
       {slaytlar.map((p, i) => (
         <div id={`hero-slide-${i}`} class="hero-slide absolute inset-0" data-hero-slide data-active={i === 0 ? "true" : "false"}>
           <div class="hero-zoom h-full w-full" data-hero-zoom>
@@ -61,9 +61,9 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
 
     <div class="hero-copy container-x flex flex-1 flex-col justify-end md:justify-center">
       <a href="#fuar" class="fuar-pill mb-6 inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2 text-[13px] font-medium md:mb-8 md:text-sm" data-fuar data-gir>
-        <span class="fuar-dot" aria-hidden="true"></span>{f.serit}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={15} />
+        <span class="fuar-dot" aria-hidden="true"></span><span class="md:hidden">{f.seritKisa}</span><span class="hidden md:inline">{f.serit}</span><Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={15} />
       </a>
-      <p translate="no" class="mb-5 text-xs font-medium tracking-[0.28em] md:mb-7" data-gir>PILINQ GROUP</p>
+      <p translate="no" class="hero-brand mb-5 text-xs font-medium tracking-[0.28em] md:mb-7" data-gir>PILINQ GROUP</p>
       <h1 id="hero-title" class="hero-title font-display font-semibold tracking-[-0.035em]" data-gir>{d.hero.title}</h1>
       <p class="mt-5 max-w-[39ch] text-base leading-relaxed md:mt-7 md:text-lg" data-gir>{d.hero.sub}</p>
       <div class="hero-actions mt-7 flex flex-col items-stretch gap-5 md:mt-9 md:flex-row md:items-center md:gap-8" data-gir>
@@ -93,8 +93,8 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
     </div>
   </section>
 
-  <nav class="border-b border-line py-5 md:py-6" aria-label={d.menu.popular}>
-    <ul class="container-x flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm md:gap-x-8 md:text-base">
+  <nav class="category-strip border-b border-line py-5 md:py-6" aria-label={d.menu.popular}>
+    <ul class="container-x flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm md:gap-x-8 md:text-base" data-lenis-prevent-horizontal>
       {kapilar.map((g) => (
         <li><a href={`${path(lang, "katalog/")}?${g.q}`} class="underline underline-offset-4 decoration-ink/30 hover:decoration-ink">{g.label}</a></li>
       ))}
@@ -103,11 +103,11 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
 
   <!-- Fuar -->
   <section id="fuar" class="fuar scroll-mt-20" data-fuar data-fuar-baslangic={FUAR.baslangic} data-fuar-bitis={FUAR.bitis}>
-    <div class="container-x grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.1fr_auto] lg:gap-20">
-      <div>
+    <div class="fuar-layout container-x grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.1fr_auto] lg:gap-20">
+      <div class="fuar-copy">
         <p class="text-xs font-medium uppercase tracking-[0.28em] text-[#e0a15a]">{f.etiket}</p>
         <h2 class="mt-4 font-display text-3xl md:text-5xl font-semibold leading-[1.05] tracking-[-0.02em] max-w-[16ch]" data-gir-kaydir>{f.baslik}</h2>
-        <p class="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/75">{f.metin}</p>
+        <p class="fuar-text mt-5 max-w-[46ch] text-lg leading-relaxed text-white/75">{f.metin}</p>
         <p class="fuar-kalan mt-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium" data-fuar-kalan data-sablon={f.kalan(9999)} data-bugun={f.bugun} hidden>
           <Icon name="hourglass-medium" size={16} /><span></span>
         </p>
@@ -116,7 +116,7 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
           <div><dt class="flex items-center gap-2 text-sm text-white/60"><Icon name="map-pin" size={17} />{f.yer}</dt><dd class="mt-2 text-lg font-medium">{f.yerDeger}</dd></div>
           <div><dt class="flex items-center gap-2 text-sm text-white/60"><Icon name="storefront" size={17} />{f.stant}</dt><dd class="mt-2 text-lg font-medium">{FUAR.stant || <span class="text-white/60">{f.stantYakinda}</span>}</dd></div>
         </dl>
-        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div class="fuar-actions mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href={`https://wa.me/${CONTACT.wa}?text=${fuarWa}`} target="_blank" rel="noopener" class="btn h-14 px-8 text-base bg-[#f4efe6] text-[#0f2a33] hover:bg-[#e0a15a]"><Icon name="calendar-check" size={20} />{f.randevu}</a>
           <a href={FUAR.harita} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 underline underline-offset-8 decoration-white/40 hover:decoration-white">{f.yol}<Icon name="arrow-up-right" size={16} /></a>
         </div>
@@ -147,7 +147,7 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
         <div id="kumaslar" class="scroll-mt-24 pb-16">
           <h2 class="font-display text-3xl md:text-[2.6rem] leading-[1.1] font-semibold tracking-[-0.015em] max-w-[18ch]">{d.fabrics.title}</h2>
           <p class="mt-4 max-w-[46ch] text-muted">{d.fabrics.sub}</p>
-          <ol class="mt-12">
+          <ol class="fabric-carousel mt-12" data-lenis-prevent-horizontal>
             {FABRICS.map((f, i) => {
               const it = d.fabrics.items[f];
               return (
@@ -324,6 +324,65 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
   .hero-control[aria-pressed="true"] .hero-progress { transform: scaleX(1); }
   .hero :focus-visible { outline-color: #16130f; }
   :global([dir="rtl"]) .hero-progress { transform-origin: right; }
+  @media (width < 768px) {
+    .hero { --hero-photo-h: max(380px, 58svh); }
+    .hero-photos { position: relative; inset: auto; z-index: auto; height: var(--hero-photo-h); flex: none; overflow: hidden; }
+    .hero-photos img { object-position: 50% 26%; }
+    /* The incoming photo covers an opaque outgoing photo, then the old one hides. */
+    .hero-slide { z-index: 0; transition: opacity 0s .6s; }
+    .hero-slide[data-active="true"] { z-index: 1; transition: opacity .6s ease-out; }
+    .hero-shade { display: none; }
+    .hero-copy { padding-block: 18px 12px; justify-content: center; background: #e9e3d9; }
+    .hero-brand { display: none; }
+    .hero-copy .fuar-pill { flex: none; margin-bottom: 12px; gap: 6px; padding: 6px 10px; font-size: clamp(10px, 2.9vw, 12px); white-space: nowrap; }
+    .fuar-dot { flex-shrink: 0; }
+    .hero-title { max-width: 20ch; font-size: clamp(24px, 6.8vw, 28px); }
+    .hero-copy > p:not(.hero-brand) { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+    .hero-actions { margin-top: 16px; gap: 2px; }
+    .hero-actions .btn { height: 48px; font-size: 15px; }
+    .hero-actions > a:last-child { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 16px; }
+    .hero-band { position: absolute; top: calc(var(--hero-photo-h) - 58px); inset-inline: 20px; z-index: 2; width: fit-content; max-width: calc(100% - 40px); min-height: 44px; margin-inline: auto; padding: 0 12px; gap: 12px; flex-wrap: nowrap; border-radius: 999px; background: rgb(15 20 23 / .72); color: white; backdrop-filter: blur(8px); }
+    .hero-band > div:first-child { gap: 8px; }
+    .hero-control { width: 32px; }
+    .hero-products { white-space: nowrap; font-size: 12px; }
+    .hero-track { background: rgb(255 255 255 / .35); }
+    .hero-progress { background: white; }
+    .hero-band :focus-visible { outline-color: white; }
+
+    .category-strip { padding-block: 12px; }
+    .category-strip ul { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent); }
+    .category-strip ul::-webkit-scrollbar { display: none; }
+    .category-strip li { flex: none; scroll-snap-align: start; }
+    .category-strip a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 18px; border: 1px solid var(--color-line); border-radius: 999px; text-decoration: none; white-space: nowrap; }
+
+    .fuar-layout { gap: 14px; padding-block: 36px; }
+    .fuar-copy { display: contents; }
+    .fuar-copy > p:first-child { grid-row: 1; }
+    .fuar h2 { grid-row: 2; margin-top: 0; max-width: 22ch; font-size: 26px; line-height: 1.15; }
+    .fuar-text { grid-row: 3; margin-top: 0; font-size: 15px; line-height: 1.5; }
+    .fuar-kalan { grid-row: 4; justify-self: start; margin-top: 0; padding: 7px 12px; font-size: 12px; }
+    .fuar-telefon { grid-row: 5; width: min(100%, 40.5svh); padding: 0; border-radius: 24px; box-shadow: none; background: transparent; overflow: hidden; }
+    .fuar-telefon video { max-height: 72svh; border-radius: 24px; }
+    .fuar-telefon button { min-height: 44px; bottom: 12px; inset-inline-end: 12px; }
+    .fuar dl { grid-row: 6; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 4px; padding-top: 16px; }
+    .fuar dt { font-size: 12px; }
+    .fuar dd { margin-top: 6px; font-size: 14px; }
+    .fuar dl > div:last-child { grid-column: 1 / -1; }
+    .fuar-actions { grid-row: 7; display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 4px; }
+    .fuar-actions a { display: inline-flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; font-size: 15px; }
+    .fuar-actions a:last-child { border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; text-decoration: none; }
+  }
+  @media (width < 1024px) {
+    /* Only the fabric list switches at lg; the desktop scene and attributes stay intact. */
+    #kumaslar-sahne > div > div { min-width: 0; }
+    .fabric-carousel { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: none; margin-top: 28px; padding-block: 2px 16px; }
+    .fabric-carousel::-webkit-scrollbar { display: none; }
+    .fabric-carousel > li { flex: 0 0 82%; min-width: 0; min-height: 0; justify-content: flex-start; scroll-snap-align: start; padding: 16px; border: 1px solid var(--color-line); border-radius: 24px; background: var(--color-paper-2); }
+    .fabric-carousel img { order: -1; width: 100%; height: 220px; max-height: none; margin-block: 0 16px; object-fit: contain; }
+    .fabric-carousel h3 { margin-top: 8px; font-size: 24px; overflow-wrap: anywhere; }
+    .fabric-carousel p { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+    .fabric-carousel p:last-of-type { font-size: 13px; }
+  }
   @media (min-width: 768px) {
     .hero-shade { background: linear-gradient(to right, rgb(238 232 223 / .95), rgb(238 232 223 / .65) 34%, transparent 68%), linear-gradient(to top, rgb(238 232 223 / .8), transparent 20%); }
     :global([dir="rtl"]) .hero-shade { background: linear-gradient(to left, rgb(238 232 223 / .95), rgb(238 232 223 / .65) 34%, transparent 68%), linear-gradient(to top, rgb(238 232 223 / .8), transparent 20%); }

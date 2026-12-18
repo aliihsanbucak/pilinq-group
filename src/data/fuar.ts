@@ -10,7 +10,7 @@ export const FUAR = {
 };
 
 type Metin = {
-  serit: string; etiket: string; baslik: string; metin: string;
+  serit: string; seritKisa: string; etiket: string; baslik: string; metin: string;
   tarih: string; tarihDeger: string; yer: string; yerDeger: string;
   stant: string; stantYakinda: string; randevu: string; yol: string;
   kalan: (n: number) => string; bugun: string; sesAc: string; sesKapat: string; waMetin: string;
@@ -19,6 +19,7 @@ type Metin = {
 export const FUAR_METIN: Record<Lang, Metin> = {
   tr: {
     serit: "Akdeniz Tekstil Fuarı'ndayız · 12–15 Ocak 2027",
+    seritKisa: "Akdeniz Tekstil Fuarı · 12–15 Ocak",
     etiket: "Fuar",
     baslik: "Akdeniz Tekstil Fuarı'nda görüşelim",
     metin: "Koleksiyonu yerinde görün, kumaşlara dokunun, numune ve fiyatı birlikte konuşalım. Görüşme saatinizi önceden ayırabilirsiniz.",
@@ -32,6 +33,7 @@ export const FUAR_METIN: Record<Lang, Metin> = {
   },
   en: {
     serit: "Meet us at Akdeniz Textile Fair · 12–15 January 2027",
+    seritKisa: "Akdeniz Textile Fair · 12–15 Jan",
     etiket: "Trade fair",
     baslik: "Meet us at Akdeniz Textile Fair",
     metin: "See the collection in person, feel the fabrics and talk samples and pricing with us. You can book a meeting slot in advance.",
@@ -45,6 +47,7 @@ export const FUAR_METIN: Record<Lang, Metin> = {
   },
   ar: {
     serit: "نلتقي في معرض البحر المتوسط للنسيج · 12–15 يناير 2027",
+    seritKisa: "معرض البحر المتوسط للنسيج · 12–15 يناير",
     etiket: "المعرض",
     baslik: "لنلتقِ في معرض البحر المتوسط للنسيج",
     metin: "شاهد المجموعة عن قرب، والمس الأقمشة، وتحدّث معنا عن العينات والأسعار. يمكنك حجز موعد مسبقاً.",
@@ -58,6 +61,7 @@ export const FUAR_METIN: Record<Lang, Metin> = {
   },
   ru: {
     serit: "Ждём вас на выставке Akdeniz Tekstil · 12–15 января 2027",
+    seritKisa: "Выставка Akdeniz Tekstil · 12–15 янв.",
     etiket: "Выставка",
     baslik: "Встретимся на выставке Akdeniz Tekstil",
     metin: "Посмотрите коллекцию вживую, оцените ткани и обсудите с нами образцы и цены. Встречу можно назначить заранее.",
