@@ -24,7 +24,7 @@ export const FABRICS = ["waffle_pique_cotton", "cotton_jersey", "jogging_melange
 type Dict = {
   meta: { title: string; desc: string };
   nav: { collection: string; fabrics: string; production: string; contact: string; list: string; menu: string; close: string; lang: string };
-  hero: { title: string; sub: string; cta: string; wa: string; hint: string };
+  hero: { title: string; sub: string; cta: string; wa: string; hint: string; views: Record<"on" | "yan" | "arka", string>; goProduct: string };
   fabrics: { title: string; sub: string; items: Record<(typeof FABRICS)[number], { name: string; text: string; use: string }> };
   collection: { title: string; sub: string; all: string; count: (n: number) => string };
   production: { title: string; text: string; steps: { t: string; d: string }[] };
@@ -50,7 +50,9 @@ const tr: Dict = {
     sub: "Tişört, eşofman, takım, çocuk giyim ve deniz şortu. Büyük adetlerde tutarlı kalite.",
     cta: "Kataloğu incele",
     wa: "WhatsApp'tan yaz",
-    hint: "Kumaşı sürükleyerek çevirebilirsiniz",
+    hint: "Mankene dokunun, dönsün",
+    views: { on: "Ön", yan: "Yan", arka: "Arka" },
+    goProduct: "Ürüne git",
   },
   fabrics: {
     title: "Her ürün kumaşla başlar",
@@ -134,7 +136,9 @@ const en: Dict = {
     sub: "T-shirts, sweatpants, sets, kidswear and swim shorts. Consistent quality at volume.",
     cta: "Browse catalogue",
     wa: "Message on WhatsApp",
-    hint: "Drag the fabric to turn it",
+    hint: "Tap the model to turn it",
+    views: { on: "Front", yan: "Side", arka: "Back" },
+    goProduct: "View product",
   },
   fabrics: {
     title: "Every garment starts with fabric",
@@ -218,7 +222,9 @@ const ar: Dict = {
     sub: "تيشيرتات وبناطيل رياضية وأطقم وملابس أطفال وشورتات سباحة. جودة ثابتة في الكميات الكبيرة.",
     cta: "تصفّح الكتالوج",
     wa: "راسلنا على واتساب",
-    hint: "اسحب القماش لتدويره",
+    hint: "المس العارض ليدور",
+    views: { on: "الأمام", yan: "الجانب", arka: "الخلف" },
+    goProduct: "عرض المنتج",
   },
   fabrics: {
     title: "كل قطعة تبدأ بالقماش",
@@ -302,7 +308,9 @@ const ru: Dict = {
     sub: "Футболки, спортивные брюки, комплекты, детская одежда и пляжные шорты. Стабильное качество на больших объёмах.",
     cta: "Смотреть каталог",
     wa: "Написать в WhatsApp",
-    hint: "Потяните ткань, чтобы повернуть",
+    hint: "Коснитесь модели, чтобы повернуть её",
+    views: { on: "Спереди", yan: "Сбоку", arka: "Сзади" },
+    goProduct: "К товару",
   },
   fabrics: {
     title: "Любая вещь начинается с ткани",

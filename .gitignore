@@ -9,3 +9,6 @@ raw/
 # büyük doku kaynakları ve deneme render'ları
 blender/tex/
 blender/render/
+
+# python önbelleği
+__pycache__/

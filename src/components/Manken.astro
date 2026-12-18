@@ -1,0 +1,185 @@
+---
+import kabin from "../data/kabin.json";
+import { products, img } from "../lib/products";
+import { RENK, urunRenkleri } from "../lib/renkler";
+import { yol } from "../lib/yol";
+import { t, path, type Lang } from "../i18n";
+interface Props { lang: Lang; mobil?: boolean }
+const { lang, mobil = false } = Astro.props;
+const d = t(lang);
+const urunler = kabin.map((urun) => {
+  const p = products.find((p) => p.slug === urun.slug);
+  if (!p) throw new Error(`Kabin ürünü katalogda bulunamadı: ${urun.slug}`);
+  const renkler = urunRenkleri(p.slug, p.images).filter(({ id }) => Object.hasOwn(RENK, id));
+  // Kendi rengi ilk sırada; yalnız paletin düz renk anahtarları boyanabilir.
+  const sirali = [urun.taban, ...renkler.map(({ id }) => id)].filter((id, i, a) => a.indexOf(id) === i && Object.hasOwn(RENK, id));
+  return {
+    ...urun, kod: p.code, resim: img(p, 1, "s"), href: path(lang, `urun/${p.slug}/`),
+    afis: yol(`/kabin/${p.slug}/manken-ilk.webp`),
+    renkler: sirali.map((id) => ({ id, hex: RENK[id].hex, ad: RENK[id].ad[lang] })),
+  };
+});
+const gorunumler = ["on", "yan", "arka"] as const;
+const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
+---
+<div class:list={["manken", { "manken-mobil": mobil }]} data-manken data-mobil-sahne={mobil || undefined} data-mobil={String(mobil)} data-urunler={JSON.stringify(urunler)}>
+  <div class="manken-sahne" data-sahne>
+    <img src={urunler[0].afis} alt="" width="720" height="1200" fetchpriority="high" class="manken-afis" data-afis />
+    <canvas class="manken-tuval opacity-0 touch-pan-y" data-tuval tabindex="0" role="button" aria-label={d.hero.hint} aria-describedby={ipucu}></canvas>
+  </div>
+  <div class="flex flex-col items-center gap-2 text-center pb-3" data-ipucu>
+    <div class="flex flex-wrap justify-center gap-2" role="radiogroup" aria-label={d.nav.collection} data-urun-secici>
+      {urunler.map((urun, i) => (
+        <button type="button" role="radio" aria-checked={i === 0} tabindex={i === 0 ? 0 : -1} data-urun={i}
+                class="flex items-center gap-2 rounded-xl border border-line p-1 pe-3 text-xs aria-checked:border-ink aria-checked:bg-paper-2 transition-colors">
+          <img src={urun.resim} alt="" width="36" height="44" class="h-11 w-9 rounded-lg object-cover" loading="lazy" />
+          <span translate="no" dir="ltr">{urun.kod}</span>
+        </button>
+      ))}
+    </div>
+    <div class="flex items-center gap-1 rounded-full border border-line bg-paper/80 backdrop-blur-md p-1" role="radiogroup" aria-label={d.hero.hint}>
+      {gorunumler.map((g, i) => (
+        <button type="button" role="radio" aria-checked={i === 0} tabindex={i === 0 ? 0 : -1} disabled data-gorunum={g}
+                class="rounded-full px-4 py-2 text-sm transition-colors hover:bg-paper-2 aria-checked:bg-ink aria-checked:text-paper disabled:opacity-50 disabled:cursor-default">{d.hero.views[g]}</button>
+      ))}
+    </div>
+    {urunler.map((urun, i) => (
+      <div data-renkler={i} hidden={i !== 0}>
+        <div class="flex flex-wrap items-center justify-center gap-1" role="radiogroup" aria-label={d.variant.color}>
+          <span class="text-xs text-muted me-2">{d.variant.color}</span>
+          {urun.renkler.map((r, n) => (
+            <button type="button" role="radio" aria-label={r.ad} title={r.ad} aria-checked={n === 0} tabindex={n === 0 ? 0 : -1}
+                    class="renk-yuvarlak h-9 w-9 disabled:opacity-50" disabled data-renk={r.id === urun.taban ? "" : r.hex}>
+              <span style={`background:${r.hex}`}></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+    <p class="flex items-center gap-3 text-sm" aria-live="polite" aria-atomic="true">
+      <span translate="no" dir="ltr" data-urun-kodu>{urunler[0].kod}</span>
+      <a href={urunler[0].href} class="text-accent underline underline-offset-4" data-urun-link>{d.hero.goProduct}</a>
+    </p>
+    <p class="text-xs text-muted max-w-[44ch]" id={ipucu}>{d.hero.hint}</p>
+  </div>
+</div>
+
+<script>
+  import { azalt } from "../scripts/hareket";
+  import type { Gorunum, MankenUrunu, mankenSahnesi } from "../scripts/manken3d";
+
+  type Urun = MankenUrunu & { kod: string; href: string; afis: string };
+  document.querySelectorAll<HTMLElement>("[data-manken]").forEach((el) => {
+    const urunler: Urun[] = JSON.parse(el.dataset.urunler!);
+    const tuval = el.querySelector<HTMLCanvasElement>("[data-tuval]")!;
+    const afis = el.querySelector<HTMLImageElement>("[data-afis]")!;
+    const gorunumler = [...el.querySelectorAll<HTMLButtonElement>("[data-gorunum]")];
+    const urunDugmeleri = [...el.querySelectorAll<HTMLButtonElement>("[data-urun]")];
+    const renkler = [...el.querySelectorAll<HTMLButtonElement>("[data-renk]")];
+    const renkGruplari = [...el.querySelectorAll<HTMLElement>("[data-renkler]")];
+    const medya = matchMedia(el.dataset.mobil === "true" ? "(max-width: 1023px)" : "(min-width: 1024px)");
+    const dinle = new AbortController();
+    let sahne: Awaited<ReturnType<typeof mankenSahnesi>> | undefined;
+    let oturum: AbortController | undefined;
+    let secili = 0, idle: number | undefined, zaman: number | undefined;
+    function secimiGoster(dugmeler: HTMLButtonElement[], aktif: HTMLButtonElement) {
+      dugmeler.forEach((b) => { b.setAttribute("aria-checked", String(b === aktif)); b.tabIndex = b === aktif ? 0 : -1; });
+    }
+    function hazirlik(hazir: boolean) {
+      tuval.classList.toggle("opacity-0", !hazir);
+      tuval.setAttribute("aria-disabled", String(!hazir));
+      afis.classList.toggle("opacity-0", hazir);
+      [...gorunumler, ...renkler].forEach((b) => { b.disabled = !hazir; });
+    }
+    function durdur() {
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (zaman !== undefined) clearTimeout(zaman);
+      idle = zaman = undefined;
+      oturum?.abort();
+      sahne?.yokEt();
+      sahne = undefined;
+      hazirlik(false);
+    }
+    // Her radiogroup aynı klavye düzenini kullanır; Arapçada ok yönleri terslenir.
+    el.querySelectorAll<HTMLElement>('[role="radiogroup"]').forEach((grup) => {
+      grup.addEventListener("keydown", (e) => {
+        const dugmeler = [...grup.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+        const i = dugmeler.indexOf(document.activeElement as HTMLButtonElement);
+        if (i < 0) return;
+        const rtl = document.documentElement.dir === "rtl";
+        let n: number;
+        if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = dugmeler.length - 1;
+        else if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + (e.key === "ArrowRight" && rtl ? -1 : 1) + dugmeler.length) % dugmeler.length;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i + (e.key === "ArrowLeft" && rtl ? 1 : -1) + dugmeler.length) % dugmeler.length;
+        else return;
+        e.preventDefault();
+        if (!dugmeler[n].disabled) { dugmeler[n].focus(); dugmeler[n].click(); }
+      }, { signal: dinle.signal });
+    });
+    gorunumler.forEach((b) => b.addEventListener("click", () => sahne?.git(b.dataset.gorunum as Gorunum), { signal: dinle.signal }));
+    renkler.forEach((b) => b.addEventListener("click", () => {
+      sahne?.renk(b.dataset.renk || null);
+      secimiGoster([...b.parentElement!.querySelectorAll<HTMLButtonElement>("[data-renk]")], b);
+    }, { signal: dinle.signal }));
+    urunDugmeleri.forEach((b, i) => b.addEventListener("click", () => {
+      if (secili === i) return;
+      secili = i;
+      secimiGoster(urunDugmeleri, b);
+      secimiGoster(gorunumler, gorunumler[0]);
+      renkGruplari.forEach((g, n) => {
+        g.hidden = n !== i;
+        const dugmeler = [...g.querySelectorAll<HTMLButtonElement>("[data-renk]")];
+        if (dugmeler.length) secimiGoster(dugmeler, dugmeler[0]);
+      });
+      el.querySelector<HTMLElement>("[data-urun-kodu]")!.textContent = urunler[i].kod;
+      el.querySelector<HTMLAnchorElement>("[data-urun-link]")!.href = urunler[i].href;
+      afis.src = urunler[i].afis;
+      hazirlik(false);
+      if (sahne) void sahne.urunDegistir(urunler[i]).catch(() => { if (secili === i) durdur(); });
+    }, { signal: dinle.signal }));
+    async function yukle(signal: AbortSignal) {
+      try {
+        const { mankenSahnesi } = await import("../scripts/manken3d");
+        if (signal.aborted) return;
+        const ilkSecim = secili;
+        const yeni = await mankenSahnesi(tuval, {
+          azalt, urun: urunler[ilkSecim], signal,
+          hazir: () => { if (!signal.aborted && (sahne || ilkSecim === secili)) hazirlik(true); },
+          hata: () => { if (!signal.aborted) durdur(); },
+        });
+        if (signal.aborted) { yeni.yokEt(); return; }
+        sahne = yeni;
+        sahne.olay(({ gorunum, oynuyor }) => {
+          const b = gorunumler.find((b) => b.dataset.gorunum === gorunum)!;
+          secimiGoster(gorunumler, b);
+          tuval.setAttribute("aria-busy", String(oynuyor));
+        });
+        if (ilkSecim !== secili) await sahne.urunDegistir(urunler[secili]);
+      } catch { if (!signal.aborted) durdur(); }
+    }
+    function eslesme() {
+      durdur();
+      if (!medya.matches) return;
+      oturum = new AbortController();
+      const signal = oturum.signal;
+      // Video ağ isteği dahil bütün sahne kurulumu tarayıcı boşta kalana ertelenir.
+      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(() => { idle = undefined; void yukle(signal); }, { timeout: 1500 });
+      else zaman = window.setTimeout(() => { zaman = undefined; void yukle(signal); }, 700);
+    }
+    medya.addEventListener("change", eslesme, { signal: dinle.signal });
+    const temizle = () => { durdur(); dinle.abort(); };
+    window.addEventListener("pagehide", (e) => { if (!e.persisted) temizle(); }, { signal: dinle.signal });
+    document.addEventListener("astro:before-swap", temizle, { once: true, signal: dinle.signal });
+    eslesme();
+  });
+</script>
+
+<style>
+  .manken { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .manken-sahne { position: relative; flex: 1; min-height: 0; width: 100%; }
+  .manken-tuval { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; transition: opacity 0.3s; }
+  .manken-afis { position: absolute; inset: 10% 6%; width: 88%; height: 80%; object-fit: contain; transition: opacity 0.3s; pointer-events: none; }
+  .manken-mobil { height: auto; margin-top: 2rem; }
+  .manken-mobil .manken-sahne { flex: none; height: clamp(22rem, 65svh, 36rem); }
+</style>

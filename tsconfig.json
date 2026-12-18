@@ -2,5 +2,5 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": { "resolveJsonModule": true },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "raw", "blender"]
+  "exclude": ["dist", "dist-gh", "html-cikti", "public", "raw", "blender"]
 }
