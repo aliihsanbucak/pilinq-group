@@ -22,9 +22,11 @@ export const CATS = ["kompak", "kids", "swim"] as const;
 export const FABRICS = ["waffle_pique_cotton", "cotton_jersey", "jogging_melange", "bi_stretch"] as const;
 
 type Dict = {
+  menu: { men: string; tops: string; bottoms: string; allMen: string; allKids: string; collections: string; corporate: string; popular: string; featured: string; discover: string; newTshirts: string; kidsCollection: string; kidsSet: string; showroom: string };
+  about: { title: string; desc: string; intro: string; summary: string; readMore: string; valuesTitle: string; values: { t: string; d: string }[]; groupsTitle: string; fabricsTitle: string; processTitle: string; quoteText: string; kids: string; showroomAlt: string; depotAlt: string };
   meta: { title: string; desc: string };
   nav: { collection: string; fabrics: string; production: string; contact: string; list: string; menu: string; close: string; lang: string };
-  hero: { title: string; sub: string; cta: string; wa: string; hint: string; views: Record<"on" | "yan" | "arka", string>; goProduct: string };
+  hero: { title: string; sub: string; cta: string; wa: string; hint: string; goProduct: string };
   fabrics: { title: string; sub: string; items: Record<(typeof FABRICS)[number], { name: string; text: string; use: string }> };
   collection: { title: string; sub: string; all: string; count: (n: number) => string };
   production: { title: string; text: string; steps: { t: string; d: string }[] };
@@ -40,6 +42,16 @@ type Dict = {
 };
 
 const tr: Dict = {
+  menu: { men: "Erkek", tops: "Üst giyim", bottoms: "Alt giyim", allMen: "Tüm erkek ürünleri", allKids: "Tüm çocuk ürünleri", collections: "Koleksiyonlar", corporate: "Kurumsal", popular: "Popüler kategoriler", featured: "Öne çıkan", discover: "Şimdi keşfet", newTshirts: "Erkek tişörtler", kidsCollection: "Çocuk koleksiyonu", kidsSet: "Çocuk takım", showroom: "Showroom / Üretim" },
+  about: {
+    title: "Hakkımızda", desc: "Mersin Akdeniz'de toptan giyim üreticisi Pilinq Tekstil'i, ürün gruplarımızı, kumaşlarımızı ve çalışma şeklimizi tanıyın.",
+    intro: "Pilinq Tekstil, fuarlarda ve dış pazarlarda Pilinq Group adıyla yer alan, Mersin Akdeniz'de bir toptan giyim üreticisidir.",
+    summary: "Modern altyapımız ve deneyimli ekibimizle büyük ölçekli giyim üretimi ve toptan satış yapıyoruz. Deneyim, kalite ve sürekliliği temel alarak verimli üretimi ve güvenilir iş ortaklıklarını hedefliyoruz.",
+    readMore: "Devamını oku", valuesTitle: "Bizi bir araya getiren değerler",
+    values: [{ t: "Deneyim", d: "Deneyimli ekibimizle model seçiminden sevkiyata uzanan süreci birlikte yürütürüz." }, { t: "Kalite", d: "Modern altyapımızla üretimde kaliteyi ve verimliliği hedefleriz." }, { t: "Süreklilik", d: "Güvenilir ve sürdürülebilir iş ortaklıkları kurmayı amaçlarız." }],
+    groupsTitle: "Ürün gruplarımız", fabricsTitle: "Çalıştığımız kumaşlar", processTitle: "Birlikte nasıl çalışırız?",
+    quoteText: "Katalogdan modelleri teklif listenize ekleyin, renk, beden ve adetleri belirleyin. Listenizi WhatsApp ya da e-posta ile göndererek sipariş detaylarını bizimle görüşün.", kids: "Çocuk giyim", showroomAlt: "Pilinq Group Mersin showroomu", depotAlt: "Pilinq Group deposu",
+  },
   meta: {
     title: "Pilinq Group | Toptan giyim üretimi, Mersin",
     desc: "Pilinq Group, Mersin'de tişört, eşofman, takım, çocuk giyim ve deniz şortu üreten toptan giyim firmasıdır. Kataloğu inceleyin, teklif listenizi gönderin.",
@@ -50,8 +62,7 @@ const tr: Dict = {
     sub: "Tişört, eşofman, takım, çocuk giyim ve deniz şortu. Büyük adetlerde tutarlı kalite.",
     cta: "Kataloğu incele",
     wa: "WhatsApp'tan yaz",
-    hint: "Mankene dokunun, dönsün",
-    views: { on: "Ön", yan: "Yan", arka: "Arka" },
+    hint: "Renk seçin, mankene dokunun",
     goProduct: "Ürüne git",
   },
   fabrics: {
@@ -126,6 +137,16 @@ const tr: Dict = {
 };
 
 const en: Dict = {
+  menu: { men: "Men", tops: "Tops", bottoms: "Bottoms", allMen: "All men's products", allKids: "All kids' products", collections: "Collections", corporate: "Company", popular: "Popular categories", featured: "Featured", discover: "Discover now", newTshirts: "Men's T-shirts", kidsCollection: "Kids' collection", kidsSet: "Kids' sets", showroom: "Showroom / Production" },
+  about: {
+    title: "About us", desc: "Meet Pilinq Tekstil, a wholesale apparel manufacturer in Akdeniz, Mersin. Explore our product groups, fabrics and ordering process.",
+    intro: "Pilinq Tekstil is a wholesale apparel manufacturer in Akdeniz, Mersin, appearing at trade fairs and in international markets as Pilinq Group.",
+    summary: "We carry out large-scale apparel manufacturing and wholesale sales with modern infrastructure and an experienced team. Experience, quality and continuity guide our aim of efficient production and reliable partnerships.",
+    readMore: "Read more", valuesTitle: "The values we share",
+    values: [{ t: "Experience", d: "Our experienced team works with you from style selection through shipping." }, { t: "Quality", d: "Our modern infrastructure supports our pursuit of quality and efficiency in production." }, { t: "Continuity", d: "We aim to build reliable, lasting business partnerships." }],
+    groupsTitle: "Our product groups", fabricsTitle: "Fabrics we work with", processTitle: "How we work together",
+    quoteText: "Add styles from the catalogue to your quote list and specify colours, sizes and quantities. Send your list by WhatsApp or email to discuss your order with us.", kids: "Kidswear", showroomAlt: "Pilinq Group showroom in Mersin", depotAlt: "Pilinq Group warehouse",
+  },
   meta: {
     title: "Pilinq Group | Wholesale apparel manufacturer, Mersin, Türkiye",
     desc: "Pilinq Group manufactures T-shirts, sweatpants, sets, kidswear and swim shorts for wholesale buyers in Mersin, Türkiye. Browse the catalogue and send your quote list.",
@@ -136,8 +157,7 @@ const en: Dict = {
     sub: "T-shirts, sweatpants, sets, kidswear and swim shorts. Consistent quality at volume.",
     cta: "Browse catalogue",
     wa: "Message on WhatsApp",
-    hint: "Tap the model to turn it",
-    views: { on: "Front", yan: "Side", arka: "Back" },
+    hint: "Choose a colour, tap the model",
     goProduct: "View product",
   },
   fabrics: {
@@ -212,6 +232,16 @@ const en: Dict = {
 };
 
 const ar: Dict = {
+  menu: { men: "رجالي", tops: "ملابس علوية", bottoms: "ملابس سفلية", allMen: "جميع المنتجات الرجالية", allKids: "جميع منتجات الأطفال", collections: "المجموعات", corporate: "الشركة", popular: "الفئات الشائعة", featured: "مختارات", discover: "اكتشف الآن", newTshirts: "تيشيرتات رجالية", kidsCollection: "مجموعة الأطفال", kidsSet: "أطقم أطفال", showroom: "صالة العرض / الإنتاج" },
+  about: {
+    title: "من نحن", desc: "تعرّف على Pilinq Tekstil، مُصنّع ملابس بالجملة في أكدنيز بمرسين، ومجموعات منتجاتنا وأقمشتنا وطريقة العمل معنا.",
+    intro: "Pilinq Tekstil مُصنّع ملابس بالجملة في أكدنيز بمرسين، يشارك في المعارض والأسواق الخارجية باسم Pilinq Group.",
+    summary: "ننتج الملابس على نطاق واسع ونبيع بالجملة ببنية تحتية حديثة وفريق ذي خبرة. ننطلق من الخبرة والجودة والاستمرارية لتحقيق إنتاج فعّال وشراكات موثوقة.",
+    readMore: "اقرأ المزيد", valuesTitle: "القيم التي تجمعنا",
+    values: [{ t: "الخبرة", d: "يرافقكم فريقنا ذو الخبرة من اختيار الموديلات حتى الشحن." }, { t: "الجودة", d: "نسعى للجودة والكفاءة في الإنتاج ببنية تحتية حديثة." }, { t: "الاستمرارية", d: "نهدف إلى بناء شراكات عمل موثوقة وطويلة الأمد." }],
+    groupsTitle: "فئات منتجاتنا", fabricsTitle: "الأقمشة التي نعمل بها", processTitle: "كيف نعمل معاً؟",
+    quoteText: "أضيفوا الموديلات من الكتالوج إلى قائمة طلب السعر وحددوا الألوان والمقاسات والكميات. أرسلوا القائمة عبر واتساب أو البريد الإلكتروني لمناقشة تفاصيل الطلب معنا.", kids: "ملابس أطفال", showroomAlt: "صالة عرض Pilinq Group في مرسين", depotAlt: "مستودع Pilinq Group",
+  },
   meta: {
     title: "Pilinq Group | تصنيع الملابس بالجملة، مرسين، تركيا",
     desc: "تصنّع Pilinq Group في مرسين بتركيا التيشيرتات والبناطيل الرياضية والأطقم وملابس الأطفال وشورتات السباحة لتجار الجملة. تصفّح الكتالوج وأرسل قائمة طلب السعر.",
@@ -222,8 +252,7 @@ const ar: Dict = {
     sub: "تيشيرتات وبناطيل رياضية وأطقم وملابس أطفال وشورتات سباحة. جودة ثابتة في الكميات الكبيرة.",
     cta: "تصفّح الكتالوج",
     wa: "راسلنا على واتساب",
-    hint: "المس العارض ليدور",
-    views: { on: "الأمام", yan: "الجانب", arka: "الخلف" },
+    hint: "اختر لوناً، والمس العارض",
     goProduct: "عرض المنتج",
   },
   fabrics: {
@@ -298,6 +327,16 @@ const ar: Dict = {
 };
 
 const ru: Dict = {
+  menu: { men: "Мужчинам", tops: "Верх", bottoms: "Брюки и шорты", allMen: "Все мужские товары", allKids: "Все детские товары", collections: "Коллекции", corporate: "Компания", popular: "Популярные категории", featured: "Избранное", discover: "Открыть коллекцию", newTshirts: "Мужские футболки", kidsCollection: "Детская коллекция", kidsSet: "Детские комплекты", showroom: "Шоурум / Производство" },
+  about: {
+    title: "О нас", desc: "Познакомьтесь с Pilinq Tekstil — оптовым производителем одежды в Акденизе, Мерсин. Наши товары, ткани и порядок работы.",
+    intro: "Pilinq Tekstil — оптовый производитель одежды в Акденизе, Мерсин, представленный на выставках и внешних рынках под именем Pilinq Group.",
+    summary: "Мы занимаемся крупномасштабным производством и оптовой продажей одежды, располагая современной инфраструктурой и опытной командой. Опыт, качество и постоянство лежат в основе нашего стремления к эффективному производству и надёжному партнёрству.",
+    readMore: "Читать далее", valuesTitle: "Наши общие ценности",
+    values: [{ t: "Опыт", d: "Опытная команда сопровождает вас от выбора моделей до отгрузки." }, { t: "Качество", d: "Современная инфраструктура помогает нам стремиться к качеству и эффективности производства." }, { t: "Постоянство", d: "Мы стремимся к надёжным и долгосрочным деловым отношениям." }],
+    groupsTitle: "Наши группы товаров", fabricsTitle: "Ткани, с которыми мы работаем", processTitle: "Как мы работаем вместе",
+    quoteText: "Добавьте модели из каталога в список для расчёта, укажите цвета, размеры и количество. Отправьте список через WhatsApp или по электронной почте, чтобы обсудить детали заказа.", kids: "Детская одежда", showroomAlt: "Шоурум Pilinq Group в Мерсине", depotAlt: "Склад Pilinq Group",
+  },
   meta: {
     title: "Pilinq Group | Оптовое производство одежды, Мерсин, Турция",
     desc: "Pilinq Group (Мерсин, Турция) производит футболки, спортивные брюки, комплекты, детскую одежду и пляжные шорты для оптовых покупателей. Смотрите каталог и отправляйте список для расчёта стоимости.",
@@ -308,8 +347,7 @@ const ru: Dict = {
     sub: "Футболки, спортивные брюки, комплекты, детская одежда и пляжные шорты. Стабильное качество на больших объёмах.",
     cta: "Смотреть каталог",
     wa: "Написать в WhatsApp",
-    hint: "Коснитесь модели, чтобы повернуть её",
-    views: { on: "Спереди", yan: "Сбоку", arka: "Сзади" },
+    hint: "Выберите цвет, коснитесь модели",
     goProduct: "К товару",
   },
   fabrics: {

@@ -19,7 +19,6 @@ const urunler = kabin.map((urun) => {
     renkler: sirali.map((id) => ({ id, hex: RENK[id].hex, ad: RENK[id].ad[lang] })),
   };
 });
-const gorunumler = ["on", "yan", "arka"] as const;
 const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
 ---
 <div class:list={["manken", { "manken-mobil": mobil }]} data-manken data-mobil-sahne={mobil || undefined} data-mobil={String(mobil)} data-urunler={JSON.stringify(urunler)}>
@@ -35,12 +34,6 @@ const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
           <img src={urun.resim} alt="" width="36" height="44" class="h-11 w-9 rounded-lg object-cover" loading="lazy" />
           <span translate="no" dir="ltr">{urun.kod}</span>
         </button>
-      ))}
-    </div>
-    <div class="flex items-center gap-1 rounded-full border border-line bg-paper/80 backdrop-blur-md p-1" role="radiogroup" aria-label={d.hero.hint}>
-      {gorunumler.map((g, i) => (
-        <button type="button" role="radio" aria-checked={i === 0} tabindex={i === 0 ? 0 : -1} disabled data-gorunum={g}
-                class="rounded-full px-4 py-2 text-sm transition-colors hover:bg-paper-2 aria-checked:bg-ink aria-checked:text-paper disabled:opacity-50 disabled:cursor-default">{d.hero.views[g]}</button>
       ))}
     </div>
     {urunler.map((urun, i) => (
@@ -66,14 +59,13 @@ const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
 
 <script>
   import { azalt } from "../scripts/hareket";
-  import type { Gorunum, MankenUrunu, mankenSahnesi } from "../scripts/manken3d";
+  import type { MankenUrunu, mankenSahnesi } from "../scripts/manken3d";
 
   type Urun = MankenUrunu & { kod: string; href: string; afis: string };
   document.querySelectorAll<HTMLElement>("[data-manken]").forEach((el) => {
     const urunler: Urun[] = JSON.parse(el.dataset.urunler!);
     const tuval = el.querySelector<HTMLCanvasElement>("[data-tuval]")!;
     const afis = el.querySelector<HTMLImageElement>("[data-afis]")!;
-    const gorunumler = [...el.querySelectorAll<HTMLButtonElement>("[data-gorunum]")];
     const urunDugmeleri = [...el.querySelectorAll<HTMLButtonElement>("[data-urun]")];
     const renkler = [...el.querySelectorAll<HTMLButtonElement>("[data-renk]")];
     const renkGruplari = [...el.querySelectorAll<HTMLElement>("[data-renkler]")];
@@ -89,7 +81,7 @@ const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
       tuval.classList.toggle("opacity-0", !hazir);
       tuval.setAttribute("aria-disabled", String(!hazir));
       afis.classList.toggle("opacity-0", hazir);
-      [...gorunumler, ...renkler].forEach((b) => { b.disabled = !hazir; });
+      renkler.forEach((b) => { b.disabled = !hazir; });
     }
     function durdur() {
       if (idle !== undefined) window.cancelIdleCallback(idle);
@@ -117,7 +109,6 @@ const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
         if (!dugmeler[n].disabled) { dugmeler[n].focus(); dugmeler[n].click(); }
       }, { signal: dinle.signal });
     });
-    gorunumler.forEach((b) => b.addEventListener("click", () => sahne?.git(b.dataset.gorunum as Gorunum), { signal: dinle.signal }));
     renkler.forEach((b) => b.addEventListener("click", () => {
       sahne?.renk(b.dataset.renk || null);
       secimiGoster([...b.parentElement!.querySelectorAll<HTMLButtonElement>("[data-renk]")], b);
@@ -126,7 +117,6 @@ const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
       if (secili === i) return;
       secili = i;
       secimiGoster(urunDugmeleri, b);
-      secimiGoster(gorunumler, gorunumler[0]);
       renkGruplari.forEach((g, n) => {
         g.hidden = n !== i;
         const dugmeler = [...g.querySelectorAll<HTMLButtonElement>("[data-renk]")];
@@ -150,9 +140,7 @@ const ipucu = mobil ? "manken-ipucu-mobil" : "manken-ipucu";
         });
         if (signal.aborted) { yeni.yokEt(); return; }
         sahne = yeni;
-        sahne.olay(({ gorunum, oynuyor }) => {
-          const b = gorunumler.find((b) => b.dataset.gorunum === gorunum)!;
-          secimiGoster(gorunumler, b);
+        sahne.olay(({ oynuyor }) => {
           tuval.setAttribute("aria-busy", String(oynuyor));
         });
         if (ilkSecim !== secili) await sahne.urunDegistir(urunler[secili]);

@@ -29,6 +29,7 @@ const SAYFA = 24;
         </label>
         <div class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label={d.catalog.category}>
           <button type="button" class="chip shrink-0" data-k="" aria-pressed="true">{d.catalog.all}</button>
+          <button type="button" class="chip shrink-0" data-k="kompak,swim" aria-pressed="false">{d.menu.men} <span class="ms-1.5 text-current/60 tabular-nums">{(byCat.kompak ?? 0) + (byCat.swim ?? 0)}</span></button>
           {CATS.map((c) => <button type="button" class="chip shrink-0" data-k={c} aria-pressed="false">{d.cats[c]} <span class="ms-1.5 text-current/60 tabular-nums">{byCat[c] ?? 0}</span></button>)}
         </div>
       </div>
@@ -82,7 +83,7 @@ const SAYFA = 24;
     if (sayfaSifirla) limit = SAYFA;
     const nq = normal(q);
     const eslesen = kartlar.filter((el) =>
-      (!k || el.dataset.koleksiyon === k) && (!tur || el.dataset.tur === tur) && (!nq || normal(el.dataset.kod!).includes(nq)));
+      (!k || k.split(",").includes(el.dataset.koleksiyon!)) && (!tur || el.dataset.tur === tur) && (!nq || normal(el.dataset.kod!).includes(nq)));
     const set = new Set(eslesen.slice(0, limit));
     kartlar.forEach((el) => { el.hidden = !set.has(el); });
     // Süzgeç / "daha fazla" sonrası yeni görünen kartlar hafifçe belirir

@@ -10,6 +10,8 @@ import { yol } from "../lib/yol";
 export type Gorunum = "on" | "yan" | "arka";
 export type MankenUrunu = { slug: string; taban: string; duraklar: Record<Gorunum, number>; sure: number };
 export type MankenOlayi = { slug: string; gorunum: Gorunum; oynuyor: boolean };
+// Pozlarda bekleme süreleri (ms): ön → yan → arka → ön.
+const BEKLEME: Record<Gorunum, number> = { on: 3000, yan: 2500, arka: 2500 };
 const GORUNUMLER: Gorunum[] = ["on", "yan", "arka"];
 const vertexShader = /* glsl */ `
   varying vec2 vUv;
@@ -156,6 +158,8 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   let urun = opts.urun, hedef: Gorunum = "on";
   let kapali = false, gorunur = false, hazir = false, donuyor = false, saracak = false;
   let oran = 0.6, fps = 24, yukleme = 0, videoKaresi: number | undefined;
+  let zamanlayici: number | undefined;
+  let kalan = BEKLEME.on, bitis = 0;
   let yuklemeIptal: AbortController | undefined;
   const dinle = new AbortController();
   const dinleyenler = new Set<(olay: MankenOlayi) => void>();
@@ -176,12 +180,28 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
     if (videoKaresi !== undefined) video.cancelVideoFrameCallback(videoKaresi);
     videoKaresi = undefined;
   }
+  function beklemeyiDurdur() {
+    if (zamanlayici === undefined) return;
+    clearTimeout(zamanlayici);
+    zamanlayici = undefined;
+    kalan = Math.max(0, bitis - performance.now());
+  }
+  function beklemeyiBaslat() {
+    if (opts.azalt || !etkin() || donuyor || zamanlayici !== undefined) return;
+    bitis = performance.now() + kalan;
+    zamanlayici = window.setTimeout(() => {
+      zamanlayici = undefined;
+      if (etkin()) ileri();
+    }, kalan);
+  }
   function duragaVar() {
     video.pause();
     kareyiIptalEt();
     donuyor = false;
     saracak = false;
     video.currentTime = urun.duraklar[hedef];
+    kalan = BEKLEME[hedef];
+    beklemeyiBaslat();
     bildir();
   }
   function denetle(t: number) {
@@ -207,16 +227,14 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   }
   function git(g: Gorunum) {
     if (kapali || !hazir || !GORUNUMLER.includes(g)) return;
+    beklemeyiDurdur();
+    kalan = BEKLEME[g];
     hedef = g;
     gsap.killTweensOf(u.uGecis);
     u.uGecis.value = 1;
     if (opts.azalt) {
       video.pause();
       kareyiIptalEt();
-      const ctx = eskiKare.getContext("2d");
-      ctx?.drawImage(video, 0, 0);
-      eskiDoku.needsUpdate = true;
-      u.uGecis.value = ctx ? 0 : 1;
       donuyor = false;
       video.currentTime = urun.duraklar[g];
       bildir();
@@ -238,7 +256,6 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   video.addEventListener("ended", basaSar, { signal: dinle.signal });
   video.addEventListener("seeked", () => {
     doku.needsUpdate = true;
-    if (opts.azalt && u.uGecis.value < 1) gsap.to(u.uGecis, { value: 1, duration: 0.18, overwrite: true });
   }, { signal: dinle.signal });
   video.addEventListener("error", () => { if (hazir) opts.hata?.(); }, { signal: dinle.signal });
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); opts.hata?.(); yokEt(); }, { signal: dinle.signal });
@@ -276,8 +293,8 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   }
   function gorunurluguUygula() {
     gsap.ticker.remove(ciz);
-    if (etkin()) { gsap.ticker.add(ciz); oynat(); }
-    else { video.pause(); kareyiIptalEt(); }
+    if (etkin()) { gsap.ticker.add(ciz); oynat(); beklemeyiBaslat(); }
+    else { beklemeyiDurdur(); video.pause(); kareyiIptalEt(); }
   }
   const boyutGozlemci = new ResizeObserver(boyutla);
   const gorunumGozlemci = new IntersectionObserver(([e]) => { gorunur = e.isIntersecting; gorunurluguUygula(); });
@@ -301,6 +318,8 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   }
   async function urunDegistir(yeni: MankenUrunu) {
     if (kapali) return;
+    beklemeyiDurdur();
+    kalan = BEKLEME.on;
     const sira = ++yukleme;
     yuklemeIptal?.abort();
     const iptal = new AbortController();
@@ -362,6 +381,7 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   function yokEt() {
     if (kapali) return;
     kapali = true;
+    beklemeyiDurdur();
     yuklemeIptal?.abort();
     video.pause();
     kareyiIptalEt();

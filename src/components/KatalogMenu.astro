@@ -1,0 +1,80 @@
+---
+import { t, type Lang } from "../i18n";
+import { navigation } from "../lib/navigation";
+import Icon from "./Icon.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const n = navigation(lang);
+---
+<dialog id="katalog-menu" aria-labelledby="menu-baslik" data-menu>
+  <div class="menu-panel" data-menu-panel data-lenis-prevent>
+    <div class="flex items-center justify-between gap-4 border-b border-line pb-5">
+      <h2 id="menu-baslik" class="font-display text-xl font-semibold">{d.catalog.title}</h2>
+      <button type="button" class="chip gap-2" data-menu-kapat><span>{d.nav.close}</span><Icon name="x" size={20} /></button>
+    </div>
+    <nav class="menu-grid" aria-label={d.nav.menu}>
+      {n.groups.map((group) => (
+        <details class="menu-grup" open>
+          <summary><span>{group.title}</span><Icon name="plus" size={18} /></summary>
+          <div class="menu-grup-icerik">
+            {group.sections.map((section) => (
+              <div>
+                {section.title && <h3 class="mb-2 text-xs uppercase tracking-wider text-muted">{section.title}</h3>}
+                <ul>{section.links.map((link) => <li><a class="menu-link" href={link.href}><span>{link.label}</span><small>{d.collection.count(link.count)}</small></a></li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+      <details class="menu-grup" open>
+        <summary><span>{d.menu.corporate}</span><Icon name="plus" size={18} /></summary>
+        <ul class="menu-grup-icerik">{n.corporate.map((link) => <li><a class="menu-link" href={link.href}>{link.label}</a></li>)}</ul>
+      </details>
+      <section class="menu-one-cikan" aria-label={d.menu.featured}>
+        {n.featured.map((link) => (
+          <a class="menu-kart group" href={link.href}>
+            <img src={link.image} alt="" loading="lazy" width="360" height="320" />
+            <div class="p-3"><h3 class="font-medium">{link.label}</h3><small class="text-muted">{d.collection.count(link.count)}</small><p class="mt-2 text-sm text-accent">{d.menu.discover} <span aria-hidden="true">{lang === "ar" ? "←" : "→"}</span></p></div>
+          </a>
+        ))}
+      </section>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  import { katalogMenusunuBaslat } from "../scripts/menu";
+  katalogMenusunuBaslat();
+</script>
+
+<style>
+  dialog { position: fixed; inset: var(--nav-h) 0 auto; margin: 0; padding: 0; width: 100%; max-width: none; max-height: calc(100dvh - var(--nav-h)); border: 0; background: transparent; color: var(--color-ink); overflow: visible; }
+  dialog::backdrop { background: rgb(10 15 20 / .48); }
+  .menu-panel { padding: 1.25rem max(2.5rem, calc((100vw - 1320px) / 2)); background: var(--color-paper); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 20px 40px rgb(0 0 0 / .12); }
+  .menu-grid { display: grid; grid-template-columns: 1.15fr .9fr 1fr 1fr 1.7fr; gap: 1.75rem; padding-block: 1.5rem; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { display: none; }
+  .menu-grup-icerik { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+  .menu-link { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-block: .45rem; font-size: .875rem; }
+  .menu-link:hover { color: var(--color-accent); }
+  small { color: var(--color-muted); font-size: .7rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .menu-one-cikan { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-self: start; }
+  .menu-kart { background: var(--color-paper-2); overflow: hidden; }
+  .menu-kart img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; transition: transform .35s; }
+  .menu-kart:hover img { transform: scale(1.03); }
+  @media (max-width: 1023px) {
+    dialog { inset: 0; height: 100dvh; max-height: 100dvh; }
+    .menu-panel { min-height: 100dvh; max-height: 100dvh; padding: 1.25rem; }
+    .menu-grid { display: flex; flex-direction: column; gap: 0; padding-block: .5rem 2rem; }
+    .menu-grup { border-bottom: 1px solid var(--color-line); }
+    summary { padding-block: 1.25rem; cursor: pointer; }
+    summary :global(svg) { display: block; transition: transform .2s; }
+    details[open] summary :global(svg) { transform: rotate(45deg); }
+    .menu-grup-icerik { margin: 0; padding-block: 0 1.25rem; }
+    .menu-link { padding-block: .7rem; font-size: 1rem; }
+    .menu-one-cikan { margin-top: 1.5rem; }
+    .menu-kart img { aspect-ratio: 4/3; }
+  }
+</style>

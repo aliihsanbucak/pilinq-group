@@ -114,6 +114,16 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
     </div>
   </section>
 
+  <!-- Kurumsal tanıtım, showroomun hemen önünde -->
+  <section class="container-x grid gap-8 py-16 md:py-24 md:grid-cols-[1fr_1.5fr]">
+    <h2 class="font-display text-3xl font-semibold" data-gir-kaydir>{d.about.title}</h2>
+    <div data-gir-kaydir>
+      <p class="text-lg leading-relaxed">{d.about.intro}</p>
+      <p class="mt-4 text-muted leading-relaxed">{d.about.summary}</p>
+      <a href={path(lang, "hakkimizda/")} class="btn btn-ghost mt-6">{d.about.readMore}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={18} /></a>
+    </div>
+  </section>
+
   <!-- Showroom: tam genişlik görsel + adımlar -->
   <section id="showroom" class="scroll-mt-20">
     <div class="relative h-[78dvh] min-h-[28rem] overflow-hidden" data-paralaks-kap>

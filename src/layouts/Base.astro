@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import KatalogMenu from "../components/KatalogMenu.astro";
+import { navigation } from "../lib/navigation";
 import Icon from "../components/Icon.astro";
 import { yol } from "../lib/yol";
 import { LANGS, DIR, LANG_NAME, LANG_SHORT, CONTACT, t, path, type Lang } from "../i18n";
@@ -14,11 +16,13 @@ interface Props {
 }
 const { lang, title, desc, route, image = yol("/brand/showroom.webp") } = Astro.props;
 const d = t(lang);
+const menus = navigation(lang);
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const pageTitle = title ? `${title} | Pilinq Group` : d.meta.title;
 const pageDesc = desc ?? d.meta.desc;
 const canonical = `${site}${path(lang, route)}`;
 const nav = [
+  { href: path(lang, "hakkimizda/"), label: d.about.title },
   { href: `${path(lang)}#koleksiyon`, label: d.nav.collection },
   { href: `${path(lang)}#kumaslar`, label: d.nav.fabrics },
   { href: `${path(lang)}#showroom`, label: d.nav.production },
@@ -58,12 +62,17 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
 
     <header class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300" data-ust>
       <div class="container-x flex h-[var(--nav-h)] items-center justify-between gap-3 sm:gap-6">
-        <a href={path(lang)} class="flex items-center gap-3 shrink-0" aria-label="Pilinq Group">
-          <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-10 w-auto" />
-          <span translate="no" class="notranslate hidden sm:inline font-display text-[15px] font-semibold tracking-[0.02em] leading-none">PILINQ<span class="text-muted font-normal"> GROUP</span></span>
-        </a>
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button type="button" class="chip h-10 w-10 justify-center px-0" aria-expanded="false" aria-controls="katalog-menu" aria-haspopup="dialog" data-menu-ac aria-label={d.nav.menu}>
+            <Icon name="list" size={20} />
+          </button>
+          <a href={path(lang)} class="flex items-center gap-3 shrink-0" aria-label="Pilinq Group">
+            <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-8 sm:h-10 w-auto" />
+            <span translate="no" class="notranslate hidden sm:inline lg:hidden xl:inline font-display text-[15px] font-semibold tracking-[0.02em] leading-none">PILINQ<span class="text-muted font-normal"> GROUP</span></span>
+          </a>
+        </div>
 
-        <nav class="hidden lg:flex items-center gap-8 text-[15px] text-ink-2" aria-label="Ana menü">
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-[15px] text-ink-2 whitespace-nowrap" aria-label={d.nav.menu}>
           {nav.map((n) => <a href={n.href} class="hover:text-accent transition-colors">{n.label}</a>)}
         </nav>
 
@@ -92,25 +101,19 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
             <span data-liste-sayi hidden class="absolute -top-1.5 -end-1.5 grid place-items-center min-w-5 h-5 px-1 rounded-full bg-accent text-accent-ink text-[11px] font-semibold">0</span>
           </a>
 
-          <button type="button" class="lg:hidden chip h-10 w-10 justify-center px-0" aria-expanded="false" aria-controls="mobil-menu" data-menu-ac aria-label={d.nav.menu}>
-            <Icon name="list" size={20} />
-          </button>
         </div>
       </div>
 
-      <div id="mobil-menu" class="lg:hidden hidden border-t border-line bg-paper" data-menu>
-        <nav class="container-x flex flex-col py-4 text-lg" aria-label="Mobil menü">
-          {nav.map((n) => <a href={n.href} class="py-3 border-b border-line/70 last:border-0">{n.label}</a>)}
-        </nav>
-      </div>
     </header>
+
+    <KatalogMenu lang={lang} />
 
     <main id="icerik">
       <slot />
     </main>
 
     <footer class="mt-24 bg-sabit-koyu text-sabit-acik border-t border-line">
-      <div class="container-x grid gap-10 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div class="container-x grid gap-10 py-16 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_1.2fr]">
         <div>
           <div class="flex items-center gap-3">
             <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-12 w-auto" />
@@ -118,12 +121,19 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
           </div>
           <p class="mt-4 max-w-[38ch] text-sabit-acik/70">{d.meta.desc.split(".")[0]}.</p>
         </div>
-        <div class="space-y-2 text-sabit-acik/80">
-          <a class="block hover:text-sabit-acik" href={CONTACT.phoneHref} dir="ltr">{CONTACT.phone}</a>
-          <a class="block hover:text-sabit-acik" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <a class="block hover:text-sabit-acik" href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener">{d.contact.whatsapp}</a>
+        <div>
+          <h2 class="font-semibold mb-4">{d.menu.corporate}</h2>
+          <ul class="space-y-2 text-sm text-sabit-acik/80">{menus.corporate.map((link) => <li><a href={link.href} class="hover:text-sabit-acik">{link.label}</a></li>)}</ul>
         </div>
-        <div class="text-sabit-acik/80">
+        <div>
+          <h2 class="font-semibold mb-4">{d.menu.popular}</h2>
+          <ul class="space-y-2 text-sm text-sabit-acik/80">{menus.popular.map((link) => <li><a href={link.href} class="hover:text-sabit-acik">{link.label}</a></li>)}</ul>
+        </div>
+        <div class="space-y-2 text-sm text-sabit-acik/80">
+          <h2 class="font-semibold mb-4 text-sabit-acik">{d.nav.contact}</h2>
+          <a class="block hover:text-sabit-acik" href={CONTACT.phoneHref} dir="ltr">{CONTACT.phone}</a>
+          <a class="block hover:text-sabit-acik break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a class="block hover:text-sabit-acik" href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener">{d.contact.whatsapp}</a>
           <p>{CONTACT.address}</p>
           <a class="mt-2 inline-flex items-center gap-1 hover:text-sabit-acik" href={CONTACT.maps} target="_blank" rel="noopener">{d.contact.route}<Icon name="arrow-up-right" size={16} /></a>
         </div>
@@ -157,16 +167,6 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
         ust.classList.toggle("backdrop-blur-md", !e.isIntersecting);
         ust.classList.toggle("shadow-[0_1px_0_rgb(18_20_23/0.08)]", !e.isIntersecting);
       }).observe(isaret);
-
-      // Mobil menü
-      const ac = document.querySelector<HTMLButtonElement>("[data-menu-ac]");
-      const menu = document.querySelector<HTMLElement>("[data-menu]");
-      ac?.addEventListener("click", () => {
-        const acik = ac.getAttribute("aria-expanded") === "true";
-        ac.setAttribute("aria-expanded", String(!acik));
-        menu!.classList.toggle("hidden", acik);
-      });
-      menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.classList.add("hidden"); ac?.setAttribute("aria-expanded", "false"); }));
 
       // Tema düğmesi: seçim kalıcı; yalnız geçiş anında renk animasyonu
       document.querySelector("[data-tema-dugme]")?.addEventListener("click", () => {
