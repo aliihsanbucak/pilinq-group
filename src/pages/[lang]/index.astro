@@ -43,9 +43,8 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
             {d.hero.title}
           </h1>
           <p class="mt-6 max-w-[42ch] text-lg text-muted leading-relaxed" data-gir>{d.hero.sub}</p>
-          <div class="mt-9 flex flex-wrap gap-3" data-gir>
-            <a href={path(lang, "katalog/")} class="btn btn-primary">{d.hero.cta}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={18} /></a>
-            <a href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="whatsapp-logo" size={18} />{d.hero.wa}</a>
+          <div class="mt-10" data-gir>
+            <a href={path(lang, "katalog/")} class="btn btn-primary h-14 px-9 text-[17px] gap-3 md:h-16 md:px-11 md:text-lg">{d.hero.cta}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={22} /></a>
           </div>
           <!-- Mobilde de aynı video ve kontroller çalışır. -->
           <div class="lg:hidden"><Manken lang={lang} mobil /></div>
