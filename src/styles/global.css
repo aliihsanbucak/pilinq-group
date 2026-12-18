@@ -142,6 +142,19 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* Ana sayfanın açık fotoğrafı üzerinde menü her iki temada da koyu kalır. */
+[data-ust][data-hero] { color: #16130f; background: transparent; }
+[data-ust][data-hero] nav,
+[data-ust][data-hero] .text-muted,
+[data-ust][data-hero] .chip,
+[data-ust][data-hero] .btn-ghost { color: #16130f; }
+[data-ust][data-hero] .chip,
+[data-ust][data-hero] .btn-ghost { border-color: rgb(22 19 15 / .25); }
+[data-ust][data-hero] .chip:hover { border-color: #16130f; }
+[data-ust][data-hero] .btn-ghost:hover { color: #f2f3f0; background: #16130f; border-color: #16130f; }
+[data-ust][data-hero] nav a:hover { color: #1f45c9; }
+[data-ust][data-hero] :focus-visible { outline-color: #16130f; }
+
 /* Tema düğmesi simgesi */
 html[data-tema="koyu"] .tema-ay, html:not([data-tema="koyu"]) .tema-gunes { display: none; }
 

@@ -27,6 +27,7 @@ type Dict = {
   meta: { title: string; desc: string };
   nav: { collection: string; fabrics: string; production: string; contact: string; list: string; menu: string; close: string; lang: string };
   hero: { title: string; sub: string; cta: string; wa: string; hint: string; goProduct: string };
+  kabin: { title: string; sub: string };
   fabrics: { title: string; sub: string; items: Record<(typeof FABRICS)[number], { name: string; text: string; use: string }> };
   collection: { title: string; sub: string; all: string; count: (n: number) => string };
   production: { title: string; text: string; steps: { t: string; d: string }[] };
@@ -65,6 +66,7 @@ const tr: Dict = {
     hint: "Renk seçin, mankene dokunun",
     goProduct: "Ürüne git",
   },
+  kabin: { title: "Kabinde gör", sub: "Ürünü seç, rengini değiştir; mankende nasıl durduğuna bak." },
   fabrics: {
     title: "Her ürün kumaşla başlar",
     sub: "Koleksiyonlarımızda kullandığımız başlıca kumaş türleri.",
@@ -160,6 +162,7 @@ const en: Dict = {
     hint: "Choose a colour, tap the model",
     goProduct: "View product",
   },
+  kabin: { title: "See it in the fitting room", sub: "Pick a product, change its colour and see how it sits on the mannequin." },
   fabrics: {
     title: "Every garment starts with fabric",
     sub: "The main fabrics we work with across our collections.",
@@ -255,6 +258,7 @@ const ar: Dict = {
     hint: "اختر لوناً، والمس العارض",
     goProduct: "عرض المنتج",
   },
+  kabin: { title: "شاهده في غرفة القياس", sub: "اختر المنتج وغيّر لونه وشاهد كيف يبدو على المانيكان." },
   fabrics: {
     title: "كل قطعة تبدأ بالقماش",
     sub: "الأقمشة الأساسية التي نستخدمها في مجموعاتنا.",
@@ -350,6 +354,7 @@ const ru: Dict = {
     hint: "Выберите цвет, коснитесь модели",
     goProduct: "К товару",
   },
+  kabin: { title: "Примерочная", sub: "Выберите изделие, смените цвет и посмотрите, как оно сидит на манекене." },
   fabrics: {
     title: "Любая вещь начинается с ткани",
     sub: "Основные ткани, которые мы используем в коллекциях.",

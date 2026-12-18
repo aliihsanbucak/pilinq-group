@@ -60,7 +60,7 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
   <body class="min-h-[100dvh] bg-paper text-ink antialiased">
     <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[80] btn btn-primary">{{ tr: "İçeriğe geç", en: "Skip to content", ar: "انتقل إلى المحتوى", ru: "К содержимому" }[lang]}</a>
 
-    <header class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300" data-ust>
+    <header class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300" data-ust data-hero={route === "" || undefined}>
       <div class="container-x flex h-[var(--nav-h)] items-center justify-between gap-3 sm:gap-6">
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <button type="button" class="chip h-10 w-10 justify-center px-0" aria-expanded="false" aria-controls="katalog-menu" aria-haspopup="dialog" data-menu-ac aria-label={d.nav.menu}>
@@ -81,7 +81,7 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
             <summary class="chip cursor-pointer list-none gap-1.5" aria-label={d.nav.lang}>
               <Icon name="globe" size={18} />{LANG_SHORT[lang]}
             </summary>
-            <ul class="absolute end-0 mt-2 min-w-40 bg-paper border border-line py-2 shadow-[0_12px_40px_-12px_rgb(18_20_23/0.25)]">
+            <ul class="absolute end-0 mt-2 min-w-40 bg-paper text-ink border border-line py-2 shadow-[0_12px_40px_-12px_rgb(18_20_23/0.25)]">
               {LANGS.map((l) => (
                 <li>
                   <a href={path(l, route)} hreflang={l} lang={l} class:list={["block px-4 py-2 text-[15px] hover:bg-paper-2", l === lang && "text-accent font-medium"]} aria-current={l === lang ? "true" : undefined}>{LANG_NAME[l]}</a>
@@ -159,10 +159,12 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
 
       // Üst çubuk: sayfa kaydırılınca zemin kazanır (IntersectionObserver ile, scroll dinleyicisi yok)
       const ust = document.querySelector<HTMLElement>("[data-ust]")!;
+      const hero = document.querySelector("[data-hero-sahne]");
       const isaret = document.createElement("div");
       isaret.style.cssText = "position:absolute;top:0;height:8px;width:1px;pointer-events:none";
       document.body.prepend(isaret);
       new IntersectionObserver(([e]) => {
+        ust.toggleAttribute("data-hero", Boolean(hero) && e.isIntersecting);
         ust.classList.toggle("bg-paper/90", !e.isIntersecting);
         ust.classList.toggle("backdrop-blur-md", !e.isIntersecting);
         ust.classList.toggle("shadow-[0_1px_0_rgb(18_20_23/0.08)]", !e.isIntersecting);
