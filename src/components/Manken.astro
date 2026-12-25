@@ -24,15 +24,12 @@ const urunler = kabin.map((urun) => {
 <div class="manken" data-manken data-urunler={JSON.stringify(urunler)}>
   <div class="manken-sahne" data-sahne>
     <img src={urunler[0].afis} alt="" width="720" height="1200" loading="lazy" class="manken-afis" data-afis />
-    <canvas class="manken-tuval opacity-0 touch-pan-y" data-tuval tabindex="0" role="button" aria-label={d.hero.hint} aria-describedby="manken-ipucu"></canvas>
+    <canvas class="manken-tuval opacity-0 touch-pan-y" data-tuval tabindex="0" role="button" aria-pressed="false" aria-label={d.kabin.title} aria-describedby="manken-ipucu"></canvas>
     <button type="button" class="zoom" data-zoom data-yakin={d.ui.zoomIn} data-uzak={d.ui.zoomOut} aria-label={d.ui.zoomIn} aria-pressed="false" disabled>
       <Icon name="magnifying-glass-plus" size={20} class="z-yakin" /><Icon name="magnifying-glass-minus" size={20} class="z-uzak" />
     </button>
   </div>
-  <div class="views">
-    {["on","yan","arka"].map((key,i) => <button type="button" disabled data-view={key} aria-pressed={i===0}>{d.ui.views[i]}</button>)}
-  </div>
-  <div class="flex flex-col items-center gap-2 text-center pb-3" data-ipucu>
+  <div class="flex flex-col items-center gap-2 text-center pt-4 pb-3" data-ipucu>
     <div class="flex flex-wrap justify-center gap-2" role="radiogroup" aria-label={d.nav.collection} data-urun-secici hidden={urunler.length < 2}>
       {urunler.map((urun, i) => (
         <button type="button" role="radio" aria-checked={i === 0} tabindex={i === 0 ? 0 : -1} data-urun={i}
@@ -65,7 +62,7 @@ const urunler = kabin.map((urun) => {
 
 <script>
   import { azalt } from "../scripts/hareket";
-  import type { Gorunum, MankenUrunu, mankenSahnesi } from "../scripts/manken3d";
+  import type { MankenUrunu, mankenSahnesi } from "../scripts/manken3d";
 
   type Urun = MankenUrunu & { kod: string; href: string; afis: string };
   document.querySelectorAll<HTMLElement>("[data-manken]").forEach((el) => {
@@ -75,9 +72,7 @@ const urunler = kabin.map((urun) => {
     const urunDugmeleri = [...el.querySelectorAll<HTMLButtonElement>("[data-urun]")];
     const renkler = [...el.querySelectorAll<HTMLButtonElement>("[data-renk]")];
     const renkGruplari = [...el.querySelectorAll<HTMLElement>("[data-renkler]")];
-    const views = [...el.querySelectorAll<HTMLButtonElement>("[data-view]")];
     const zoom = el.querySelector<HTMLButtonElement>("[data-zoom]")!;
-    views.forEach(b => b.addEventListener("click", () => sahne?.sec(b.dataset.view as Gorunum)));
     const zoomGoster = (acik: boolean) => {
       zoom.setAttribute("aria-pressed", String(acik));
       zoom.setAttribute("aria-label", acik ? zoom.dataset.uzak! : zoom.dataset.yakin!);
@@ -101,7 +96,7 @@ const urunler = kabin.map((urun) => {
       afis.classList.toggle("opacity-0", hazir);
       if (!hazir) zoomGoster(false);
       tuval.tabIndex = hazir ? 0 : -1;
-      [...views, zoom, ...renkler].forEach((b) => { b.disabled = !hazir; });
+      [zoom, ...renkler].forEach((b) => { b.disabled = !hazir; });
     }
     function durdur() {
       if (idle !== undefined) window.cancelIdleCallback(idle);
@@ -158,14 +153,11 @@ const urunler = kabin.map((urun) => {
         const yeni = await mankenSahnesi(tuval, {
           azalt, urun: urunler[ilkSecim], signal,
           hazir: () => { if (!signal.aborted && (sahne || ilkSecim === secili)) hazirlik(true); },
+          durum: (durdu) => tuval.setAttribute("aria-pressed", String(durdu)),
           hata: () => { if (!signal.aborted) durdur(); },
         });
         if (signal.aborted) { yeni.yokEt(); return; }
         sahne = yeni;
-        sahne.olay(({ oynuyor, gorunum }) => {
-          views.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === gorunum)));
-          tuval.setAttribute("aria-busy", String(oynuyor));
-        });
         if (ilkSecim !== secili) await sahne.urunDegistir(urunler[secili]);
       } catch { if (!signal.aborted) durdur(); }
     }
@@ -196,15 +188,13 @@ const urunler = kabin.map((urun) => {
 <style>
   .manken { display: flex; flex-direction: column; min-width: 0; }
   .manken-sahne { position: relative; width: 100%; height: clamp(24rem, 62svh, 34rem); overflow: hidden; color: #13201f; background: radial-gradient(ellipse at 50% 40%, #fffdf8, #e9e5dd 72%, #dcd7ce); }
-  .manken-tuval { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; transition: opacity .3s; }
+  .manken-tuval { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; transition: opacity .3s; -webkit-user-select: none; user-select: none; }
+  .manken-tuval[data-tutuldu] { cursor: grabbing; }
   .manken-afis { position: absolute; inset: 3% 6%; width: 88%; height: 94%; object-fit: contain; transition: opacity .3s; pointer-events: none; }
   .zoom { position: absolute; top: 14px; inset-inline-end: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #13201f; transition: background-color .2s, color .2s; }
   .zoom:hover, .zoom[aria-pressed="true"] { background: #13201f; color: #fff; }
   .zoom:disabled { opacity: .5; }
   .zoom[aria-pressed="true"] :global(.z-yakin), .zoom[aria-pressed="false"] :global(.z-uzak) { display: none; }
-  .views { display: flex; align-self: center; margin: 16px 0 10px; padding: 3px; border-radius: 999px; background: var(--color-paper); }
-  .views button { min-height: 44px; padding-inline: clamp(16px, 4vw, 26px); border-radius: 999px; font-size: 15px; transition: background-color .2s, color .2s; }
-  .views button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
   [data-urun-secici][hidden] { display: none; }
   [data-renk] { width: 44px; height: 44px; }
   @media (width >= 1024px) { .manken-sahne { height: min(74vh, 720px); min-height: 460px; } }

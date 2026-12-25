@@ -1,0 +1,210 @@
+---
+// Kumaş bölümü: açılan paneller + dokuyu yakından gösteren büyüteç.
+// Büyüteç Magic UI "Lens" (MIT) bileşeninden, React'siz ve GSAP ile uyarlandı.
+import Icon from "./Icon.astro";
+import { FABRICS, CONTACT, t, type Lang } from "../i18n";
+import { yol } from "../lib/yol";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const ikon = ["waves", "hand-palm", "sparkle", "t-shirt"];
+---
+<ul class="paneller" data-kumaslar data-aktif="0">
+  {FABRICS.map((k, i) => {
+    const it = d.fabrics.items[k];
+    const satir = [...it.rows, it.use];
+    return (
+      <li class="panel" data-kumas data-acik={i === 0 ? "" : undefined}>
+        <div class="foto" data-foto>
+          <img src={yol(`/kumas/${k}.webp`)} alt={it.name} width="800" height="1000" loading="lazy" draggable="false" />
+          <span class="mercek" data-mercek data-doku={yol(`/kumas/${k}-makro.webp`)} aria-hidden="true"></span>
+          <h3 class="kapak">
+            <button type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`kumas-${k}`} data-ac>
+              <span>{it.name}</span><Icon name="plus" size={20} />
+            </button>
+          </h3>
+        </div>
+        <div class="bilgi" id={`kumas-${k}`} inert={i !== 0}>
+          <div class="ic">
+            <p class="ad" data-ad>{it.name}</p>
+            <p class="mt-3 leading-relaxed text-ink-2" data-satir>{it.text}</p>
+            <dl class="mt-5">
+              {satir.map((deger, n) => (
+                <div class="ozellik" data-satir>
+                  <dt><Icon name={ikon[n]} size={18} />{d.fabrics.labels[n]}</dt>
+                  <dd>{deger}</dd>
+                </div>
+              ))}
+            </dl>
+            <a class="btn btn-ghost mt-6" data-satir target="_blank" rel="noopener"
+               href={`https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(d.fabrics.sampleText(it.name))}`}>
+              <Icon name="whatsapp-logo" size={18} />{d.fabrics.sample}
+            </a>
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+<p class="mt-4 text-sm text-muted">{d.fabrics.note}</p>
+
+<script>
+  import { SplitText } from "gsap/SplitText";
+  import { gsap, ScrollTrigger, azalt } from "../scripts/hareket";
+  gsap.registerPlugin(SplitText);
+
+  const YAKIN = 1.5; // makro karenin, fotoğrafın geniş kenarına oranı
+  document.querySelectorAll<HTMLElement>("[data-kumaslar]").forEach((liste) => {
+    const paneller = [...liste.querySelectorAll<HTMLElement>("[data-kumas]")];
+    const genis = matchMedia("(min-width: 1024px)");
+
+    // ---- Büyüteç ----
+    const mercekler = paneller.map((panel) => {
+      const foto = panel.querySelector<HTMLElement>("[data-foto]")!;
+      const m = panel.querySelector<HTMLElement>("[data-mercek]")!;
+      const yer = { x: 0.5, y: 0.42 }; // fotoğrafa oranla merkez
+      let yuklendi: Promise<void> | undefined, gezinti: gsap.core.Timeline | undefined, el = false;
+      const ciz = () => {
+        const w = foto.clientWidth, h = foto.clientHeight, c = m.offsetWidth;
+        const b = Math.max(w, h) * YAKIN;
+        m.style.transform = `translate(${yer.x * w - c / 2}px, ${yer.y * h - c / 2}px) scale(var(--acik, 0))`;
+        m.style.backgroundSize = `${b}px ${b}px`;
+        m.style.backgroundPosition = `${-yer.x * (b - c)}px ${-yer.y * (b - c)}px`;
+      };
+      const yukle = () => (yuklendi ??= new Promise((bitti) => {
+        const im = new Image();
+        im.onload = () => { m.style.backgroundImage = `url("${im.src}")`; bitti(); };
+        im.src = m.dataset.doku!;
+      }));
+      const git = (x: number, y: number, sure: number) => {
+        const r = m.offsetWidth / 2, w = foto.clientWidth || 1, h = foto.clientHeight || 1;
+        const sinir = (v: number, pay: number) => (pay >= 0.5 ? 0.5 : Math.min(1 - pay, Math.max(pay, v)));
+        gsap.to(yer, { x: sinir(x, (r * 0.7) / w), y: sinir(y, (r * 0.7) / h), duration: azalt ? 0 : sure, ease: "power3.out", overwrite: true, onUpdate: ciz });
+      };
+      const kullan = (e: PointerEvent, sure: number) => {
+        const k = foto.getBoundingClientRect();
+        el = true;
+        gezinti?.kill();
+        git((e.clientX - k.left) / k.width, (e.clientY - k.top) / k.height, sure);
+      };
+      foto.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && panel.hasAttribute("data-acik")) kullan(e, 0.35); });
+      foto.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && panel.hasAttribute("data-acik")) kullan(e, 0.45); });
+      // Dokunmatikte mercek parmakla taşınır; sayfa kaydırması yalnız merceğin üstünde durur
+      m.addEventListener("pointerdown", (e) => { m.setPointerCapture(e.pointerId); });
+      m.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse" && m.hasPointerCapture(e.pointerId)) { e.stopPropagation(); kullan(e, 0.12); } });
+      new ResizeObserver(ciz).observe(foto);
+      return {
+        async goster() {
+          await yukle();
+          if (!panel.hasAttribute("data-acik")) return;
+          ciz();
+          gsap.to(m, { "--acik": 1, duration: azalt ? 0 : 0.7, ease: "back.out(1.5)", overwrite: true });
+          if (azalt || el) return;
+          // Bir kez kendiliğinden gezer, sonra ziyaretçiyi bekler
+          gezinti?.kill();
+          gezinti = gsap.timeline({ defaults: { duration: 1.5, ease: "sine.inOut", onUpdate: ciz } })
+            .to(yer, { x: 0.68, y: 0.3 }).to(yer, { x: 0.36, y: 0.55 }).to(yer, { x: 0.58, y: 0.46 });
+        },
+        gizle() { gezinti?.kill(); gsap.to(m, { "--acik": 0, duration: azalt ? 0 : 0.25, overwrite: true }); },
+      };
+    });
+
+    // ---- Paneller ----
+    let aktif = 0, gorundu = false;
+    function yaziyiGetir(panel: HTMLElement) {
+      if (azalt) return;
+      const ad = panel.querySelector<HTMLElement>("[data-ad]")!;
+      const satirlar = panel.querySelectorAll("[data-satir]");
+      gsap.killTweensOf(satirlar);
+      // Arapçada harfler bitişik yazılır: harf harf değil sözcük sözcük böl
+      const arapca = document.documentElement.lang === "ar";
+      const b = SplitText.create(ad, { type: arapca ? "words" : "words,chars", mask: "words" });
+      gsap.from(arapca ? b.words : b.chars, { yPercent: 110, duration: 0.6, ease: "power4.out", stagger: 0.022, delay: 0.12, onComplete: () => b.revert(), onInterrupt: () => b.revert() });
+      gsap.fromTo(satirlar, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.06, delay: 0.2, clearProps: "transform,opacity" });
+    }
+    function ac(i: number) {
+      if (i === aktif) return;
+      const panel = paneller[i];
+      const ust = panel.getBoundingClientRect().top;
+      mercekler[aktif].gizle();
+      aktif = i;
+      liste.dataset.aktif = String(i);
+      paneller.forEach((p, n) => {
+        p.toggleAttribute("data-acik", n === i);
+        p.querySelector("[data-ac]")!.setAttribute("aria-expanded", String(n === i));
+        p.querySelector<HTMLElement>(".bilgi")!.inert = n !== i;
+      });
+      yaziyiGetir(panel);
+      void mercekler[i].goster();
+      // Dikey düzende üstteki panel kapanırken dokunulan panel ekranda yerinde kalsın
+      const bitis = performance.now() + 750;
+      const sabitle = () => {
+        if (!genis.matches) { const fark = panel.getBoundingClientRect().top - ust; if (Math.abs(fark) > 0.5) window.scrollBy({ top: fark, behavior: "instant" }); }
+        if (performance.now() > bitis) { gsap.ticker.remove(sabitle); ScrollTrigger.refresh(); }
+      };
+      gsap.ticker.add(sabitle);
+    }
+    paneller.forEach((panel, i) => {
+      let niyet: number | undefined;
+      panel.addEventListener("click", () => ac(i));
+      panel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && genis.matches) niyet = window.setTimeout(() => ac(i), 130); });
+      panel.addEventListener("pointerleave", () => clearTimeout(niyet));
+    });
+
+    // ---- Giriş ----
+    if (!azalt) gsap.from(paneller, { clipPath: "inset(100% 0% 0% 0%)", y: 40, duration: 1, ease: "expo.out", stagger: 0.09, clearProps: "clipPath,transform", scrollTrigger: { trigger: liste, start: "top 82%", once: true } });
+    const goz = new IntersectionObserver(([g]) => {
+      if (!g.isIntersecting || gorundu) return;
+      gorundu = true;
+      goz.disconnect();
+      window.setTimeout(() => void mercekler[aktif].goster(), azalt ? 0 : 700);
+    }, { rootMargin: "0px 0px -25% 0px" });
+    goz.observe(liste);
+  });
+</script>
+
+<style>
+  .paneller { --gecis: .65s cubic-bezier(.22, 1, .36, 1); display: flex; flex-direction: column; gap: 10px; }
+  .panel { min-width: 0; overflow: hidden; background: var(--color-paper-2); }
+  .foto { position: relative; height: 84px; overflow: hidden; transition: height var(--gecis); }
+  .panel[data-acik] .foto { height: min(94vw, 400px); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; -webkit-user-select: none; user-select: none; }
+  .kapak { position: absolute; inset: 0; margin: 0; }
+  .kapak button { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; width: 100%; height: 100%; padding: 16px 18px; color: #fff; font: 600 1.0625rem/1.2 var(--font-display); text-align: start; background: linear-gradient(to top, rgb(12 20 20 / .74), rgb(12 20 20 / .12) 78%); transition: opacity .3s; }
+  .kapak button :global(svg) { flex: none; }
+  .kapak button:focus-visible { outline-offset: -4px; outline-color: #fff; }
+  .panel[data-acik] .kapak { pointer-events: none; }
+  .panel[data-acik] .kapak button { opacity: 0; }
+
+  .mercek { --acik: 0; position: absolute; top: 0; left: 0; z-index: 2; width: 150px; height: 150px; border-radius: 50%; background-color: var(--color-paper-2); background-repeat: no-repeat; border: 3px solid #fff; box-shadow: 0 14px 34px -10px rgb(10 18 18 / .55); transform: scale(0); touch-action: none; }
+
+  .bilgi { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--gecis); }
+  .panel[data-acik] .bilgi { grid-template-rows: 1fr; }
+  .ic { min-height: 0; overflow: hidden; padding-inline: 20px; }
+  .ad { padding-top: 22px; font: 600 1.5rem/1.15 var(--font-display); letter-spacing: -.02em; }
+  .ic > :last-child { margin-bottom: 24px; }
+  .ozellik { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; padding-block: 11px; border-top: 1px solid var(--color-line); font-size: 15px; line-height: 1.45; }
+  .ozellik dt { display: flex; align-items: flex-start; gap: 8px; color: var(--color-muted); }
+  .ozellik dt :global(svg) { flex: none; margin-top: 2px; }
+
+  @media (width >= 1024px) {
+    .paneller { --bilgi: 320px; display: grid; height: 580px; gap: 12px; grid-template-columns: 1fr 1fr 1fr 1fr; transition: grid-template-columns var(--gecis); }
+    .paneller[data-aktif="0"] { grid-template-columns: 5fr 1fr 1fr 1fr; }
+    .paneller[data-aktif="1"] { grid-template-columns: 1fr 5fr 1fr 1fr; }
+    .paneller[data-aktif="2"] { grid-template-columns: 1fr 1fr 5fr 1fr; }
+    .paneller[data-aktif="3"] { grid-template-columns: 1fr 1fr 1fr 5fr; }
+    .panel { display: grid; grid-template-columns: 1fr 0px; transition: grid-template-columns var(--gecis); }
+    .panel[data-acik] { grid-template-columns: 1fr var(--bilgi); }
+    .foto, .panel[data-acik] .foto { height: 100%; }
+    .foto { min-width: 0; }
+    .panel[data-acik] .foto { cursor: none; }
+    .mercek { width: 200px; height: 200px; pointer-events: none; }
+    .bilgi, .panel[data-acik] .bilgi { min-width: 0; grid-template-rows: 1fr; overflow: hidden; }
+    .ic { display: flex; flex-direction: column; width: var(--bilgi); padding: 8px 26px 0; }
+    .ic > :last-child { align-self: flex-start; margin-top: auto; margin-bottom: 26px; }
+    .kapak button { padding: 18px; }
+    .ozellik { grid-template-columns: 6.75rem 1fr; }
+  }
+  @media (width >= 1280px) { .paneller { --bilgi: 350px; } }
+  @media (prefers-reduced-motion: reduce) { .paneller { --gecis: 0s; } }
+</style>

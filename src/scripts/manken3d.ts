@@ -1,18 +1,13 @@
 // Paketli videonun sağ yarısı veri olarak kalır; yalnız sol yarının rengi lineerleştirilir.
 import {
   WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial, Mesh,
-  VideoTexture, CanvasTexture, Color, Vector2, SRGBColorSpace, AdditiveBlending,
+  VideoTexture, Color, Vector2, SRGBColorSpace, AdditiveBlending,
   type Texture,
 } from "three";
 import { gsap } from "./hareket";
 import { yol } from "../lib/yol";
 
-export type Gorunum = "on" | "yan" | "arka";
-export type MankenUrunu = { slug: string; taban: string; duraklar: Record<Gorunum, number>; sure: number };
-export type MankenOlayi = { slug: string; gorunum: Gorunum; oynuyor: boolean };
-// Pozlarda bekleme süreleri (ms): ön → yan → arka → ön.
-const BEKLEME: Record<Gorunum, number> = { on: 3000, yan: 2500, arka: 2500 };
-const GORUNUMLER: Gorunum[] = ["on", "yan", "arka"];
+export type MankenUrunu = { slug: string; taban: string; sure: number };
 const vertexShader = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -22,10 +17,9 @@ const vertexShader = /* glsl */ `
 `;
 const fragmentShader = /* glsl */ `
   uniform sampler2D uVideo;
-  uniform sampler2D uEski;
   uniform vec2 uPiksel;
   uniform vec3 uRenk;
-  uniform float uBoya, uTabanLum, uKoyu, uGecis;
+  uniform float uBoya, uTabanLum, uKoyu;
   varying vec2 vUv;
   vec2 maske(sampler2D tx, vec2 p) {
     // Paket sınırında renk yarısından örnek almak dikey bir kart kenarı üretir.
@@ -73,7 +67,6 @@ const fragmentShader = /* glsl */ `
   }
   void main() {
     vec4 sonuc = manken(uVideo, vUv);
-    if (uGecis < 1.0) sonuc = mix(manken(uEski, vUv), sonuc, uGecis);
     if (sonuc.a < 0.02) discard;
     // Çıkış dönüşümünden sonra premultiply: sayfanın iki zemininde de temiz kenar.
     gl_FragColor = vec4(sonuc.rgb / max(sonuc.a, 0.00001), sonuc.a);
@@ -86,6 +79,8 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   azalt: boolean;
   hazir?: () => void;
   hata?: () => void;
+  /** Kullanıcı dönüşü durdurdu / sürdürdü */
+  durum?: (duraklatildi: boolean) => void;
   signal?: AbortSignal;
   urun: MankenUrunu;
 }) {
@@ -112,14 +107,11 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   canvas.parentElement!.append(video);
   let doku = new VideoTexture(video);
   doku.colorSpace = SRGBColorSpace;
-  const eskiKare = document.createElement("canvas");
-  const eskiDoku = new CanvasTexture(eskiKare);
   const u = {
-    uVideo: { value: doku as Texture }, uEski: { value: eskiDoku as Texture },
+    uVideo: { value: doku as Texture },
     uPiksel: { value: new Vector2(1 / 512, 1 / 1024) },
     uRenk: { value: new Color("#f4f4f1") }, uBoya: { value: 0 },
     uTabanLum: { value: 0.8 }, uKoyu: { value: document.documentElement.dataset.tema === "koyu" ? 1 : 0 },
-    uGecis: { value: 1 },
   };
   const mat = new ShaderMaterial({ uniforms: u, vertexShader, fragmentShader, transparent: true, premultipliedAlpha: true, depthWrite: false });
   const manken = new Mesh(geo, mat);
@@ -164,17 +156,23 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   isik(false, 1.3, 0.16, zemin);
   isik(false, 2.1, 0.4, zemin, true);
 
-  let urun = opts.urun, hedef: Gorunum = "on";
-  let kapali = false, gorunur = false, hazir = false, donuyor = false, saracak = false;
-  let oran = 0.6, fps = 24, yukleme = 0, videoKaresi: number | undefined;
-  let zamanlayici: number | undefined;
-  let kalan = BEKLEME.on, bitis = 0;
+  let urun = opts.urun;
+  let kapali = false, gorunur = false, hazir = false, yukleme = 0;
+  let oran = 0.6, fps = 60, sure = opts.urun.sure;
   let yuklemeIptal: AbortController | undefined;
   const dinle = new AbortController();
-  const dinleyenler = new Set<(olay: MankenOlayi) => void>();
-  const bildir = () => dinleyenler.forEach((cb) => cb({ slug: urun.slug, gorunum: hedef, oynuyor: donuyor }));
   const etkin = () => gorunur && !document.hidden && !kapali && hazir;
-  const animasyonlar = [u.uBoya, u.uRenk.value, u.uKoyu, u.uGecis];
+
+  // Dönüş: video kendi hızında akar ("akis"). Sürüklerken ("tut") kareyi parmak seçer,
+  // bırakınca ("savrul") hız yumuşakça normal dönüşe ya da durmaya iner.
+  let mod: "akis" | "tut" | "savrul" | "dur" = opts.azalt ? "dur" : "akis";
+  let duraklat = opts.azalt; // kullanıcı dokunarak durdurdu mu
+  let oynatilamiyor = false; // düşük güç modunda otomatik oynatma kapalı: kareleri kendimiz ilerletiriz
+  let konum = 0, hedef = 0, hiz = 0, sonT = 0;
+  const akisHizi = { v: 1 };
+  const sar = (s: number) => ((s % sure) + sure) % sure;
+  const animasyonlar: object[] = [u.uBoya, u.uRenk.value, u.uKoyu, akisHizi, camera, camera.position];
+
   function renk(hex: string | null) {
     gsap.to(u.uBoya, { value: hex ? 1 : 0, duration: 0.45, overwrite: true });
     if (hex) {
@@ -185,117 +183,119 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   function tema(koyu: boolean) {
     gsap.to(u.uKoyu, { value: koyu ? 1 : 0, duration: 0.6, overwrite: true });
   }
-  function kareyiIptalEt() {
-    if (videoKaresi !== undefined) video.cancelVideoFrameCallback(videoKaresi);
-    videoKaresi = undefined;
-  }
-  function beklemeyiDurdur() {
-    if (zamanlayici === undefined) return;
-    clearTimeout(zamanlayici);
-    zamanlayici = undefined;
-    kalan = Math.max(0, bitis - performance.now());
-  }
-  let elle = false;
-  function beklemeyiBaslat() {
-    if (elle || opts.azalt || !etkin() || donuyor || zamanlayici !== undefined) return;
-    bitis = performance.now() + kalan;
-    zamanlayici = window.setTimeout(() => {
-      zamanlayici = undefined;
-      if (etkin()) ileri();
-    }, kalan);
-  }
-  function duragaVar() {
-    video.pause();
-    kareyiIptalEt();
-    donuyor = false;
-    saracak = false;
-    video.currentTime = urun.duraklar[hedef];
-    kalan = BEKLEME[hedef];
-    beklemeyiBaslat();
-    bildir();
-  }
-  function denetle(t: number) {
-    if (donuyor && saracak && t >= Math.min(urun.sure, video.duration) - 0.5 / fps) { basaSar(); return; }
-    if (donuyor && !saracak && t >= urun.duraklar[hedef] - 0.5 / fps) duragaVar();
-  }
-  function kareyiBekle() {
-    if (typeof video.requestVideoFrameCallback !== "function" || videoKaresi !== undefined || !etkin() || !donuyor) return;
-    videoKaresi = video.requestVideoFrameCallback((_t, meta) => {
-      videoKaresi = undefined;
-      denetle(meta.mediaTime);
-      kareyiBekle();
-    });
-  }
-  function oynat() {
-    if (!etkin() || !donuyor) return;
-    kareyiBekle();
-    void video.play().catch((e: unknown) => {
-      if (e instanceof DOMException && e.name === "AbortError") return;
-      // Otomatik oynatmayı reddeden tarayıcıda erişilebilir durağa doğrudan geç.
-      if (!kapali && donuyor && etkin()) duragaVar();
-    });
-  }
-  function git(g: Gorunum) {
-    if (kapali || !hazir || !GORUNUMLER.includes(g)) return;
-    beklemeyiDurdur();
-    kalan = BEKLEME[g];
-    hedef = g;
-    gsap.killTweensOf(u.uGecis);
-    u.uGecis.value = 1;
-    if (opts.azalt) {
-      video.pause();
-      kareyiIptalEt();
-      donuyor = false;
-      video.currentTime = urun.duraklar[g];
-      bildir();
-      return;
-    }
-    if (Math.abs(video.currentTime - urun.duraklar[g]) < 0.5 / fps) { duragaVar(); return; }
-    saracak = urun.duraklar[g] < video.currentTime;
-    donuyor = true;
-    bildir();
-    oynat();
-  }
-  function sec(g: Gorunum) {
-    elle = true;
-    hedef = g;
-    beklemeyiDurdur();
-    duragaVar();
-  }
   function yakinlastir(yakin: boolean) {
-    camera.zoom = yakin ? 1.95 : TEMEL_ZOOM;
-    camera.position.y = yakin ? 0.48 : 0;
-    camera.updateProjectionMatrix();
+    const s = { duration: opts.azalt ? 0 : 0.7, ease: "power3.inOut", overwrite: true };
+    gsap.to(camera, { zoom: yakin ? 1.95 : TEMEL_ZOOM, ...s, onUpdate: () => camera.updateProjectionMatrix() });
+    gsap.to(camera.position, { y: yakin ? 0.48 : 0, ...s });
   }
-  const ileri = () => git(GORUNUMLER[(GORUNUMLER.indexOf(hedef) + 1) % 3]);
-  function basaSar() {
-    if (!donuyor) return;
-    saracak = false;
-    video.currentTime = 0;
-    if (hedef === "on") duragaVar(); else oynat();
+  function kareyeGit(s: number) {
+    const t = Math.min(sar(s), sure - 0.5 / fps);
+    if (!video.seeking && Math.abs(video.currentTime - t) > 0.4 / fps) video.currentTime = t;
   }
-  video.addEventListener("ended", basaSar, { signal: dinle.signal });
-  video.addEventListener("seeked", () => {
-    doku.needsUpdate = true;
-  }, { signal: dinle.signal });
+  function akisHiziniAyarla(v: number, bitince?: () => void) {
+    gsap.to(akisHizi, {
+      v, duration: 0.6, ease: "power2.out", overwrite: true,
+      onUpdate: () => { video.playbackRate = Math.max(0.1, akisHizi.v); }, onComplete: bitince,
+    });
+  }
+  function akit(bastan = 0.2) {
+    mod = "akis";
+    akisHizi.v = bastan;
+    video.playbackRate = Math.max(0.1, bastan);
+    if (!etkin()) return;
+    video.play().then(() => { if (mod === "akis") akisHiziniAyarla(1); }, (e: unknown) => {
+      if (kapali || (e instanceof DOMException && e.name === "AbortError")) return;
+      oynatilamiyor = true;
+      konum = video.currentTime;
+      hiz = 0;
+      mod = "savrul";
+    });
+  }
+  function durdurDevam() {
+    duraklat = !duraklat;
+    opts.durum?.(duraklat);
+    if (duraklat) {
+      if (mod === "akis") akisHiziniAyarla(0, () => { if (duraklat && mod === "akis") { mod = "dur"; video.pause(); } });
+    } else if (mod === "akis") akisHiziniAyarla(1);
+    else if (oynatilamiyor) { konum = video.currentTime; hiz = 0; mod = "savrul"; }
+    else akit();
+  }
+  function tut() {
+    gsap.killTweensOf(akisHizi);
+    video.pause();
+    konum = hedef = video.currentTime;
+    hiz = 0;
+    mod = "tut";
+  }
+  function birak(v: number) {
+    hiz = Math.max(-5, Math.min(5, v));
+    mod = "savrul";
+  }
+  function hareketEttir(dt: number) {
+    if (mod === "tut") {
+      konum += (hedef - konum) * (1 - Math.exp(-dt * 16));
+      kareyeGit(konum);
+    } else if (mod === "savrul") {
+      const son = duraklat ? 0 : 1;
+      hiz += (son - hiz) * (1 - Math.exp(-dt * 3.2));
+      konum += hiz * dt;
+      kareyeGit(konum);
+      if (Math.abs(hiz - son) > 0.04) return;
+      if (duraklat) mod = "dur";
+      else if (!oynatilamiyor) akit(1);
+    }
+  }
+
+  video.loop = true;
+  video.addEventListener("seeked", () => { doku.needsUpdate = true; }, { signal: dinle.signal });
   video.addEventListener("error", () => { if (hazir) opts.hata?.(); }, { signal: dinle.signal });
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); opts.hata?.(); yokEt(); }, { signal: dinle.signal });
-  let bas: { x: number; y: number } | undefined;
-  canvas.addEventListener("pointerdown", (e) => { if (e.isPrimary && e.button === 0) bas = { x: e.clientX, y: e.clientY }; }, { signal: dinle.signal });
-  canvas.addEventListener("pointerup", (e) => {
-    if (bas) {
-      const dx = e.clientX - bas.x, dy = e.clientY - bas.y;
-      if (Math.hypot(dx, dy) < 12 || (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy))) {
-        sec(GORUNUMLER[(GORUNUMLER.indexOf(hedef) + (dx > 32 ? 2 : 1)) % 3]);
-      }
+
+  // Sola çekince manken sola döner; sahnenin bir tam genişliği yaklaşık bir turdur.
+  let bas: { x: number; y: number; id: number; h: number; t: number; v: number; surukle: boolean } | undefined;
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0 || !hazir) return;
+    bas = { x: e.clientX, y: e.clientY, id: e.pointerId, h: 0, t: e.timeStamp, v: 0, surukle: false };
+  }, { signal: dinle.signal });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!bas || e.pointerId !== bas.id) return;
+    const dx = e.clientX - bas.x;
+    if (!bas.surukle) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - bas.y)) return;
+      bas.surukle = true;
+      bas.x = e.clientX;
+      bas.t = e.timeStamp;
+      canvas.setPointerCapture(e.pointerId);
+      canvas.dataset.tutuldu = "";
+      tut();
+      bas.h = hedef;
+      return;
     }
+    const yeni = bas.h - (dx / Math.max(240, Math.min(canvas.clientWidth, 560))) * sure;
+    const dt = Math.max(1, e.timeStamp - bas.t) / 1000;
+    bas.v = bas.v * 0.6 + ((yeni - hedef) / dt) * 0.4;
+    bas.t = e.timeStamp;
+    hedef = yeni;
+  }, { signal: dinle.signal });
+  const bitir = (e: PointerEvent, iptal = false) => {
+    if (!bas || e.pointerId !== bas.id) return;
+    const b = bas;
     bas = undefined;
-  }, { signal: dinle.signal });
-  canvas.addEventListener("pointercancel", () => { bas = undefined; }, { signal: dinle.signal });
-  canvas.addEventListener("pointerleave", () => { bas = undefined; }, { signal: dinle.signal });
+    delete canvas.dataset.tutuldu;
+    if (b.surukle) birak(e.timeStamp - b.t > 90 ? 0 : b.v);
+    else if (!iptal && Math.hypot(e.clientX - b.x, e.clientY - b.y) < 8) durdurDevam();
+  };
+  canvas.addEventListener("pointerup", (e) => bitir(e), { signal: dinle.signal });
+  canvas.addEventListener("pointercancel", (e) => bitir(e, true), { signal: dinle.signal });
   canvas.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sec(GORUNUMLER[(GORUNUMLER.indexOf(hedef) + 1) % 3]); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); durdurDevam(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      if (mod === "akis" || mod === "dur") tut();
+      birak(e.key === "ArrowLeft" ? 3 : -3);
+    }
   }, { signal: dinle.signal });
+
   const boyutla = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h || kapali) return;
@@ -311,16 +311,17 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   };
   function ciz(t: number) {
     if (!etkin()) return;
-    if (typeof video.requestVideoFrameCallback !== "function") denetle(video.currentTime);
-    const nefes = !donuyor && !opts.azalt ? 1 + (1 - Math.cos(t * Math.PI / 2)) * 0.0015 : 1;
+    hareketEttir(Math.min(0.05, Math.max(0, t - sonT)));
+    sonT = t;
+    const nefes = mod === "dur" && !opts.azalt ? 1 + (1 - Math.cos(t * Math.PI / 2)) * 0.0015 : 1;
     manken.scale.y = 3.2 * nefes;
     manken.position.y = (nefes - 1) * -zemin;
     renderer.render(scene, camera);
   }
   function gorunurluguUygula() {
     gsap.ticker.remove(ciz);
-    if (etkin()) { gsap.ticker.add(ciz); oynat(); beklemeyiBaslat(); }
-    else { beklemeyiDurdur(); video.pause(); kareyiIptalEt(); }
+    if (etkin()) { sonT = gsap.ticker.time; gsap.ticker.add(ciz); if (mod === "akis") akit(0.6); }
+    else video.pause();
   }
   const boyutGozlemci = new ResizeObserver(boyutla);
   const gorunumGozlemci = new IntersectionObserver(([e]) => { gorunur = e.isIntersecting; gorunurluguUygula(); });
@@ -344,22 +345,17 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   }
   async function urunDegistir(yeni: MankenUrunu) {
     if (kapali) return;
-    beklemeyiDurdur();
-    kalan = BEKLEME.on;
     const sira = ++yukleme;
     yuklemeIptal?.abort();
     const iptal = new AbortController();
     yuklemeIptal = iptal;
     video.pause();
-    kareyiIptalEt();
-    hazir = donuyor = saracak = false;
-    hedef = "on";
+    hazir = false;
+    konum = hedef = hiz = 0;
+    mod = duraklat ? "dur" : "akis";
     urun = yeni;
     renk(null);
-    gsap.killTweensOf(u.uGecis);
-    u.uGecis.value = 1;
     gorunurluguUygula();
-    bildir();
     try {
       const kok = yol(`/kabin/${yeni.slug}/`);
       const res = await fetch(`${kok}manken.json`, { signal: iptal.signal });
@@ -369,6 +365,7 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
       if (kapali || sira !== yukleme) return;
       oran = bilgi.w / bilgi.h;
       fps = bilgi.fps;
+      sure = bilgi.sure;
       u.uPiksel.value.set(1 / bilgi.w, 1 / bilgi.h);
       const yuklendi = bekle("loadeddata", iptal.signal);
       video.src = `${kok}manken.mp4`;
@@ -380,15 +377,6 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
       doku = new VideoTexture(video);
       doku.colorSpace = SRGBColorSpace;
       u.uVideo.value = doku;
-      eskiDoku.dispose();
-      eskiKare.width = video.videoWidth;
-      eskiKare.height = video.videoHeight;
-      if (yeni.duraklar.on > 0) {
-        const atlandi = bekle("seeked", iptal.signal);
-        video.currentTime = yeni.duraklar.on;
-        await atlandi;
-      }
-      if (kapali || sira !== yukleme) return;
       doku.needsUpdate = true;
       boyutla();
       await renderer.compileAsync(scene, camera);
@@ -397,7 +385,6 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
       hazir = true;
       gorunurluguUygula();
       opts.hazir?.();
-      bildir();
     } catch (e) {
       if (kapali || sira !== yukleme) return;
       opts.hata?.();
@@ -407,10 +394,8 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   function yokEt() {
     if (kapali) return;
     kapali = true;
-    beklemeyiDurdur();
     yuklemeIptal?.abort();
     video.pause();
-    kareyiIptalEt();
     video.removeAttribute("src");
     video.load();
     video.remove();
@@ -421,10 +406,7 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
     boyutGozlemci.disconnect();
     gorunumGozlemci.disconnect();
     temaGozlemci.disconnect();
-    dinleyenler.clear();
     doku.dispose();
-    eskiDoku.dispose();
-    eskiKare.width = eskiKare.height = 0;
     isiklar.forEach((m) => m.dispose());
     mat.dispose();
     geo.dispose();
@@ -433,12 +415,5 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   opts.signal?.addEventListener("abort", yokEt, { once: true });
   if (opts.signal?.aborted) yokEt();
   try { await urunDegistir(urun); } catch (e) { yokEt(); throw e; }
-  return {
-    sec, yakinlastir, git, ileri, renk, urunDegistir, tema, yokEt,
-    olay(cb: (olay: MankenOlayi) => void) {
-      dinleyenler.add(cb);
-      cb({ slug: urun.slug, gorunum: hedef, oynuyor: donuyor });
-      return () => { dinleyenler.delete(cb); };
-    },
-  };
+  return { yakinlastir, renk, urunDegistir, tema, yokEt };
 }

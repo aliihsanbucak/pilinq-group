@@ -1,11 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import Kumaslar from "../../components/Kumaslar.astro";
 import Manken from "../../components/Manken.astro";
 import UrunKart from "../../components/UrunKart.astro";
 import { yol } from "../../lib/yol";
 import { FUAR, FUAR_METIN } from "../../data/fuar";
-import { LANGS, FABRICS, CONTACT, t, path, type Lang } from "../../i18n";
+import { LANGS, CONTACT, t, path, type Lang } from "../../i18n";
 import { products, img, countBy, typeName } from "../../lib/products";
 import { vitrin, kapaklar } from "../../lib/vitrin";
 
@@ -189,19 +190,7 @@ const ld = {
   <section id="kumaslar" class="container-x scroll-mt-20 pt-16 md:pt-28">
     <h2 class="baslik-2 max-w-[18ch]">{d.fabrics.title}</h2>
     <p class="mt-3 max-w-[46ch] text-muted">{d.fabrics.sub}</p>
-    <ul class="kumaslar serit mt-8 md:mt-10" data-lenis-prevent-horizontal>
-      {FABRICS.map((k) => {
-        const it = d.fabrics.items[k];
-        return (
-          <li>
-            <img src={yol(`/kumas/${k}.webp`)} alt={it.name} width="800" height="1000" loading="lazy" class="aspect-[4/5] w-full object-cover bg-paper-2" />
-            <h3 class="mt-4 font-display text-lg font-semibold">{it.name}</h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{it.text}</p>
-            <p class="mt-2 text-sm text-muted">{it.use}</p>
-          </li>
-        );
-      })}
-    </ul>
+    <div class="mt-8 md:mt-10"><Kumaslar lang={lang} /></div>
   </section>
 
   <!-- Showroom, tanıtım ve çalışma şekli -->
@@ -369,15 +358,12 @@ const ld = {
     .category-strip a { padding-inline: 16px; border: 1px solid var(--color-line); border-radius: 999px; font-size: 15px; }
   }
 
-  /* ---- Vitrin ve kumaşlar: telefonda yana kayar, geniş ekranda ızgara ---- */
+  /* ---- Vitrin: telefonda yana kayar, geniş ekranda ızgara ---- */
   .vitrin > :global(*) { width: min(62vw, 260px); }
-  .kumaslar > li { width: min(70vw, 300px); }
   @media (width >= 768px) {
-    .vitrin, .kumaslar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 18px; margin-inline: 0; padding-inline: 0; overflow: visible; }
-    .kumaslar { gap: 24px; }
-    .vitrin > :global(*), .kumaslar > li { width: auto; }
+    .vitrin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 18px; margin-inline: 0; padding-inline: 0; overflow: visible; }
+    .vitrin > :global(*) { width: auto; }
   }
-  @media (768px <= width < 1024px) { .kumaslar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .gruplar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 17rem; gap: 20px 12px; }
   .gruplar > :first-child { grid-row: span 1; }

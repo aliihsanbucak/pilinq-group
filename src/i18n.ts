@@ -28,7 +28,7 @@ type Dict = {
   nav: { collection: string; fabrics: string; production: string; contact: string; list: string; menu: string; close: string; lang: string };
   hero: { title: string; sub: string; cta: string; wa: string; hint: string; goProduct: string };
   kabin: { title: string; sub: string };
-  fabrics: { title: string; sub: string; items: Record<(typeof FABRICS)[number], { name: string; text: string; use: string }> };
+  fabrics: { title: string; sub: string; labels: [string, string, string, string]; sample: string; note: string; sampleText: (kumas: string) => string; items: Record<(typeof FABRICS)[number], { name: string; text: string; use: string; rows: [string, string, string] }> };
   collection: { title: string; sub: string; all: string; count: (n: number) => string };
   production: { title: string; text: string; steps: { t: string; d: string }[] };
   howto: { title: string; steps: { t: string; d: string }[]; cta: string };
@@ -43,7 +43,7 @@ type Dict = {
   ui: {
     featured: string; featuredSub: string; askWa: string; askText: (kod: string) => string;
     inList: (n: number) => string; askQuote: string; colorAll: string; loadHint: string;
-    views: [string, string, string]; zoomIn: string; zoomOut: string; calendar: string;
+    zoomIn: string; zoomOut: string; calendar: string;
     listTotal: (model: number, adet: string) => string; steps: string;
     notFound: string; notFoundText: string; home: string;
   };
@@ -70,18 +70,19 @@ const tr: Dict = {
     sub: "Tişört, eşofman, takım, çocuk giyim ve deniz şortu. Büyük adetlerde tutarlı kalite.",
     cta: "Kataloğu incele",
     wa: "WhatsApp'tan yaz",
-    hint: "Renk seçin, mankene dokunun",
+    hint: "Çevirmek için sürükleyin, durdurmak için dokunun",
     goProduct: "Ürüne git",
   },
-  kabin: { title: "Kabinde gör", sub: "Rengi seçin. Ön, yan ve arka görünümler arasında geçiş yaparak kalıbı inceleyin." },
+  kabin: { title: "Kabinde gör", sub: "Rengi seçin, mankeni sürükleyerek çevirin. Kalıbı her açıdan görün." },
   fabrics: {
     title: "Her ürün kumaşla başlar",
-    sub: "Koleksiyonlarımızda kullandığımız başlıca kumaş türleri.",
+    sub: "Büyüteci gezdirin, dokuyu ve özelliklerini yakından görün.",
+    labels: ["Yüzey", "Dokunuş", "Öne çıkan", "Kullanım"], sample: "Numune iste", note: "Görseller kumaş türünü temsil eder.", sampleText: (k) => `Merhaba, ${k} kumaş için numune ve bilgi almak istiyorum.`,
     items: {
-      waffle_pique_cotton: { name: "Waffle", text: "Petek dokulu, nefes alan yüzey. Ürüne dokunuşta fark edilen bir karakter verir.", use: "Tişört ve takım" },
-      cotton_jersey: { name: "Kompak penye", text: "Kompakt iplikle örülen pürüzsüz, sıkı yüzeyli penye.", use: "Tişört, şort, takım" },
-      jogging_melange: { name: "Melanj", text: "Farklı tonda ipliklerin karışımından gelen doğal, canlı görünüm.", use: "Eşofman ve jogger" },
-      bi_stretch: { name: "Esnek polyester", text: "Hafif, çabuk kuruyan ve esneyen kumaş.", use: "Deniz şortu" },
+      waffle_pique_cotton: { name: "Waffle", text: "Petek dokulu, nefes alan yüzey. Ürüne dokunuşta fark edilen bir karakter verir.", use: "Tişört ve takım", rows: ["Kabartmalı petek örgü", "Dokulu, belirgin", "Petek gözleri havanın dolaşmasına yer açar"] },
+      cotton_jersey: { name: "Kompak penye", text: "Kompakt iplikle örülen pürüzsüz, sıkı yüzeyli penye.", use: "Tişört, şort, takım", rows: ["Düz ve sık örgü", "Pürüzsüz", "Kompakt iplik daha az tüylenir"] },
+      jogging_melange: { name: "Melanj", text: "Farklı tonda ipliklerin karışımından gelen doğal, canlı görünüm.", use: "Eşofman ve jogger", rows: ["Kırçıllı, çok tonlu", "Yumuşak, doğal", "Ton farkı baskıdan değil iplikten gelir"] },
+      bi_stretch: { name: "Esnek polyester", text: "Hafif, çabuk kuruyan ve esneyen kumaş.", use: "Deniz şortu", rows: ["İnce ve düzgün", "Hafif, kaygan", "Çabuk kurur, harekete göre esner"] },
     },
   },
   collection: { title: "Koleksiyon", sub: "Ürün grubuna göre inceleyin.", all: "Tüm ürünler", count: (n) => `${n} model` },
@@ -147,7 +148,7 @@ const tr: Dict = {
     featured: "Koleksiyondan seçmeler", featuredSub: "Beğendiğiniz modeli artı düğmesiyle teklif listenize ekleyin.",
     askWa: "WhatsApp'tan sor", askText: (kod) => `Merhaba, ${kod} modeli için fiyat ve adet bilgisi almak istiyorum.`,
     inList: (n) => `Listede ${n} model`, askQuote: "Teklif iste", colorAll: "Tüm renkler", loadHint: "Kod, ürün veya renk ara",
-    views: ["Ön", "Yan", "Arka"], zoomIn: "Yakınlaştır", zoomOut: "Uzaklaştır", calendar: "Takvime ekle",
+    zoomIn: "Yakınlaştır", zoomOut: "Uzaklaştır", calendar: "Takvime ekle",
     listTotal: (model, adet) => `${model} model, toplam ${adet} adet`, steps: "Nasıl çalışıyoruz",
     notFound: "Bu sayfa bulunamadı", notFoundText: "Bağlantı değişmiş ya da ürün katalogdan kalkmış olabilir.", home: "Ana sayfa",
   },
@@ -174,18 +175,19 @@ const en: Dict = {
     sub: "T-shirts, sweatpants, sets, kidswear and swim shorts. Consistent quality at volume.",
     cta: "Browse catalogue",
     wa: "Message on WhatsApp",
-    hint: "Choose a colour, tap the model",
+    hint: "Drag to turn, tap to pause",
     goProduct: "View product",
   },
-  kabin: { title: "See the fit", sub: "Choose a colour and inspect the fit from the front, side and back." },
+  kabin: { title: "See the fit", sub: "Choose a colour, then turn the model to see the fit from every angle." },
   fabrics: {
     title: "Every garment starts with fabric",
-    sub: "The main fabrics we work with across our collections.",
+    sub: "Move the magnifier to see the texture and details up close.",
+    labels: ["Surface", "Hand feel", "Highlight", "Used in"], sample: "Request a sample", note: "Images represent the fabric type.", sampleText: (k) => `Hello, I would like a sample and information about your ${k} fabric.`,
     items: {
-      waffle_pique_cotton: { name: "Waffle", text: "A breathable honeycomb surface with a texture you notice at first touch.", use: "T-shirts and sets" },
-      cotton_jersey: { name: "Compact jersey", text: "Smooth, tightly knitted jersey made from compact yarn.", use: "T-shirts, shorts, sets" },
-      jogging_melange: { name: "Melange", text: "A natural, lively look from yarns of different shades knitted together.", use: "Sweatpants and joggers" },
-      bi_stretch: { name: "Stretch polyester", text: "Light, quick-drying fabric with stretch.", use: "Swim shorts" },
+      waffle_pique_cotton: { name: "Waffle", text: "A breathable honeycomb surface with a texture you notice at first touch.", use: "T-shirts and sets", rows: ["Raised honeycomb knit", "Textured, pronounced", "The honeycomb cells leave room for air to circulate"] },
+      cotton_jersey: { name: "Compact jersey", text: "Smooth, tightly knitted jersey made from compact yarn.", use: "T-shirts, shorts, sets", rows: ["Flat, tight knit", "Smooth", "Compact yarn has less surface fuzz"] },
+      jogging_melange: { name: "Melange", text: "A natural, lively look from yarns of different shades knitted together.", use: "Sweatpants and joggers", rows: ["Heathered, multi-tone", "Soft, natural", "The tone comes from the yarn, not from printing"] },
+      bi_stretch: { name: "Stretch polyester", text: "Light, quick-drying fabric with stretch.", use: "Swim shorts", rows: ["Fine and even", "Light, sleek", "Dries quickly and stretches as you move"] },
     },
   },
   collection: { title: "Collection", sub: "Browse by product group.", all: "All products", count: (n) => `${n} styles` },
@@ -251,7 +253,7 @@ const en: Dict = {
     featured: "Picks from the collection", featuredSub: "Tap the plus button to add a style to your quote list.",
     askWa: "Ask on WhatsApp", askText: (kod) => `Hello, I would like price and quantity information for style ${kod}.`,
     inList: (n) => `${n} in your list`, askQuote: "Get a quote", colorAll: "All colours", loadHint: "Search code, product or colour",
-    views: ["Front", "Side", "Back"], zoomIn: "Zoom in", zoomOut: "Zoom out", calendar: "Add to calendar",
+    zoomIn: "Zoom in", zoomOut: "Zoom out", calendar: "Add to calendar",
     listTotal: (model, adet) => `${model} styles, ${adet} pcs in total`, steps: "How we work",
     notFound: "This page could not be found", notFoundText: "The link may have changed, or the product may have left the catalogue.", home: "Home page",
   },
@@ -278,18 +280,19 @@ const ar: Dict = {
     sub: "تيشيرتات وبناطيل رياضية وأطقم وملابس أطفال وشورتات سباحة. جودة ثابتة في الكميات الكبيرة.",
     cta: "تصفّح الكتالوج",
     wa: "راسلنا على واتساب",
-    hint: "اختر لوناً، والمس العارض",
+    hint: "اسحب للتدوير، والمس للإيقاف",
     goProduct: "عرض المنتج",
   },
-  kabin: { title: "غرفة القياس", sub: "اختر اللون وشاهد القصة من الأمام والجانب والخلف." },
+  kabin: { title: "غرفة القياس", sub: "اختر اللون ثم أدر العارض لترى القصة من كل زاوية." },
   fabrics: {
     title: "كل قطعة تبدأ بالقماش",
-    sub: "الأقمشة الأساسية التي نستخدمها في مجموعاتنا.",
+    sub: "حرّك العدسة لترى النسيج وتفاصيله عن قرب.",
+    labels: ["السطح", "الملمس", "الميزة", "الاستخدام"], sample: "اطلب عيّنة", note: "الصور تمثّل نوع القماش.", sampleText: (k) => `مرحباً، أرغب في الحصول على عيّنة ومعلومات عن قماش ${k}.`,
     items: {
-      waffle_pique_cotton: { name: "قماش وافل", text: "نسيج بنقشة خلية النحل يسمح بمرور الهواء، بقوام مميز من اللمسة الأولى.", use: "تيشيرتات وأطقم" },
-      cotton_jersey: { name: "جيرسي كومباكت", text: "قماش جيرسي ناعم ومحكم الحياكة من غزل الكومباكت.", use: "تيشيرتات وشورتات وأطقم" },
-      jogging_melange: { name: "ميلانج", text: "مظهر طبيعي حيوي من خيوط بدرجات لونية مختلفة.", use: "بناطيل رياضية وجوغر" },
-      bi_stretch: { name: "بوليستر مرن", text: "قماش خفيف وسريع الجفاف ومرن.", use: "شورتات سباحة" },
+      waffle_pique_cotton: { name: "قماش وافل", text: "نسيج بنقشة خلية النحل يسمح بمرور الهواء، بقوام مميز من اللمسة الأولى.", use: "تيشيرتات وأطقم", rows: ["نقشة خلية نحل بارزة", "بارز ومميز", "تترك الخلايا مجالاً لحركة الهواء"] },
+      cotton_jersey: { name: "جيرسي كومباكت", text: "قماش جيرسي ناعم ومحكم الحياكة من غزل الكومباكت.", use: "تيشيرتات وشورتات وأطقم", rows: ["حياكة مستوية ومحكمة", "أملس", "غزل الكومباكت أقل وبراً"] },
+      jogging_melange: { name: "ميلانج", text: "مظهر طبيعي حيوي من خيوط بدرجات لونية مختلفة.", use: "بناطيل رياضية وجوغر", rows: ["متعدد الدرجات", "ناعم وطبيعي", "تدرّج اللون من الخيط لا من الطباعة"] },
+      bi_stretch: { name: "بوليستر مرن", text: "قماش خفيف وسريع الجفاف ومرن.", use: "شورتات سباحة", rows: ["رفيع ومنتظم", "خفيف وانسيابي", "يجف بسرعة ويتمدد مع الحركة"] },
     },
   },
   collection: { title: "المجموعة", sub: "تصفّح حسب فئة المنتج.", all: "جميع المنتجات", count: (n) => `الموديلات: ${n}` },
@@ -355,7 +358,7 @@ const ar: Dict = {
     featured: "مختارات من المجموعة", featuredSub: "اضغط زر الإضافة لوضع الموديل في قائمة طلب السعر.",
     askWa: "اسأل عبر واتساب", askText: (kod) => `مرحباً، أرغب في معرفة السعر والكميات المتاحة للموديل ${kod}.`,
     inList: (n) => `في قائمتك: ${n}`, askQuote: "اطلب عرض سعر", colorAll: "كل الألوان", loadHint: "ابحث بالرمز أو المنتج أو اللون",
-    views: ["أمام", "جانب", "خلف"], zoomIn: "تكبير", zoomOut: "تصغير", calendar: "أضف إلى التقويم",
+    zoomIn: "تكبير", zoomOut: "تصغير", calendar: "أضف إلى التقويم",
     listTotal: (model, adet) => `الموديلات: ${model}، إجمالي القطع: ${adet}`, steps: "كيف نعمل",
     notFound: "تعذّر العثور على هذه الصفحة", notFoundText: "ربما تغيّر الرابط أو أُزيل المنتج من الكتالوج.", home: "الصفحة الرئيسية",
   },
@@ -382,18 +385,19 @@ const ru: Dict = {
     sub: "Футболки, спортивные брюки, комплекты, детская одежда и пляжные шорты. Стабильное качество на больших объёмах.",
     cta: "Смотреть каталог",
     wa: "Написать в WhatsApp",
-    hint: "Выберите цвет, коснитесь модели",
+    hint: "Потяните, чтобы повернуть, коснитесь, чтобы остановить",
     goProduct: "К товару",
   },
-  kabin: { title: "Примерочная", sub: "Выберите цвет и оцените посадку спереди, сбоку и сзади." },
+  kabin: { title: "Примерочная", sub: "Выберите цвет и поверните модель, чтобы оценить посадку со всех сторон." },
   fabrics: {
     title: "Любая вещь начинается с ткани",
-    sub: "Основные ткани, которые мы используем в коллекциях.",
+    sub: "Двигайте лупу, чтобы рассмотреть фактуру и детали.",
+    labels: ["Поверхность", "На ощупь", "Особенность", "Применение"], sample: "Запросить образец", note: "Изображения показывают тип ткани.", sampleText: (k) => `Здравствуйте, хочу получить образец и информацию о ткани «${k}».`,
     items: {
-      waffle_pique_cotton: { name: "Вафельный трикотаж", text: "Дышащая фактура «соты», ощутимая с первого прикосновения.", use: "Футболки и комплекты" },
-      cotton_jersey: { name: "Кулирка компакт", text: "Гладкий плотный трикотаж из пряжи компактного прядения.", use: "Футболки, шорты, комплекты" },
-      jogging_melange: { name: "Меланж", text: "Естественная живая фактура благодаря нитям разных оттенков.", use: "Спортивные брюки и джоггеры" },
-      bi_stretch: { name: "Эластичный полиэстер", text: "Лёгкая, эластичная и быстросохнущая ткань.", use: "Пляжные шорты" },
+      waffle_pique_cotton: { name: "Вафельный трикотаж", text: "Дышащая фактура «соты», ощутимая с первого прикосновения.", use: "Футболки и комплекты", rows: ["Рельефные «соты»", "Фактурная", "Ячейки оставляют место для циркуляции воздуха"] },
+      cotton_jersey: { name: "Кулирка компакт", text: "Гладкий плотный трикотаж из пряжи компактного прядения.", use: "Футболки, шорты, комплекты", rows: ["Ровная плотная вязка", "Гладкая", "Компактная пряжа меньше ворсится"] },
+      jogging_melange: { name: "Меланж", text: "Естественная живая фактура благодаря нитям разных оттенков.", use: "Спортивные брюки и джоггеры", rows: ["Меланжевая, многотонная", "Мягкая, натуральная", "Оттенок даёт сама нить, а не печать"] },
+      bi_stretch: { name: "Эластичный полиэстер", text: "Лёгкая, эластичная и быстросохнущая ткань.", use: "Пляжные шорты", rows: ["Тонкая и ровная", "Лёгкая, скользящая", "Быстро сохнет и тянется при движении"] },
     },
   },
   collection: { title: "Коллекция", sub: "Выберите категорию товаров.", all: "Все товары", count: (n) => `моделей: ${n}` },
@@ -459,7 +463,7 @@ const ru: Dict = {
     featured: "Избранное из коллекции", featuredSub: "Нажмите на плюс, чтобы добавить модель в список для расчёта.",
     askWa: "Спросить в WhatsApp", askText: (kod) => `Здравствуйте, интересуют цена и доступное количество по модели ${kod}.`,
     inList: (n) => `В списке: ${n}`, askQuote: "Запросить цену", colorAll: "Все цвета", loadHint: "Артикул, товар или цвет",
-    views: ["Спереди", "Сбоку", "Сзади"], zoomIn: "Увеличить", zoomOut: "Уменьшить", calendar: "В календарь",
+    zoomIn: "Увеличить", zoomOut: "Уменьшить", calendar: "В календарь",
     listTotal: (model, adet) => `Моделей: ${model}, всего ${adet} шт.`, steps: "Как мы работаем",
     notFound: "Страница не найдена", notFoundText: "Возможно, ссылка изменилась или товар убран из каталога.", home: "Главная",
   },
