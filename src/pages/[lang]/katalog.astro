@@ -2,8 +2,10 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import UrunKart from "../../components/UrunKart.astro";
-import { LANGS, TYPES, CATS, t, type Lang } from "../../i18n";
+import { LANGS, TYPES, t, type Lang } from "../../i18n";
 import { products, countBy } from "../../lib/products";
+import { RENK } from "../../lib/renkler";
+import { karma, RENK_AILE } from "../../lib/vitrin";
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -14,35 +16,45 @@ const byType = countBy("type");
 const byCat = countBy("category");
 const SAYFA = 24;
 ---
-<Base lang={lang} route="katalog/" title={d.catalog.title} desc={`${d.catalog.title} (${d.catalog.results(products.length)}). ${d.meta.desc}`}>
-  <section class="container-x pt-[calc(var(--nav-h)+3rem)]">
-    <h1 class="font-display text-4xl md:text-5xl font-semibold tracking-[-0.02em]" data-gir>{d.catalog.title}</h1>
-    <p class="mt-3 text-muted" data-gir>{d.catalog.sub}</p>
-
-    <div class="sticky top-[var(--nav-h)] z-30 -mx-5 md:-mx-10 mt-8 bg-paper/95 backdrop-blur-md px-5 md:px-10 py-4 border-b border-line" data-filtre>
-      <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-        <label class="relative block xl:w-72">
-          <span class="sr-only">{d.catalog.search}</span>
-          <Icon name="magnifying-glass" size={18} class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
-          <input type="search" inputmode="search" autocomplete="off" placeholder={d.catalog.search} data-ara
-                 class="h-11 w-full rounded-full border border-line bg-paper ps-11 pe-4 text-[15px] placeholder:text-muted focus:border-ink focus:outline-none" />
-        </label>
-        <div class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label={d.catalog.category}>
-          <button type="button" class="chip shrink-0" data-k="" aria-pressed="true">{d.catalog.all}</button>
-          <button type="button" class="chip shrink-0" data-k="kompak,swim" aria-pressed="false">{d.menu.men} <span class="ms-1.5 text-current/60 tabular-nums">{(byCat.kompak ?? 0) + (byCat.swim ?? 0)}</span></button>
-          {CATS.map((c) => <button type="button" class="chip shrink-0" data-k={c} aria-pressed="false">{d.cats[c]} <span class="ms-1.5 text-current/60 tabular-nums">{byCat[c] ?? 0}</span></button>)}
-        </div>
-      </div>
-      <div class="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label={d.catalog.type}>
-        <button type="button" class="chip shrink-0 h-9 text-[13px]" data-t="" aria-pressed="true">{d.catalog.all}</button>
-        {TYPES.filter((x) => byType[x]).map((x) => <button type="button" class="chip shrink-0 h-9 text-[13px]" data-t={x} aria-pressed="false">{d.types[x]}</button>)}
-      </div>
+<Base lang={lang} route="katalog/" title={d.catalog.title} desc={`${d.catalog.title} (${d.catalog.results(products.length)}). ${d.hero.sub}`} cubuk>
+  <section class="container-x pt-[calc(var(--nav-h)+1.75rem)] md:pt-[calc(var(--nav-h)+3rem)]">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <h1 class="font-display text-3xl md:text-5xl font-semibold tracking-[-0.02em]" data-gir>{d.catalog.title}</h1>
+      <p class="text-muted tabular-nums" aria-live="polite" data-sonuc>{d.catalog.results(products.length)}</p>
     </div>
 
-    <p class="mt-6 text-sm text-muted" aria-live="polite" data-sonuc>{d.catalog.results(products.length)}</p>
+    <div class="mt-6 md:mt-8 grid gap-4 lg:grid-cols-[minmax(0,22rem)_auto_minmax(0,1fr)] lg:items-center lg:gap-6">
+      <label class="relative block">
+        <span class="sr-only">{d.ui.loadHint}</span>
+        <Icon name="magnifying-glass" size={18} class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
+        <input type="search" inputmode="search" autocomplete="off" placeholder={d.ui.loadHint} data-ara-kutu
+               class="h-12 w-full rounded-full border border-line bg-paper ps-11 pe-4 text-base placeholder:text-muted focus:border-ink focus:outline-none" />
+      </label>
+      <div class="flex gap-2" role="group" aria-label={d.catalog.category}>
+        <button type="button" class="chip h-11 shrink-0" data-k="" aria-pressed="true">{d.catalog.all}</button>
+        <button type="button" class="chip h-11 shrink-0" data-k="kompak,swim" aria-pressed="false">{d.menu.men} <span class="ms-1.5 opacity-70 tabular-nums">{(byCat.kompak ?? 0) + (byCat.swim ?? 0)}</span></button>
+        <button type="button" class="chip h-11 shrink-0" data-k="kids" aria-pressed="false">{d.cats.kids} <span class="ms-1.5 opacity-70 tabular-nums">{byCat.kids ?? 0}</span></button>
+      </div>
+      <div class="serit items-center !gap-1 lg:justify-end lg:!mx-0 lg:!px-1" role="group" aria-label={d.variant.color}>
+        {Object.keys(RENK_AILE).map((r) => (
+          <button type="button" class="renk-yuvarlak h-11 w-11 !p-[7px]" data-r={r} aria-pressed="false" title={RENK[r].ad[lang]} aria-label={RENK[r].ad[lang]}><span style={`background:${RENK[r].hex}`}></span></button>
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4" data-izgara>
-      {products.map((p, i) => <UrunKart p={p} lang={lang} eager={i < 4} />)}
+  <div class="sticky top-[var(--nav-h)] z-30 mt-4 border-b border-line bg-paper/95 backdrop-blur-md">
+    <div class="container-x">
+      <div class="serit py-3" role="group" aria-label={d.catalog.type}>
+        <button type="button" class="chip" data-t="" aria-pressed="true">{d.catalog.all}</button>
+        {TYPES.filter((x) => byType[x]).map((x) => <button type="button" class="chip" data-t={x} aria-pressed="false">{d.types[x]}</button>)}
+      </div>
+    </div>
+  </div>
+
+  <section class="container-x" data-liste-ust>
+    <div class="mt-6 md:mt-8 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-4 md:gap-y-10 xl:grid-cols-4" data-izgara>
+      {karma.map((p, i) => <UrunKart p={p} lang={lang} eager={i < 4} suz />)}
     </div>
 
     <div class="mt-14 hidden text-center" data-bos>
@@ -50,7 +62,7 @@ const SAYFA = 24;
       <button type="button" class="btn btn-ghost mt-5" data-sifirla>{d.catalog.reset}</button>
     </div>
 
-    <div class="mt-14 flex justify-center" data-daha-kap>
+    <div class="mt-12 flex justify-center" data-daha-kap>
       <button type="button" class="btn btn-ghost" data-daha>{d.catalog.more}</button>
     </div>
   </section>
@@ -62,49 +74,70 @@ const SAYFA = 24;
 </script>
 
 <script>
-  import { kartlariBelirt } from "../../scripts/hareket";
+  import { kartlariBelirt, lenis } from "../../scripts/hareket";
   const { SAYFA, sonucMetni } = (window as any).__katalog as { SAYFA: number; sonucMetni: string };
   let gorunen = new Set<HTMLElement>();
-  const kartlar = [...document.querySelectorAll<HTMLElement>("[data-urun]")];
-  const ara = document.querySelector<HTMLInputElement>("[data-ara]")!;
+  const kartlar = [...document.querySelectorAll<HTMLElement>("[data-izgara] [data-urun]")].map((el) => {
+    const kapak = el.querySelector<HTMLImageElement>("[data-kapak]")!;
+    return {
+      el, kapak, ilk: kapak.getAttribute("src")!, ara: el.dataset.ara!, tur: el.dataset.tur!, kol: el.dataset.koleksiyon!,
+      renk: new Map((el.dataset.renkler || "").split(",").filter(Boolean).map((x) => x.split(":") as [string, string])),
+    };
+  });
+  const ara = document.querySelector<HTMLInputElement>("[data-ara-kutu]")!;
   const sonuc = document.querySelector<HTMLElement>("[data-sonuc]")!;
   const bos = document.querySelector<HTMLElement>("[data-bos]")!;
   const dahaKap = document.querySelector<HTMLElement>("[data-daha-kap]")!;
+  const listeUst = document.querySelector<HTMLElement>("[data-liste-ust]")!;
   const url = new URL(location.href);
   let k = url.searchParams.get("koleksiyon") ?? "";
   let tur = url.searchParams.get("tur") ?? "";
+  let renk = url.searchParams.get("renk") ?? "";
   let q = url.searchParams.get("q") ?? "";
   let limit = SAYFA;
   ara.value = q;
 
-  const normal = (s: string) => s.toLocaleLowerCase("tr").replace(/\s+/g, "");
-
   function uygula(sayfaSifirla = true) {
     if (sayfaSifirla) limit = SAYFA;
-    const nq = normal(q);
-    const eslesen = kartlar.filter((el) =>
-      (!k || k.split(",").includes(el.dataset.koleksiyon!)) && (!tur || el.dataset.tur === tur) && (!nq || normal(el.dataset.kod!).includes(nq)));
-    const set = new Set(eslesen.slice(0, limit));
-    kartlar.forEach((el) => { el.hidden = !set.has(el); });
-    // Süzgeç / "daha fazla" sonrası yeni görünen kartlar hafifçe belirir
+    const kelimeler = q.toLocaleLowerCase("tr").split(/\s+/).filter(Boolean);
+    const bitisik = kelimeler.join("").replace(/-/g, "");
+    const eslesen = kartlar.filter((x) =>
+      (!k || k.split(",").includes(x.kol)) && (!tur || x.tur === tur) && (!renk || x.renk.has(renk)) &&
+      (!kelimeler.length || x.ara.includes(bitisik) || kelimeler.every((w) => x.ara.includes(w))));
+    const set = new Set(eslesen.slice(0, limit).map((x) => x.el));
+    kartlar.forEach((x) => {
+      x.el.hidden = !set.has(x.el);
+      // Renk seçiliyken kart, ürünün o renkteki fotoğrafını gösterir
+      const n = renk && x.renk.get(renk);
+      const kaynak = n ? x.ilk.replace(/\/\d+-s\.webp$/, `/${n}-s.webp`) : x.ilk;
+      if (x.kapak.getAttribute("src") !== kaynak) x.kapak.src = kaynak;
+    });
     kartlariBelirt([...set].filter((el) => !gorunen.has(el)));
     gorunen = set;
     sonuc.textContent = sonucMetni.replace("0", String(eslesen.length));
     bos.classList.toggle("hidden", eslesen.length > 0);
     dahaKap.classList.toggle("hidden", eslesen.length <= limit);
-    document.querySelectorAll<HTMLButtonElement>("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
-    document.querySelectorAll<HTMLButtonElement>("[data-t]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tur)));
+    const isaretle = (ad: string, deger: string) => document.querySelectorAll<HTMLButtonElement>(`button[data-${ad}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[ad] === deger)));
+    isaretle("k", k === "kompak" || k === "swim" ? "kompak,swim" : k);
+    isaretle("t", tur);
+    isaretle("r", renk || "-");
     const u = new URL(location.href);
-    k ? u.searchParams.set("koleksiyon", k) : u.searchParams.delete("koleksiyon");
-    tur ? u.searchParams.set("tur", tur) : u.searchParams.delete("tur");
-    q ? u.searchParams.set("q", q) : u.searchParams.delete("q");
+    for (const [ad, v] of [["koleksiyon", k], ["tur", tur], ["renk", renk], ["q", q]]) v ? u.searchParams.set(ad, v) : u.searchParams.delete(ad);
     history.replaceState(null, "", u);
   }
+  // Liste ortasındayken süzgeç değişirse sonucun başına dön
+  function basaDon() {
+    const y = listeUst.getBoundingClientRect().top + scrollY - 130;
+    if (scrollY > y) lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
+  }
 
-  document.querySelectorAll<HTMLButtonElement>("[data-k]").forEach((b) => b.addEventListener("click", () => { k = b.dataset.k!; uygula(); }));
-  document.querySelectorAll<HTMLButtonElement>("[data-t]").forEach((b) => b.addEventListener("click", () => { tur = b.dataset.t!; uygula(); }));
+  document.querySelectorAll<HTMLButtonElement>("button[data-k]").forEach((b) => b.addEventListener("click", () => { k = b.dataset.k!; uygula(); }));
+  document.querySelectorAll<HTMLButtonElement>("button[data-t]").forEach((b) => b.addEventListener("click", () => { tur = b.dataset.t!; uygula(); basaDon(); }));
+  document.querySelectorAll<HTMLButtonElement>("button[data-r]").forEach((b) => b.addEventListener("click", () => { renk = renk === b.dataset.r ? "" : b.dataset.r!; uygula(); }));
   ara.addEventListener("input", () => { q = ara.value.trim(); uygula(); });
-  document.querySelector("[data-sifirla]")!.addEventListener("click", () => { k = tur = q = ""; ara.value = ""; uygula(); });
+  document.querySelector("[data-sifirla]")!.addEventListener("click", () => { k = tur = q = renk = ""; ara.value = ""; uygula(); });
   document.querySelector("[data-daha]")!.addEventListener("click", () => { limit += SAYFA; uygula(false); });
   uygula();
+  // Bağlantıyla gelen tür seçimi telefonda ekran dışında kalmasın
+  document.querySelector<HTMLElement>('button[data-t][aria-pressed="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
 </script>

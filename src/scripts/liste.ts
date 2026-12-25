@@ -67,6 +67,11 @@ function boya() {
     el.hidden = n === 0;
   });
   const slugs = new Set(list.map((k) => k.slug));
+  const cubuk = document.querySelector<HTMLElement>("[data-liste-cubugu]");
+  if (cubuk) {
+    cubuk.toggleAttribute("data-cubuk-bos", n === 0);
+    if (n) cubuk.querySelector("[data-cubuk-metin]")!.textContent = cubuk.dataset.sablon!.replace("9999", String(slugs.size));
+  }
   document.querySelectorAll<HTMLButtonElement>("[data-ekle]").forEach((b) => {
     const on = slugs.has(b.dataset.ekle!);
     b.setAttribute("aria-pressed", String(on));

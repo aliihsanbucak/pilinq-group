@@ -1,15 +1,21 @@
 @import "tailwindcss";
-@import "@fontsource-variable/onest";
-@import "@fontsource-variable/unbounded";
 @import "@fontsource/ibm-plex-sans-arabic/400.css";
 @import "@fontsource/ibm-plex-sans-arabic/500.css";
 @import "@fontsource/ibm-plex-sans-arabic/700.css";
+
+/* Yazı tipleri: yalnız sitede geçen alfabeler. Türkçe harfler 118 KB'lık dosya yerine 4 KB'lık parçadan gelir. */
+@font-face { font-family: "Unbounded Variable"; font-style: normal; font-display: swap; font-weight: 200 900; src: url("@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Unbounded Variable"; font-style: normal; font-display: swap; font-weight: 200 900; src: url("@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Unbounded Variable"; font-style: normal; font-display: swap; font-weight: 200 900; src: url("../fonts/unbounded-turkce.woff2") format("woff2-variations"); unicode-range: U+011E-011F,U+0130,U+015E-015F,U+20BA; }
+@font-face { font-family: "Onest Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/onest/files/onest-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Onest Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Onest Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../fonts/onest-turkce.woff2") format("woff2-variations"); unicode-range: U+011E-011F,U+0130,U+015E-015F,U+20BA; }
 
 /*
   Pilinq Group tasarım sistemi
   - Tema: açık (varsayılan) + koyu. Koyu tema aynı değişkenleri ezer; fotoğraf üstü yazılar
     temadan bağımsız "sabit" renkleri kullanır.
-  - Renk: soğuk kırık beyaz + mürekkep siyahı + tek vurgu (Akdeniz kobaltı).
+  - Renk: soğuk kırık beyaz + mürekkep siyahı + tek vurgu (petrol yeşili).
   - Şekil kuralı: görseller ve paneller köşesiz (0), etkileşimli öğeler (buton, giriş, filtre) tam hap.
   - Yazı: başlık Unbounded, metin Onest; Arapça her ikisinde IBM Plex Sans Arabic.
 */
@@ -20,7 +26,7 @@
   --color-ink-2: #2a2e33;
   --color-muted: #5a6067;
   --color-line: #d3d7d2;
-  --color-accent: #1f45c9;
+  --color-accent: #12464a;
   --color-accent-ink: #f2f3f0;
   --color-sabit-acik: #f2f3f0;
   --color-sabit-koyu: #121417;
@@ -37,7 +43,7 @@
   --skel-parla: #f6f7f4;
 }
 
-/* Koyu tema: mürekkep zemini, kırık beyaz yazı, kontrast için açılmış kobalt */
+/* Koyu tema: mürekkep zemini, kırık beyaz yazı, kontrast için açılmış petrol */
 html[data-tema="koyu"] {
   color-scheme: dark;
   --color-paper: #0f1113;
@@ -46,7 +52,7 @@ html[data-tema="koyu"] {
   --color-ink-2: #c8ccd0;
   --color-muted: #9aa1a8;
   --color-line: #2b3036;
-  --color-accent: #7b93ff;
+  --color-accent: #86c9c2;
   --color-accent-ink: #0b0d10;
   --skel-parla: #23272c;
 }
@@ -152,7 +158,7 @@ html.lenis, html.lenis body { height: auto; }
 [data-ust][data-hero] .btn-ghost { border-color: rgb(22 19 15 / .25); }
 [data-ust][data-hero] .chip:hover { border-color: #16130f; }
 [data-ust][data-hero] .btn-ghost:hover { color: #f2f3f0; background: #16130f; border-color: #16130f; }
-[data-ust][data-hero] nav a:hover { color: #1f45c9; }
+[data-ust][data-hero] nav a:hover { color: #12464a; }
 [data-ust][data-hero] :focus-visible { outline-color: #16130f; }
 
 /* Tema düğmesi simgesi */
@@ -160,3 +166,24 @@ html[data-tema="koyu"] .tema-ay, html:not([data-tema="koyu"]) .tema-gunes { disp
 
 .kart-renk { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18); }
 html[data-tema="koyu"] .kart-renk { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22); }
+
+/* Bölüm başlığı: bütün sayfalarda tek ölçü */
+.baslik-2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+html[dir="rtl"] .baslik-2 { font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+
+/* Telefonda yana kayan sıra; geniş ekranda çağıran yer ızgaraya çevirir */
+.serit { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+.serit::-webkit-scrollbar { display: none; }
+.serit > * { flex: none; scroll-snap-align: start; }
+
+/* Sabit WhatsApp düğmesi: telefonda aşağı kaydırırken ürün düğmelerinin üstünden çekilir */
+.wa-sabit { transition: translate .3s var(--ease-out-soft), opacity .3s; }
+@media (width < 768px) { .wa-sabit[data-gizli] { translate: 0 90px; opacity: 0; } }
+
+/* Teklif çubuğu: listede ürün varken görünür */
+.liste-cubugu { transition: translate .35s var(--ease-out-soft), opacity .25s; }
+.liste-cubugu[data-cubuk-bos] { translate: 0 80px; opacity: 0; pointer-events: none; visibility: hidden; }
+/* Ürün sayfasında telefonda alt çubuk WhatsApp'ı zaten taşır */
+@media (width < 768px) { body[data-urun-sayfasi] .wa-sabit { display: none; } body[data-urun-sayfasi] footer { padding-bottom: 72px; } }
+html[data-tema="koyu"] .dark-hata { color: #ff9d92; }
+.renk-yuvarlak[aria-pressed="true"] { @apply border-ink; }

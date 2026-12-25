@@ -53,11 +53,18 @@ const fragmentShader = /* glsl */ `
     float lum = dot(renk, vec3(0.2126, 0.7152, 0.0722));
     // gölgeli kenar/yaka pikselleri boyada siyah çizgiye dönmesin: oranı sınırla
     float oran = 1.0 + (clamp(lum / uTabanLum, 0.5, 1.2) - 1.0) * 0.65;
+    // yaka ve etek sınırında ten/kot karışımı gri çizgi bırakmasın
+    oran = mix(max(oran, 0.9), oran, smoothstep(0.55, 0.95, m.g));
     // koyu renklerde çarpım kıvrımı yok eder: hedef koyulaştıkça ışık-gölge ayrıntısını ekleyerek koru
     float hedefLum = dot(uRenk, vec3(0.2126, 0.7152, 0.0722));
     float ayrinti = mix(0.05, 0.2, 1.0 - smoothstep(0.0, 0.25, hedefLum));
     vec3 boyali = max(vec3(0.0), uRenk * oran + (oran - 1.0) * ayrinti);
-    renk = mix(renk, boyali, smoothstep(0.04, 0.5, m.g) * uBoya);
+    // Maske renk kanalında taşındığı için kol kenarına ince bir boya izi sızar:
+    // boya yalnız birkaç piksel ötesinde de kumaş olan yere uygulanır.
+    vec2 uzak = uPiksel * 5.0;
+    float kumas = max(max(maske(tx, p + vec2(uzak.x, 0.0)).g, maske(tx, p - vec2(uzak.x, 0.0)).g),
+      max(maske(tx, p + vec2(0.0, uzak.y)).g, maske(tx, p - vec2(0.0, uzak.y)).g));
+    renk = mix(renk, boyali, smoothstep(0.04, 0.5, m.g) * smoothstep(0.45, 0.8, kumas) * uBoya);
     float rim = max(0.0, m.r - min(maske(tx, p + vec2(uPiksel.x * 2.0, 0.0)).r,
       maske(tx, p - vec2(uPiksel.x * 2.0, 0.0)).r));
     renk *= mix(1.0, mix(0.7, 1.0, smoothstep(0.0, 0.85, p.y)), uKoyu);
@@ -91,6 +98,8 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 2, -2, 0.1, 20);
   camera.position.z = 5;
+  const TEMEL_ZOOM = 1.16; // videodaki boşluğu kırpar, manken kadrajı doldurur
+  camera.zoom = TEMEL_ZOOM;
   const geo = new PlaneGeometry(1, 1);
   const video = document.createElement("video");
   video.muted = true;
@@ -186,8 +195,9 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
     zamanlayici = undefined;
     kalan = Math.max(0, bitis - performance.now());
   }
+  let elle = false;
   function beklemeyiBaslat() {
-    if (opts.azalt || !etkin() || donuyor || zamanlayici !== undefined) return;
+    if (elle || opts.azalt || !etkin() || donuyor || zamanlayici !== undefined) return;
     bitis = performance.now() + kalan;
     zamanlayici = window.setTimeout(() => {
       zamanlayici = undefined;
@@ -246,6 +256,17 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
     bildir();
     oynat();
   }
+  function sec(g: Gorunum) {
+    elle = true;
+    hedef = g;
+    beklemeyiDurdur();
+    duragaVar();
+  }
+  function yakinlastir(yakin: boolean) {
+    camera.zoom = yakin ? 1.95 : TEMEL_ZOOM;
+    camera.position.y = yakin ? 0.48 : 0;
+    camera.updateProjectionMatrix();
+  }
   const ileri = () => git(GORUNUMLER[(GORUNUMLER.indexOf(hedef) + 1) % 3]);
   function basaSar() {
     if (!donuyor) return;
@@ -262,13 +283,18 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   let bas: { x: number; y: number } | undefined;
   canvas.addEventListener("pointerdown", (e) => { if (e.isPrimary && e.button === 0) bas = { x: e.clientX, y: e.clientY }; }, { signal: dinle.signal });
   canvas.addEventListener("pointerup", (e) => {
-    if (bas && Math.hypot(e.clientX - bas.x, e.clientY - bas.y) < 12) ileri();
+    if (bas) {
+      const dx = e.clientX - bas.x, dy = e.clientY - bas.y;
+      if (Math.hypot(dx, dy) < 12 || (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy))) {
+        sec(GORUNUMLER[(GORUNUMLER.indexOf(hedef) + (dx > 32 ? 2 : 1)) % 3]);
+      }
+    }
     bas = undefined;
   }, { signal: dinle.signal });
   canvas.addEventListener("pointercancel", () => { bas = undefined; }, { signal: dinle.signal });
   canvas.addEventListener("pointerleave", () => { bas = undefined; }, { signal: dinle.signal });
   canvas.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ileri(); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sec(GORUNUMLER[(GORUNUMLER.indexOf(hedef) + 1) % 3]); }
   }, { signal: dinle.signal });
   const boyutla = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -408,7 +434,7 @@ export async function mankenSahnesi(canvas: HTMLCanvasElement, opts: {
   if (opts.signal?.aborted) yokEt();
   try { await urunDegistir(urun); } catch (e) { yokEt(); throw e; }
   return {
-    git, ileri, renk, urunDegistir, tema, yokEt,
+    sec, yakinlastir, git, ileri, renk, urunDegistir, tema, yokEt,
     olay(cb: (olay: MankenOlayi) => void) {
       dinleyenler.add(cb);
       cb({ slug: urun.slug, gorunum: hedef, oynuyor: donuyor });

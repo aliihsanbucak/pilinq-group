@@ -2,7 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import Icon from "../../../components/Icon.astro";
 import UrunKart from "../../../components/UrunKart.astro";
-import { LANGS, t, path, type Lang } from "../../../i18n";
+import { LANGS, CONTACT, t, path, type Lang } from "../../../i18n";
 import { products, img, typeName, catName, related, productModels, type Product } from "../../../lib/products";
 import { urunRenkleri, renkAdi, renkStil, bedenler } from "../../../lib/renkler";
 
@@ -15,6 +15,10 @@ const d = t(lang);
 const baslik = `${typeName(lang, p)} ${p.code}`;
 const model = productModels[p.slug] ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}${productModels[p.slug]}` : undefined;
 const benzer = related(p, 4);
+const adres = `${Astro.site?.toString().replace(/\/$/, "") ?? ""}${path(lang, `urun/${p.slug}/`)}`;
+const sor = `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(`${d.ui.askText(p.code)}\n${adres}`)}`;
+const kitle = p.category === "kids" ? d.cats.kids : d.menu.men;
+const kitleQ = p.category === "kids" ? "kids" : "kompak,swim";
 const renkler = urunRenkleri(p.slug, p.images);
 const renkOf = Object.fromEntries(renkler.flatMap((r) => r.gorseller.map((n) => [n, r.id])));
 const olculer = bedenler(p.category);
@@ -35,14 +39,16 @@ const ld = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 
   <section class="container-x pt-[calc(var(--nav-h)+1.5rem)]">
-    <a href={path(lang, "katalog/")} class="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
-      <Icon name={lang === "ar" ? "arrow-right" : "arrow-left"} size={16} />{d.product.back}
-    </a>
+    <nav class="flex min-h-11 flex-wrap items-center gap-x-2 text-sm text-muted" aria-label={d.product.back}>
+      <a href={path(lang, "katalog/")} class="inline-flex min-h-11 items-center hover:text-ink">{d.catalog.title}</a><span aria-hidden="true">/</span>
+      <a href={`${path(lang, "katalog/")}?koleksiyon=${kitleQ}`} class="inline-flex min-h-11 items-center hover:text-ink">{kitle}</a><span aria-hidden="true">/</span>
+      <a href={`${path(lang, "katalog/")}?tur=${p.type}&koleksiyon=${kitleQ}`} class="inline-flex min-h-11 items-center hover:text-ink">{typeName(lang, p)}</a>
+    </nav>
 
-    <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+    <div class="mt-3 grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
       <!-- Galeri -->
       <div class="grid gap-3 md:grid-cols-[5rem_minmax(0,1fr)]" data-gir>
-        <div class="order-2 md:order-1 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible [scrollbar-width:none]" role="tablist" aria-label={d.product.viewPhoto}>
+        <div class="order-2 md:order-1 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible -mx-1.5 px-1.5 py-1.5 md:m-0 md:p-0 [scrollbar-width:none]" role="tablist" aria-label={d.product.viewPhoto}>
           {p.images.map((n, i) => (
             <button type="button" class="relative aspect-[4/5] w-16 md:w-full shrink-0 overflow-hidden bg-paper-2 outline-offset-2 aria-selected:outline aria-selected:outline-2 aria-selected:outline-ink"
                     role="tab" aria-selected={i === 0 ? "true" : "false"} data-kucuk={img(p, n, "l")} data-renk-of={renkOf[n]}>
@@ -56,7 +62,7 @@ const ld = {
             </button>
           )}
         </div>
-        <div class="order-1 md:order-2 relative aspect-[4/5] overflow-hidden bg-paper-2">
+        <div class="order-1 md:order-2 relative aspect-[4/5] overflow-hidden bg-paper-2 touch-pan-y" data-galeri>
           <img src={img(p, p.images[0], "l")} alt={baslik} class="absolute inset-0 h-full w-full object-cover" width="1200" height="1500" fetchpriority="high" data-ana />
           {model && (
             <div class="absolute inset-0 hidden" data-3d-kap>
@@ -69,11 +75,10 @@ const ld = {
 
       <!-- Bilgi -->
       <div class="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:self-start" data-gir>
-        <p class="text-sm text-muted">{catName(lang, p)}</p>
-        <h1 class="mt-2 font-display text-3xl md:text-4xl font-semibold tracking-[-0.015em]">{typeName(lang, p)}</h1>
-        <dl class="mt-8 grid grid-cols-2 gap-6 border-y border-line py-6">
-          <div><dt class="text-sm text-muted">{d.product.code}</dt><dd class="mt-1 text-lg font-medium tabular-nums" dir="ltr" translate="no">{p.code}</dd></div>
+        <h1 class="font-display text-3xl md:text-4xl font-semibold tracking-[-0.02em]">{typeName(lang, p)} <bdi dir="ltr" translate="no" class="whitespace-nowrap font-light">{p.code}</bdi></h1>
+        <dl class="mt-6 grid grid-cols-2 gap-6 border-y border-line py-5">
           <div><dt class="text-sm text-muted">{d.product.category}</dt><dd class="mt-1 text-lg font-medium">{catName(lang, p)}</dd></div>
+          <div><dt class="text-sm text-muted">{d.variant.size}</dt><dd class="mt-1 text-lg font-medium tabular-nums"><bdi dir="ltr">{cocuk ? `${olculer[0].split("-")[0]}–${olculer.at(-1)!.split("-")[1]}` : `${olculer[0]}–${olculer.at(-1)}`}</bdi>{cocuk && ` ${d.variant.age}`}</dd></div>
         </dl>
 
         <div data-varyant data-slug={p.slug} data-kod={p.code}>
@@ -81,10 +86,10 @@ const ld = {
             <fieldset class="mt-8">
               <legend class="text-sm text-muted">{d.variant.color} <span class="text-muted/70">· {d.variant.colors(renkler.length)}</span></legend>
               <p class="mt-1 font-medium" data-renk-ad aria-live="polite">{renkAdi(lang, renkler[0].id)}</p>
-              <div class="mt-3 flex flex-wrap gap-2.5" role="radiogroup" aria-label={d.variant.color}>
+              <div class="mt-3 flex flex-wrap gap-1.5" role="radiogroup" aria-label={d.variant.color}>
                 {renkler.map((r, i) => (
                   <button type="button" role="radio" aria-checked={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}
-                          class="renk-yuvarlak h-10 w-10" data-renk={r.id} data-renk-adi={renkAdi(lang, r.id)} data-gorsel={img(p, r.gorseller[0], "l")}
+                          class="renk-yuvarlak h-11 w-11" data-renk={r.id} data-renk-adi={renkAdi(lang, r.id)} data-gorsel={img(p, r.gorseller[0], "l")}
                           title={renkAdi(lang, r.id)} aria-label={renkAdi(lang, r.id)}>
                     <span style={`background:${renkStil(r.id)}`}></span>
                   </button>
@@ -96,8 +101,8 @@ const ld = {
           <fieldset class="mt-7">
             <legend class="text-sm text-muted">{d.variant.size}{cocuk && <span> ({d.variant.age})</span>}</legend>
             <div class="mt-3 flex flex-wrap gap-2" data-bedenler>
-              <button type="button" class="chip h-10" aria-pressed="true" data-beden="">{d.variant.assort}</button>
-              {olculer.map((b) => <button type="button" class="chip h-10 min-w-12 justify-center tabular-nums" aria-pressed="false" data-beden={b} dir="ltr">{b}</button>)}
+              <button type="button" class="chip h-11" aria-pressed="true" data-beden="">{d.variant.assort}</button>
+              {olculer.map((b) => <button type="button" class="chip h-11 min-w-12 justify-center tabular-nums" aria-pressed="false" data-beden={b} dir="ltr">{b}</button>)}
             </div>
             <p class="mt-2 text-xs text-muted">{d.variant.sizeHint}</p>
           </fieldset>
@@ -112,6 +117,7 @@ const ld = {
               <Icon name="clipboard-text" size={18} /><span data-etiket data-metin={d.product.add} data-tamam={d.variant.addedToast}>{d.product.add}</span>
             </button>
           </div>
+          <a href={sor} target="_blank" rel="noopener" class="btn btn-ghost mt-3 w-full"><Icon name="whatsapp-logo" size={19} />{d.ui.askWa}</a>
           <p class="mt-4 text-sm text-muted max-w-[46ch]">{d.product.note}</p>
 
           <div class="mt-6 hidden border-t border-line pt-5" data-listede data-sil={d.quote.remove} data-adet={d.product.pcs}>
@@ -119,15 +125,21 @@ const ld = {
             <ul class="mt-3 grid gap-2" data-listede-ul></ul>
           </div>
         </div>
-        <a href={path(lang, "teklif/")} class="mt-6 inline-flex items-center gap-1 text-accent hover:underline">{d.nav.list}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={16} /></a>
+        <a href={path(lang, "teklif/")} class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent">{d.howto.cta}<Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={16} /></a>
       </div>
     </div>
   </section>
 
+  <!-- Telefon: asıl düğme görünmüyorken altta duran kısa yol -->
+  <div class="alt-cubuk fixed inset-x-0 bottom-0 z-[45] flex items-center gap-2 border-t border-line bg-paper px-4 py-2.5 md:hidden" data-alt-cubuk data-kapali>
+    <button type="button" class="btn btn-primary flex-1" data-alt-ekle><Icon name="clipboard-text" size={18} /><span data-alt-etiket>{d.product.add}</span></button>
+    <a href={sor} target="_blank" rel="noopener" class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1a7f45] text-white" aria-label={d.ui.askWa}><Icon name="whatsapp-logo" size={24} /></a>
+  </div>
+
   {benzer.length > 0 && (
-    <section class="container-x mt-24">
+    <section class="container-x mt-16 md:mt-24">
       <h2 class="font-display text-2xl md:text-3xl font-semibold" data-gir-kaydir>{d.product.related}</h2>
-      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4" data-kart-izgara>
+      <div class="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-4" data-kart-izgara>
         {benzer.map((x) => <UrunKart p={x} lang={lang} />)}
       </div>
     </section>
@@ -180,6 +192,26 @@ const ld = {
       if (b.dataset.renkOf) renkSec(b.dataset.renkOf, false);
     }));
 
+  // Telefonda büyük fotoğrafı yana kaydırarak gezme
+  const galeri = document.querySelector<HTMLElement>("[data-galeri]")!;
+  const kucukler = sekmeler.filter((x) => x.dataset.kucuk);
+  let dok: { x: number; y: number } | undefined;
+  galeri.addEventListener("touchstart", (e) => {
+    const uygun = e.touches.length === 1 && (kap?.classList.contains("hidden") ?? true);
+    dok = uygun ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : undefined;
+  }, { passive: true });
+  galeri.addEventListener("touchend", (e) => {
+    if (!dok) return;
+    const dx = e.changedTouches[0].clientX - dok.x, dy = e.changedTouches[0].clientY - dok.y;
+    dok = undefined;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const ileri = (dx < 0) !== (document.documentElement.dir === "rtl");
+    const i = Math.max(0, kucukler.findIndex((x) => x.getAttribute("aria-selected") === "true"));
+    const h = kucukler[(i + (ileri ? 1 : -1) + kucukler.length) % kucukler.length];
+    h.click();
+    h.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, { passive: true });
+
   // beden: "asorti" ile tek tek bedenler birbirini dışlar
   const bedenDug = [...document.querySelectorAll<HTMLButtonElement>("[data-beden]")];
   const bedenSecili = () => bedenDug.filter((b) => b.dataset.beden && b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.beden!);
@@ -230,6 +262,15 @@ const ld = {
     clearTimeout(zaman);
     zaman = window.setTimeout(() => { etiket.textContent = etiket.dataset.metin!; }, 1800);
   });
+  const altCubuk = document.querySelector<HTMLElement>("[data-alt-cubuk]")!;
+  const altEtiket = altCubuk.querySelector<HTMLElement>("[data-alt-etiket]")!;
+  document.body.dataset.urunSayfasi = "";
+  new IntersectionObserver(([g]) => altCubuk.toggleAttribute("data-kapali", g.isIntersecting)).observe(ekleBtn);
+  altCubuk.querySelector("[data-alt-ekle]")!.addEventListener("click", () => {
+    ekleBtn.click();
+    altEtiket.textContent = etiket.dataset.tamam!;
+    setTimeout(() => { altEtiket.textContent = etiket.dataset.metin!; }, 1800);
+  });
   window.addEventListener("liste:degisti", ozet);
   window.addEventListener("storage", ozet);
   ozet();
@@ -247,3 +288,8 @@ const ld = {
     urunGoruntuleyici(tuval, tuval.dataset["3d"]!, matchMedia("(prefers-reduced-motion: reduce)").matches);
   });
 </script>
+
+<style>
+  .alt-cubuk { padding-bottom: max(10px, env(safe-area-inset-bottom)); transition: translate .3s var(--ease-out-soft); }
+  .alt-cubuk[data-kapali] { translate: 0 110%; visibility: hidden; }
+</style>

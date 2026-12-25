@@ -40,6 +40,13 @@ type Dict = {
   variant: { color: string; size: string; sizeHint: string; assort: string; age: string; colors: (n: number) => string; inList: string; addedToast: string; chooseColor: string };
   quote: { title: string; sub: string; empty: string; browse: string; remove: string; name: string; company: string; country: string; message: string; sendWa: string; sendMail: string; clear: string; greeting: string; lineQty: string; required: string };
   footer: { rights: string; madeIn: string };
+  ui: {
+    featured: string; featuredSub: string; askWa: string; askText: (kod: string) => string;
+    inList: (n: number) => string; askQuote: string; colorAll: string; loadHint: string;
+    views: [string, string, string]; zoomIn: string; zoomOut: string; calendar: string;
+    listTotal: (model: number, adet: string) => string; steps: string;
+    notFound: string; notFoundText: string; home: string;
+  };
 };
 
 const tr: Dict = {
@@ -66,7 +73,7 @@ const tr: Dict = {
     hint: "Renk seçin, mankene dokunun",
     goProduct: "Ürüne git",
   },
-  kabin: { title: "Kabinde gör", sub: "Ürünü seç, rengini değiştir; mankende nasıl durduğuna bak." },
+  kabin: { title: "Kabinde gör", sub: "Rengi seçin. Ön, yan ve arka görünümler arasında geçiş yaparak kalıbı inceleyin." },
   fabrics: {
     title: "Her ürün kumaşla başlar",
     sub: "Koleksiyonlarımızda kullandığımız başlıca kumaş türleri.",
@@ -136,6 +143,14 @@ const tr: Dict = {
     required: "Lütfen adınızı yazın.",
   },
   footer: { rights: "Tüm hakları saklıdır.", madeIn: "Mersin, Türkiye" },
+  ui: {
+    featured: "Koleksiyondan seçmeler", featuredSub: "Beğendiğiniz modeli artı düğmesiyle teklif listenize ekleyin.",
+    askWa: "WhatsApp'tan sor", askText: (kod) => `Merhaba, ${kod} modeli için fiyat ve adet bilgisi almak istiyorum.`,
+    inList: (n) => `Listede ${n} model`, askQuote: "Teklif iste", colorAll: "Tüm renkler", loadHint: "Kod, ürün veya renk ara",
+    views: ["Ön", "Yan", "Arka"], zoomIn: "Yakınlaştır", zoomOut: "Uzaklaştır", calendar: "Takvime ekle",
+    listTotal: (model, adet) => `${model} model, toplam ${adet} adet`, steps: "Nasıl çalışıyoruz",
+    notFound: "Bu sayfa bulunamadı", notFoundText: "Bağlantı değişmiş ya da ürün katalogdan kalkmış olabilir.", home: "Ana sayfa",
+  },
 };
 
 const en: Dict = {
@@ -162,7 +177,7 @@ const en: Dict = {
     hint: "Choose a colour, tap the model",
     goProduct: "View product",
   },
-  kabin: { title: "See it in the fitting room", sub: "Pick a product, change its colour and see how it sits on the mannequin." },
+  kabin: { title: "See the fit", sub: "Choose a colour and inspect the fit from the front, side and back." },
   fabrics: {
     title: "Every garment starts with fabric",
     sub: "The main fabrics we work with across our collections.",
@@ -232,6 +247,14 @@ const en: Dict = {
     required: "Please enter your name.",
   },
   footer: { rights: "All rights reserved.", madeIn: "Mersin, Türkiye" },
+  ui: {
+    featured: "Picks from the collection", featuredSub: "Tap the plus button to add a style to your quote list.",
+    askWa: "Ask on WhatsApp", askText: (kod) => `Hello, I would like price and quantity information for style ${kod}.`,
+    inList: (n) => `${n} in your list`, askQuote: "Get a quote", colorAll: "All colours", loadHint: "Search code, product or colour",
+    views: ["Front", "Side", "Back"], zoomIn: "Zoom in", zoomOut: "Zoom out", calendar: "Add to calendar",
+    listTotal: (model, adet) => `${model} styles, ${adet} pcs in total`, steps: "How we work",
+    notFound: "This page could not be found", notFoundText: "The link may have changed, or the product may have left the catalogue.", home: "Home page",
+  },
 };
 
 const ar: Dict = {
@@ -258,7 +281,7 @@ const ar: Dict = {
     hint: "اختر لوناً، والمس العارض",
     goProduct: "عرض المنتج",
   },
-  kabin: { title: "شاهده في غرفة القياس", sub: "اختر المنتج وغيّر لونه وشاهد كيف يبدو على المانيكان." },
+  kabin: { title: "غرفة القياس", sub: "اختر اللون وشاهد القصة من الأمام والجانب والخلف." },
   fabrics: {
     title: "كل قطعة تبدأ بالقماش",
     sub: "الأقمشة الأساسية التي نستخدمها في مجموعاتنا.",
@@ -328,6 +351,14 @@ const ar: Dict = {
     required: "يرجى كتابة اسمك.",
   },
   footer: { rights: "جميع الحقوق محفوظة.", madeIn: "مرسين، تركيا" },
+  ui: {
+    featured: "مختارات من المجموعة", featuredSub: "اضغط زر الإضافة لوضع الموديل في قائمة طلب السعر.",
+    askWa: "اسأل عبر واتساب", askText: (kod) => `مرحباً، أرغب في معرفة السعر والكميات المتاحة للموديل ${kod}.`,
+    inList: (n) => `في قائمتك: ${n}`, askQuote: "اطلب عرض سعر", colorAll: "كل الألوان", loadHint: "ابحث بالرمز أو المنتج أو اللون",
+    views: ["أمام", "جانب", "خلف"], zoomIn: "تكبير", zoomOut: "تصغير", calendar: "أضف إلى التقويم",
+    listTotal: (model, adet) => `الموديلات: ${model}، إجمالي القطع: ${adet}`, steps: "كيف نعمل",
+    notFound: "تعذّر العثور على هذه الصفحة", notFoundText: "ربما تغيّر الرابط أو أُزيل المنتج من الكتالوج.", home: "الصفحة الرئيسية",
+  },
 };
 
 const ru: Dict = {
@@ -354,7 +385,7 @@ const ru: Dict = {
     hint: "Выберите цвет, коснитесь модели",
     goProduct: "К товару",
   },
-  kabin: { title: "Примерочная", sub: "Выберите изделие, смените цвет и посмотрите, как оно сидит на манекене." },
+  kabin: { title: "Примерочная", sub: "Выберите цвет и оцените посадку спереди, сбоку и сзади." },
   fabrics: {
     title: "Любая вещь начинается с ткани",
     sub: "Основные ткани, которые мы используем в коллекциях.",
@@ -424,6 +455,14 @@ const ru: Dict = {
     required: "Пожалуйста, укажите имя.",
   },
   footer: { rights: "Все права защищены.", madeIn: "Мерсин, Турция" },
+  ui: {
+    featured: "Избранное из коллекции", featuredSub: "Нажмите на плюс, чтобы добавить модель в список для расчёта.",
+    askWa: "Спросить в WhatsApp", askText: (kod) => `Здравствуйте, интересуют цена и доступное количество по модели ${kod}.`,
+    inList: (n) => `В списке: ${n}`, askQuote: "Запросить цену", colorAll: "Все цвета", loadHint: "Артикул, товар или цвет",
+    views: ["Спереди", "Сбоку", "Сзади"], zoomIn: "Увеличить", zoomOut: "Уменьшить", calendar: "В календарь",
+    listTotal: (model, adet) => `Моделей: ${model}, всего ${adet} шт.`, steps: "Как мы работаем",
+    notFound: "Страница не найдена", notFoundText: "Возможно, ссылка изменилась или товар убран из каталога.", home: "Главная",
+  },
 };
 
 export const DICT: Record<Lang, Dict> = { tr, en, ar, ru };

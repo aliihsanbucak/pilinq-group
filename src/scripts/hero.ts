@@ -53,6 +53,20 @@ export function heroBaslat() {
       sync();
     }
 
+    let start: Touch | undefined;
+    hero.addEventListener("touchstart", e => {
+      start = e.touches.length === 1 ? e.touches[0] : undefined;
+    }, { passive: true });
+    hero.addEventListener("touchend", e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const next = (dx < 0) !== (document.documentElement.dir === "rtl");
+      show((active + (next ? 1 : -1) + slides.length) % slides.length);
+    }, { passive: true });
+
     controls.forEach((control, index) => control.addEventListener("click", () => show(index)));
     hero.addEventListener("pointerenter", (event) => {
       if (event.pointerType === "touch") return;

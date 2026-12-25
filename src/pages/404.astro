@@ -1,0 +1,26 @@
+---
+// GitHub Pages ve çoğu hosting bu dosyayı bulunamayan adreslerde gösterir. Dil, adresten seçilir.
+import Base from "../layouts/Base.astro";
+import { LANGS, DIR, t, path } from "../i18n";
+---
+<Base lang="tr" route="" title={t("tr").ui.notFound} dizinDisi>
+  <section class="container-x flex min-h-[80svh] flex-col justify-center pt-[var(--nav-h)]">
+    {LANGS.map((l) => {
+      const d = t(l);
+      return (
+        <div data-yok={l} lang={l} dir={DIR[l]} hidden={l !== "tr"}>
+          <h1 class="font-display text-3xl md:text-5xl font-semibold tracking-[-0.02em] max-w-[18ch]">{d.ui.notFound}</h1>
+          <p class="mt-4 max-w-[48ch] text-lg text-muted">{d.ui.notFoundText}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={path(l, "katalog/")} class="btn btn-primary">{d.hero.cta}</a>
+            <a href={path(l)} class="btn btn-ghost">{d.ui.home}</a>
+          </div>
+        </div>
+      );
+    })}
+  </section>
+</Base>
+<script>
+  const dil = location.pathname.split("/").find((x) => ["tr", "en", "ar", "ru"].includes(x));
+  if (dil) document.querySelectorAll<HTMLElement>("[data-yok]").forEach((el) => { el.hidden = el.dataset.yok !== dil; });
+</script>

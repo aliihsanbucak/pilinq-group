@@ -13,8 +13,11 @@ interface Props {
   // Bu sayfanın dil bağımsız yolu (ör. "katalog/"), dil değiştirici ve hreflang için
   route: string;
   image?: string;
+  /** Listede ürün varken alttaki teklif çubuğunu göster */
+  cubuk?: boolean;
+  dizinDisi?: boolean;
 }
-const { lang, title, desc, route, image = yol("/brand/showroom.webp") } = Astro.props;
+const { lang, title, desc, route, image = yol("/brand/paylasim.jpg"), cubuk = false, dizinDisi = false } = Astro.props;
 const d = t(lang);
 const menus = navigation(lang);
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
@@ -22,10 +25,10 @@ const pageTitle = title ? `${title} | Pilinq Group` : d.meta.title;
 const pageDesc = desc ?? d.meta.desc;
 const canonical = `${site}${path(lang, route)}`;
 const nav = [
-  { href: path(lang, "hakkimizda/"), label: d.about.title },
-  { href: `${path(lang)}#koleksiyon`, label: d.nav.collection },
+  { href: path(lang, "katalog/"), label: d.catalog.title },
   { href: `${path(lang)}#kumaslar`, label: d.nav.fabrics },
   { href: `${path(lang)}#showroom`, label: d.nav.production },
+  { href: path(lang, "hakkimizda/"), label: d.about.title },
   { href: `${path(lang)}#iletisim`, label: d.nav.contact },
 ];
 const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
@@ -37,13 +40,20 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
-    <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${site}${path(l, route)}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${site}${path("tr", route)}`} />
+    {dizinDisi ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={canonical} />
+        {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${site}${path(l, route)}`} />)}
+        <link rel="alternate" hreflang="x-default" href={`${site}${path("en", route)}`} />
+      </Fragment>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:image" content={`${site}${image}`} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Pilinq Group" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={{ tr: "tr_TR", en: "en_US", ar: "ar_AR", ru: "ru_RU" }[lang]} />
     <meta name="theme-color" content="#f2f3f0" data-tema-renk />
     <script is:inline>
@@ -67,13 +77,13 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
             <Icon name="list" size={20} />
           </button>
           <a href={path(lang)} class="flex items-center gap-3 shrink-0" aria-label="Pilinq Group">
-            <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-8 sm:h-10 w-auto" />
+            <img src={yol("/brand/kaplan-pence.webp")} alt="" width="320" height="191" class="h-8 sm:h-10 w-auto" />
             <span translate="no" class="notranslate hidden sm:inline lg:hidden xl:inline font-display text-[15px] font-semibold tracking-[0.02em] leading-none">PILINQ<span class="text-muted font-normal"> GROUP</span></span>
           </a>
         </div>
 
         <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-[15px] text-ink-2 whitespace-nowrap" aria-label={d.nav.menu}>
-          {nav.map((n) => <a href={n.href} class="hover:text-accent transition-colors">{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} class="py-2 hover:text-accent transition-colors">{n.label}</a>)}
         </nav>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
@@ -116,7 +126,7 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
       <div class="footer-grid container-x grid gap-10 py-16 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_1.2fr]">
         <div class="footer-brand">
           <div class="flex items-center gap-3">
-            <img src={yol("/brand/kaplan-pence.png")} alt="" width="520" height="311" class="h-12 w-auto" />
+            <img src={yol("/brand/kaplan-pence.webp")} alt="" width="320" height="191" class="h-12 w-auto" />
             <span translate="no" class="notranslate font-display text-[15px] font-semibold">PILINQ GROUP</span>
           </div>
           <p class="mt-4 max-w-[38ch] text-sabit-acik/70">{d.meta.desc.split(".")[0]}.</p>
@@ -130,8 +140,8 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
           <ul class="space-y-2 text-sm text-sabit-acik/80">{menus.popular.map((link) => <li><a href={link.href} class="hover:text-sabit-acik">{link.label}</a></li>)}</ul>
         </div>
         <div class="footer-contact space-y-2 text-sm text-sabit-acik/80">
-          <h2 class="font-semibold mb-4 text-sabit-acik">{d.nav.contact}</h2>
-          <a class="block hover:text-sabit-acik" href={CONTACT.phoneHref} dir="ltr">{CONTACT.phone}</a>
+          <h2 class="text-base font-semibold mb-4 text-sabit-acik">{d.nav.contact}</h2>
+          <a class="block hover:text-sabit-acik" href={CONTACT.phoneHref}><bdi dir="ltr">{CONTACT.phone}</bdi></a>
           <a class="block hover:text-sabit-acik break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           <a class="block hover:text-sabit-acik" href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener">{d.contact.whatsapp}</a>
           <p>{CONTACT.address}</p>
@@ -145,9 +155,16 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
     </footer>
 
     <a href={`https://wa.me/${CONTACT.wa}?text=${waText}`} target="_blank" rel="noopener" aria-label={d.contact.whatsapp}
-       class="fixed bottom-5 end-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-[0_10px_30px_-8px_rgb(18_20_23/0.45)] transition-transform hover:-translate-y-0.5 active:scale-95">
+       data-wa-sabit
+       class="wa-sabit fixed bottom-5 end-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#1a7f45] text-white shadow-[0_10px_30px_-8px_rgb(18_20_23/0.45)] hover:bg-[#14693a]">
       <Icon name="whatsapp-logo" size={28} />
     </a>
+
+    {cubuk && (
+      <a href={path(lang, "teklif/")} class="liste-cubugu btn btn-primary fixed bottom-5 start-5 z-40 h-14 px-5 shadow-[0_10px_30px_-8px_rgb(18_20_23/0.45)]" data-liste-cubugu data-cubuk-bos data-sablon={d.ui.inList(9999)}>
+        <span class="tabular-nums" data-cubuk-metin></span><span class="opacity-50" aria-hidden="true">|</span><span class="font-semibold">{d.ui.askQuote}</span><Icon name={lang === "ar" ? "arrow-left" : "arrow-right"} size={18} />
+      </a>
+    )}
 
     <script>
       import { baslat } from "../scripts/liste";
@@ -169,6 +186,30 @@ const waText = encodeURIComponent(d.quote.greeting.split(",")[0]);
         ust.classList.toggle("backdrop-blur-md", !e.isIntersecting);
         ust.classList.toggle("shadow-[0_1px_0_rgb(18_20_23/0.08)]", !e.isIntersecting);
       }).observe(isaret);
+
+      // Telefonda aşağı kaydırırken WhatsApp düğmesi çekilir, yukarı kaydırınca döner
+      const wa = document.querySelector<HTMLElement>("[data-wa-sabit]");
+      let sonY = scrollY;
+      addEventListener("scroll", () => {
+        if (Math.abs(scrollY - sonY) < 12) return;
+        wa?.toggleAttribute("data-gizli", scrollY > sonY && scrollY > 200);
+        sonY = scrollY;
+      }, { passive: true });
+
+      // Fareyle üzerine gelince ikinci fotoğraf; dokunmatikte hiç indirilmez
+      document.addEventListener("pointerover", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const im = (e.target as HTMLElement).closest<HTMLElement>("[data-urun]")?.querySelector<HTMLImageElement>("[data-ikinci]");
+        if (!im) return;
+        const iki = im.cloneNode() as HTMLImageElement;
+        iki.src = im.dataset.ikinci!;
+        iki.alt = "";
+        iki.loading = "eager";
+        ["data-kapak", "data-ikinci"].forEach((a) => iki.removeAttribute(a));
+        iki.classList.add("opacity-0", "transition-opacity", "duration-500", "group-hover:opacity-100");
+        im.removeAttribute("data-ikinci");
+        im.after(iki);
+      });
 
       // Tema düğmesi: seçim kalıcı; yalnız geçiş anında renk animasyonu
       document.querySelector("[data-tema-dugme]")?.addEventListener("click", () => {

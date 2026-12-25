@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pilinq Group//Fuar//TR
+BEGIN:VEVENT
+UID:akdeniz-tekstil-2027@pilinqtekstil.com
+DTSTAMP:20261225T090000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270116
+SUMMARY:Akdeniz Tekstil Fuarı – Pilinq Group
+LOCATION:Mersin Yenişehir Fuar Alanı\, Mersin\, Türkiye
+DESCRIPTION:Pilinq Group standı. WhatsApp: +90 541 934 59 50
+END:VEVENT
+END:VCALENDAR
